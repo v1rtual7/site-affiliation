@@ -247,8 +247,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .sim-out div{text-align:center;padding:14px 6px;border-radius:10px;background:var(--card2)}
 .sim-out b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px}
 .sim-out span{font-size:11px;color:var(--dim)}
-.formation-frame{width:100%;aspect-ratio:16/10;min-height:420px;border:1px solid var(--border);border-radius:14px;background:#0a0a0f;display:block}
-@media(max-width:600px){.formation-frame{aspect-ratio:auto;height:78vh}}
+.formation-frame{width:100%;height:clamp(560px,80vh,860px);border:1px solid var(--border);border-radius:14px;background:#0a0a0f;display:block}
+@media(max-width:600px){.formation-frame{height:84vh;min-height:520px}}
 </style>
 
 <style>
