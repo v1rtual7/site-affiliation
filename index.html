@@ -33,8 +33,8 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 <script>
 /* ================= BOUCLIER ANTI-COPIE =================
    Rien ne bloque à 100 % un navigateur, mais tout ce qui est réservé (formation,
-   messages, coach) vient du bot APRÈS vérification de la clé, est tatoué au nom
-   du démarcheur, et disparaît dès qu'on tente d'inspecter la page. */
+   messages, coach) vient du bot APRÈS vérification de la clé, et disparaît dès
+   qu'on tente d'inspecter la page. */
 (function(){
   // Anti-iframe : seulement sur le vrai site (l'artifact claude.ai, lui, s'affiche toujours dans un cadre)
   if(/(^|\.)winaffiliation\.xyz$/.test(location.hostname)&&window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=''}return}
@@ -325,7 +325,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 }
 </style>
 <div class="toast" id="toast"></div>
-<div class="filigrane" id="filigrane"></div>
+
 
 <script>
 /* ================= DATA ================= */
@@ -503,7 +503,6 @@ function render(){
   const fn = PAGES[r] || PAGES.accueil;
   app.innerHTML = fn();
   if(AFTER[r]) AFTER[r]();
-  majFiligrane(r);
   chargerFormation();
   if(!S._keepScroll) window.scrollTo(0,0);
   S._keepScroll=false;
@@ -1375,7 +1374,7 @@ function svgFiligrane(t){const svg='<svg xmlns="http://www.w3.org/2000/svg" widt
 function majFiligrane(r){const f=$('filigrane');if(!f)return;const on=!!(S.session&&S.session.role==='demarcheur'&&PROTEGEES.includes(r));f.classList.toggle('on',on);if(on)f.style.backgroundImage=svgFiligrane(texteFiligrane())}
 // Prépare la formation : filigrane + protections à l'intérieur de l'iframe
 function protegerFormation(html){
-  const t=S.session&&S.session.role==='demarcheur'?texteFiligrane():'';
+  const t=''; // pas de filigrane (choix de Zak)
   const bloc='<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{body{display:none!important}}'+(t?'.fil-x{position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.08;background-repeat:repeat;background-image:'+svgFiligrane(t).replace(/"/g,"'")+'}':'')+'</style>'+(t?'<div class="fil-x"></div>':'')+'<script>try{parent.bouclierEvents(document)}catch(e){}<\/script>';
   return html.includes('</body>')?html.replace('</body>',bloc+'</body>'):html+bloc;
 }
