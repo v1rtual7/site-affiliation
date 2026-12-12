@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affiliation</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,9 +18,55 @@ h1,h2,h3,.num{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
+/* Bouclier : pas de sélection, pas de glisser, pas d'impression */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
+@media print{body *{display:none!important}body::after{content:"Contenu protégé : impression désactivée.";display:block;padding:40px;font:16px sans-serif;color:#000}}
+.filigrane{position:fixed;inset:0;pointer-events:none;z-index:60;background-repeat:repeat;opacity:.07;display:none}
+.filigrane.on{display:block}
+.verrou{position:fixed;inset:0;z-index:9999;background:#0A0A0F;color:#E2E8F0;display:grid;place-items:center;text-align:center;padding:24px;font-family:Inter,sans-serif}
+.verrou b{display:block;font-size:20px;margin-bottom:8px}
 </style>
 </head>
 <body>
+<script>
+/* ================= BOUCLIER ANTI-COPIE =================
+   Rien ne bloque à 100 % un navigateur, mais tout ce qui est réservé (formation,
+   messages, coach) vient du bot APRÈS vérification de la clé, est tatoué au nom
+   du démarcheur, et disparaît dès qu'on tente d'inspecter la page. */
+(function(){
+  if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=''}return}
+  const champ=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');
+  const stop=e=>{e.preventDefault();e.stopPropagation();return false};
+  window.bouclierEvents=function(doc){
+    doc.addEventListener('contextmenu',e=>{if(!champ(e.target))stop(e)},true);
+    doc.addEventListener('selectstart',e=>{if(!champ(e.target))stop(e)},true);
+    doc.addEventListener('dragstart',e=>{if(!champ(e.target))stop(e)},true);
+    ['copy','cut'].forEach(t=>doc.addEventListener(t,e=>{if(!champ(e.target))stop(e)},true));
+    doc.addEventListener('keydown',e=>{
+      const k=(e.key||'').toLowerCase(), c=e.ctrlKey||e.metaKey;
+      if(k==='f12'||(c&&e.shiftKey&&['i','j','c','k'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))||(c&&['u','s','p'].includes(k))||(c&&['a','c','x'].includes(k)&&!champ(e.target)))return stop(e);
+    },true);
+  };
+  bouclierEvents(document);
+  window.addEventListener('beforeprint',()=>{document.body.style.display='none'});
+  window.addEventListener('afterprint',()=>{document.body.style.display=''});
+  // Détection des outils de développement : le contenu est effacé et l'écran verrouillé
+  let verrouille=false;
+  window.verrouiller=function(){
+    if(verrouille)return; verrouille=true;
+    try{if(typeof logoutContenu==='function')logoutContenu()}catch(e){}
+    try{document.querySelectorAll('iframe').forEach(f=>{f.srcdoc='';f.remove()})}catch(e){}
+    try{if(typeof signaler==='function')signaler('inspection')}catch(e){}
+    const v=document.createElement('div');v.className='verrou';v.innerHTML='<div><b>Contenu protégé</b>Les outils d’inspection sont interdits sur Affiliation.<br>Ferme-les puis recharge la page.</div>';
+    document.body.innerHTML='';document.body.appendChild(v);
+  };
+  function piege(){debugger}
+  setInterval(()=>{const t=performance.now();piege();if(performance.now()-t>150)verrouiller()},1000);
+  try{console.log('%cSTOP','color:#ef4444;font:700 48px sans-serif');console.log('%cCet espace est réservé. Toute copie du contenu est tracée jusqu’à la clé qui l’a ouvert.','font:16px sans-serif')}catch(e){}
+})();
+</script>
 
 <style>
 .nav{position:sticky;top:0;z-index:50;background:rgba(10,10,15,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
@@ -275,6 +324,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 }
 </style>
 <div class="toast" id="toast"></div>
+<div class="filigrane" id="filigrane"></div>
 
 <script>
 /* ================= DATA ================= */
@@ -452,6 +502,7 @@ function render(){
   const fn = PAGES[r] || PAGES.accueil;
   app.innerHTML = fn();
   if(AFTER[r]) AFTER[r]();
+  majFiligrane(r);
   chargerFormation();
   if(!S._keepScroll) window.scrollTo(0,0);
   S._keepScroll=false;
@@ -487,7 +538,7 @@ async function login(){
   go(apres&&ROUTES[apres]&&allowed(ROUTES[apres].role)?apres:home());
   syncAll();
 }
-function logout(){logoutContenu();S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
+function logout(){logoutContenu();adminDataCharge=false;S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
 
 /* ================= COMPUTED ================= */
 function demKeys(){return Object.keys(KEYS).filter(k=>KEYS[k].role==='demarcheur')}
@@ -497,8 +548,10 @@ let MY_CPA_DEFAULT = 0; // CPA par défaut (fourni par le bot, admin uniquement)
 function rate(a){const r=cpaRates[a.id];return (r===0||r)?r:CPA_DEM}
 function myRate(a){const r=myCpaRates[a.id];return (r===0||r)?r:MY_CPA_DEFAULT}
 function affOf(key){return getAffiliates().filter(a=>attributions[a.id]===key)}
+// Argent dû / payé : toujours calculé sur le cumul (all-time), quelle que soit la période affichée
+function affOfTotal(key){return AFFILIATES_ALL.filter(a=>attributions[a.id]===key)}
 function demStats(key){
-  const affs=affOf(key);
+  const affs=affOfTotal(key);
   const ftd=affs.reduce((s,a)=>s+a.ftd,0);
   const dep=affs.reduce((s,a)=>s+a.depSum,0);
   const gains=affs.reduce((s,a)=>s+a.ftd*rate(a),0);
@@ -1028,10 +1081,10 @@ async function syncContrats(){
       const pseudo = ct.pseudoCelsius || (ct.data && ct.data.pseudoCelsius);
       if(pseudo && ct.demarcheurKey && ct.status!=='refuse'){ enregistrerContrat(pseudo, ct.demarcheurKey); nb++; }
     });
-    autoMatch();
-    toast(nb ? nb+' contrat(s) synchronisé(s), rattachements mis à jour' : 'Aucun contrat pour le moment');
+    if(autoMatch()) await saveShared();
+    if(!syncContrats.silencieux) toast(nb ? nb+' contrat(s) synchronisé(s), rattachements mis à jour' : 'Aucun contrat pour le moment');
   }catch(e){
-    toast('Sync impossible : '+e.message);
+    if(!syncContrats.silencieux) toast('Sync impossible : '+e.message);
   }
   if(btn){btn.disabled=false;btn.textContent='Sync contrats';}
   S._keepScroll=true; render();
@@ -1300,7 +1353,8 @@ async function chargerFormation(){
   if(!CONTENU||!CONTENU.formation){frames.forEach(f=>f.srcdoc='<body style="background:#0A0A0F;color:#888;font-family:sans-serif;padding:24px">Formation indisponible. Reconnecte-toi.</body>');return}
   const u=await audioUrl();
   const html=CONTENU.formation.replace('src="formation-audio.mp3"','src="'+(u||'')+'"');
-  frames.forEach(f=>{f.srcdoc=html});
+  const protege=protegerFormation(html);
+  frames.forEach(f=>{f.srcdoc=protege});
 }
 async function telechargerAudio(btn){
   if(btn) btn.textContent='Préparation…';
@@ -1311,12 +1365,29 @@ async function telechargerAudio(btn){
 }
 function logoutContenu(){CONTENU=null;RR=[];COACH_MODULES=[];if(AUDIO_URL){URL.revokeObjectURL(AUDIO_URL);AUDIO_URL=null}}
 
+/* ================= FILIGRANE & SIGNALEMENT ================= */
+const PROTEGEES=['formation','scripts','coach','bienvenue'];
+function texteFiligrane(){if(!S.session)return '';const k=S.session.key||'';return S.session.name+' · '+k.slice(0,7)+'…'+k.slice(-3)+' · '+new Date().toLocaleDateString('fr-FR')}
+function svgFiligrane(t){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="180"><text x="10" y="100" transform="rotate(-24 170 90)" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="600">'+esc(t)+'</text></svg>';return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")'}
+function majFiligrane(r){const f=$('filigrane');if(!f)return;const on=!!(S.session&&S.session.role==='demarcheur'&&PROTEGEES.includes(r));f.classList.toggle('on',on);if(on)f.style.backgroundImage=svgFiligrane(texteFiligrane())}
+// Prépare la formation : filigrane + protections à l'intérieur de l'iframe
+function protegerFormation(html){
+  const t=S.session&&S.session.role==='demarcheur'?texteFiligrane():'';
+  const bloc='<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{body{display:none!important}}'+(t?'.fil-x{position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.08;background-repeat:repeat;background-image:'+svgFiligrane(t).replace(/"/g,"'")+'}':'')+'</style>'+(t?'<div class="fil-x"></div>':'')+'<script>try{parent.bouclierEvents(document)}catch(e){}<\/script>';
+  return html.includes('</body>')?html.replace('</body>',bloc+'</body>'):html+bloc;
+}
+let dernierSignal=0;
+function signaler(type){
+  if(!S.session||S.session.role!=='demarcheur'||Date.now()-dernierSignal<60000)return; dernierSignal=Date.now();
+  try{fetch(API+'/api/signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key,type}),keepalive:true})}catch(e){}
+}
+
 /* ================= PERSISTENCE ================= */
 // Le bot Railway sert de base de données en ligne (clés, données admin, candidatures)
 const API = 'https://inner-circle-bot-production.up.railway.app';
 function adminHeaders(){return {'Content-Type':'application/json','x-admin-key':(S.session&&S.session.role==='admin')?S.session.key:''}}
 function isAdmin(){return !!(S.session&&S.session.role==='admin')}
-let saving=Promise.resolve();
+let saving=Promise.resolve(), adminDataCharge=false;
 function saveQG(){
   store.set('qg',QG);
   if(!isAdmin()) return;
@@ -1325,6 +1396,7 @@ function saveQG(){
 async function saveShared(){
   store.set('attributions',attributions);store.set('paid',paid);store.set('cpaRates',cpaRates);store.set('myCpaRates',myCpaRates);
   if(!isAdmin()) return;
+  if(!adminDataCharge){toast('Données pas encore chargées depuis le bot, réessaie dans un instant');return}
   try{const r=await fetch(API+'/api/admin-data',{method:'POST',headers:adminHeaders(),body:JSON.stringify({attributions,paid,cpaRates,myCpaRates})});if(!r.ok)throw 0}catch(e){toast('Sauvegarde en ligne impossible, enregistré sur ce navigateur')}
 }
 async function saveKeys(){
@@ -1359,10 +1431,12 @@ async function loadDB(){
         if(typeof remote.myCpaDefault==='number') MY_CPA_DEFAULT=remote.myCpaDefault;
         if(remote.qg&&typeof remote.qg==='object'){QG=remote.qg;migrateQG();store.set('qg',QG)}
         else if(QG&&((QG.notes||[]).length||(QG.ideas||[]).length)) saveQG();
-        if(remote.attributions&&!Object.keys(attributions).length){attributions=remote.attributions;store.set('attributions',attributions)}
-        if(remote.paid&&!Object.keys(paid).length){paid=remote.paid;store.set('paid',paid)}
-        if(remote.cpaRates&&!Object.keys(cpaRates).length){cpaRates=remote.cpaRates;store.set('cpaRates',cpaRates)}
-        if(remote.myCpaRates&&!Object.keys(myCpaRates).length){myCpaRates=remote.myCpaRates;store.set('myCpaRates',myCpaRates)}
+        // Le bot fait foi : mêmes chiffres sur tous les appareils (évite d'écraser un paiement avec une vieille copie)
+        if(remote.attributions&&typeof remote.attributions==='object'){attributions=remote.attributions;store.set('attributions',attributions)}
+        if(remote.paid&&typeof remote.paid==='object'){paid=remote.paid;store.set('paid',paid)}
+        if(remote.cpaRates&&typeof remote.cpaRates==='object'){cpaRates=remote.cpaRates;store.set('cpaRates',cpaRates)}
+        if(remote.myCpaRates&&typeof remote.myCpaRates==='object'){myCpaRates=remote.myCpaRates;store.set('myCpaRates',myCpaRates)}
+        adminDataCharge=true;
       }
     }catch(e){console.warn('admin-data:',e)}
     try{
@@ -1389,7 +1463,7 @@ function appliquerAffilies(aff,maj){
   AFFILIATES=getAffiliates();
   if(maj) CELSIUS_UPDATED=maj;
 }
-async function syncAll(){await Promise.all([loadKeys(),loadDB(),chargerContenu()]);S._keepScroll=true;render()}
+async function syncAll(){await Promise.all([loadKeys(),loadDB(),chargerContenu()]);if(isAdmin()){syncContrats.silencieux=true;try{await syncContrats()}finally{syncContrats.silencieux=false}}S._keepScroll=true;render()}
 
 /* ================= INIT ================= */
 keyStore = store.get('keys', keyStore);
