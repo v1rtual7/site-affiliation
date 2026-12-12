@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiliation</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0F;--bg2:#0E0E15;--card:rgba(255,255,255,0.025);--card2:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.07);--text:#E2E8F0;--muted:rgba(226,232,240,0.55);--dim:rgba(226,232,240,0.35);--gold:#FBBF24;--indigo:#818CF8;--cyan:#22D3EE;--green:#34D399;--red:#F87171}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,15,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#F59E0B);display:grid;place-items:center;color:#0A0A0F;font-size:12px;font-weight:700}
+.brand-sub{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;padding-left:10px;border-left:1px solid var(--border)}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{padding:7px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:hover{color:var(--text);background:var(--card2)}
+.nav-link.on{color:var(--text);background:rgba(251,191,36,0.09);box-shadow:inset 0 0 0 1px rgba(251,191,36,0.18)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.who{font-size:12px;color:var(--muted);padding:5px 10px;border:1px solid var(--border);border-radius:7px;white-space:nowrap}
+.who b{color:var(--text);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;border:1px solid transparent;transition:opacity .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#F59E0B);color:#0A0A0F}
+.btn-gold:hover{opacity:.9}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--muted)}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.16)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:7px}
+.btn[disabled]{opacity:.4;cursor:default}
+@media(max-width:820px){.brand-sub{display:none}.nav-in{gap:10px}.who{display:none}}
+</style>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#accueil" id="brand"><span class="brand-mark">IC</span>Affiliation<span class="brand-sub" id="brand-sub"></span></a>
+  <div class="nav-links" id="nav-links"></div>
+  <div class="nav-right" id="nav-right"></div>
+</div></nav>
+
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:32px 20px 80px}
+.narrow{max-width:720px;margin:0 auto}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.page-h h1{font-size:24px;font-weight:700}
+.page-h p{font-size:13px;color:var(--muted);margin-top:4px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.card .sub{font-size:13px;color:var(--muted)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}
+.kpi .l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi .v{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip{position:relative;width:15px;height:15px;border-radius:50%;border:1px solid var(--border);display:inline-grid;place-items:center;font-size:9px;color:var(--dim);cursor:help;text-transform:none;letter-spacing:0}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:220px;padding:10px 12px;background:#16161F;border:1px solid var(--border);border-radius:8px;font-size:11px;font-weight:400;color:var(--text);line-height:1.5;z-index:20;font-family:'Inter',sans-serif}
+.c-gold{color:var(--gold)}.c-green{color:var(--green)}.c-red{color:var(--red)}.c-indigo{color:var(--indigo)}.c-muted{color:var(--muted)}.c-dim{color:var(--dim)}
+.section-t{font-size:15px;font-weight:600;margin:28px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:11px 14px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.035);white-space:nowrap}
+tbody tr:hover td{background:rgba(255,255,255,0.015)}
+tr.total td{font-weight:700;background:rgba(255,255,255,0.025);border-bottom:none;border-top:1px solid var(--border)}
+.r{text-align:right}.ctr{text-align:center}
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600}
+.b-on{background:rgba(52,211,153,0.1);color:var(--green)}
+.b-off{background:rgba(255,255,255,0.05);color:var(--dim)}
+.b-gold{background:rgba(251,191,36,0.1);color:var(--gold)}
+.b-indigo{background:rgba(129,140,248,0.1);color:var(--indigo)}
+.b-red{background:rgba(248,113,113,0.1);color:var(--red)}
+.empty{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px}
+.empty .big{font-family:'Space Grotesk',sans-serif;font-size:32px;color:var(--dim);margin-bottom:6px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 14px;font-size:13px;font-weight:500;color:var(--muted);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab.on{color:var(--text);border-bottom-color:var(--gold)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:500;color:var(--muted)}
+.inp{width:100%;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:14px;outline:none;transition:border-color .15s}
+.inp:focus{border-color:rgba(251,191,36,0.4)}
+textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
+select.inp option{background:#16161F}
+.row{display:flex;align-items:center;gap:12px}
+.list-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.list-item+.list-item{margin-top:8px}
+.mono{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;flex-shrink:0;background:var(--card2);color:var(--muted)}
+.li-t{font-size:14px;font-weight:600}
+.li-d{font-size:12px;color:var(--muted);margin-top:2px}
+.clickable{cursor:pointer;transition:border-color .15s,background .15s}
+.clickable:hover{border-color:rgba(255,255,255,0.14);background:rgba(255,255,255,0.035)}
+.note{font-size:11px;color:var(--dim);margin-top:10px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+<main id="app"></main>
+
+<style>
+/* Landing */
+.hero{position:relative;padding:88px 20px 72px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(129,140,248,0.13),transparent 70%),radial-gradient(ellipse 40% 40% at 80% 30%,rgba(251,191,36,0.06),transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(251,191,36,0.25);background:rgba(251,191,36,0.06);border-radius:100px;font-size:12px;font-weight:600;color:var(--gold)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:700;line-height:1.05;max-width:820px;margin:22px auto 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(15px,2vw,17px);color:var(--muted);max-width:600px;margin:0 auto 32px}
+.hero .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .btn{padding:14px 24px;font-size:14px}
+.facts{display:flex;justify-content:center;gap:clamp(24px,6vw,64px);margin-top:56px;flex-wrap:wrap}
+.fact .num{font-size:28px;font-weight:700}
+.fact .lb{font-size:12px;color:var(--dim);margin-top:2px}
+.sec{padding:72px 20px;border-top:1px solid var(--border)}
+.sec-h{text-align:center;max-width:620px;margin:0 auto 40px}
+.sec-h h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin:10px 0 10px}
+.sec-h p{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1100px;margin:0 auto}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:480px}}
+.plan{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.plan.pop{border-color:rgba(129,140,248,0.4);background:linear-gradient(180deg,rgba(129,140,248,0.07),rgba(255,255,255,0.02))}
+.plan .tag{position:absolute;top:-11px;right:20px;padding:4px 10px;border-radius:6px;background:var(--indigo);color:#0A0A0F;font-size:11px;font-weight:700}
+.plan .k{font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.plan h3{font-size:22px;font-weight:700;margin:6px 0 10px}
+.plan .d{font-size:13px;color:var(--muted);margin-bottom:18px;min-height:58px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;flex:1}
+.plan li{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:rgba(226,232,240,0.78)}
+.plan li span{color:var(--dim);font-size:12px;white-space:nowrap}
+.plan .tot{font-size:12px;color:var(--muted);padding-top:14px;border-top:1px solid var(--border);margin-bottom:14px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.price b{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700}
+.price s{color:var(--dim);font-size:15px}
+.plan .pn{font-size:11px;color:var(--dim);margin-bottom:16px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto}
+@media(max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps4{grid-template-columns:1fr}}
+.stp{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.stp .n{width:30px;height:30px;border-radius:8px;background:rgba(251,191,36,0.1);color:var(--gold);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;margin-bottom:14px}
+.stp h3{font-size:15px;margin-bottom:6px}
+.stp p{font-size:13px;color:var(--muted)}
+.faq{max-width:760px;margin:0 auto}
+.faq details{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:0 18px}
+.faq details+details{margin-top:8px}
+.faq summary{list-style:none;padding:16px 0;font-weight:600;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--dim);font-size:18px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;font-size:13px;color:var(--muted)}
+.cta-box{max-width:860px;margin:0 auto;text-align:center;padding:48px 24px;border-radius:20px;border:1px solid rgba(251,191,36,0.2);background:radial-gradient(ellipse at 50% 0%,rgba(251,191,36,0.08),transparent 70%),var(--card)}
+.cta-box h2{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
+.cta-box p{color:var(--muted);margin-bottom:24px}
+.foot{border-top:1px solid var(--border);padding:28px 20px;text-align:center;font-size:12px;color:var(--dim)}
+</style>
+
+<style>
+/* Form / login / tunnel */
+.stepper{display:flex;gap:6px;margin-bottom:10px}
+.stepper i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.07)}
+.stepper i.on{background:var(--gold)}
+.role-pick{display:flex;flex-direction:column;gap:10px}
+.role-opt{display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--card);text-align:left;color:var(--text);width:100%}
+.role-opt.on{border-color:rgba(129,140,248,0.5);background:rgba(129,140,248,0.06)}
+.role-opt .pr{margin-left:auto;text-align:right}
+.role-opt .pr b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--gold)}
+.role-opt .pr s{font-size:11px;color:var(--dim)}
+.login{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:20px}
+.login-box{width:100%;max-width:400px}
+.login-box h1{font-size:26px;text-align:center;margin-bottom:6px}
+.login-box>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:26px}
+.err{color:var(--red);font-size:12px;min-height:18px;margin-top:8px;text-align:center}
+.tunnel-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-bottom:8px}
+.blocks{display:flex;flex-direction:column;gap:10px}
+.blk{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.blk .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:14px;margin-bottom:6px}
+.blk .c{font-size:13px;color:var(--muted);white-space:pre-line}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.sim{background:rgba(251,191,36,0.03);border:1px solid rgba(251,191,36,0.12);border-radius:14px;padding:20px}
+.sim-r{margin-bottom:18px}
+.sim-r .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.sim-r .top b{font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.sim-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sim-out div{text-align:center;padding:14px 6px;border-radius:10px;background:var(--card2)}
+.sim-out b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.sim-out span{font-size:11px;color:var(--dim)}
+.formation-frame{width:100%;aspect-ratio:16/10;min-height:420px;border:1px solid var(--border);border-radius:14px;background:#0a0a0f;display:block}
+@media(max-width:600px){.formation-frame{aspect-ratio:auto;height:78vh}}
+</style>
+
+<style>
+/* AI chat */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 220px);min-height:420px;border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:12px 15px;border-radius:12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(129,140,248,0.07);border:1px solid rgba(129,140,248,0.14);align-self:flex-start}
+.msg.me{background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.16);align-self:flex-end}
+.msg .cp{display:block;margin-top:8px;font-size:11px;color:var(--dim);background:none;border:1px solid var(--border);border-radius:6px;padding:3px 9px;width:max-content}
+.msg .cp:hover{color:var(--gold)}
+.chat-bar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:rgba(10,10,15,0.6)}
+.chat-bar textarea{flex:1;min-height:46px;max-height:140px;resize:none}
+.typing{font-size:12px;color:var(--dim);padding:0 18px 10px}
+</style>
+
+<style>
+/* QG */
+.add{display:flex;gap:8px;margin-bottom:16px}
+.qg-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.qg-card+.qg-card{margin-top:8px}
+.qg-card .body{flex:1;min-width:0}
+.qg-card .t{font-weight:600;font-size:14px}
+.qg-card .d{font-size:13px;color:var(--muted);margin-top:3px;white-space:pre-line}
+.x{background:none;border:none;color:var(--dim);font-size:18px;line-height:1;padding:2px 6px;border-radius:5px}
+.x:hover{color:var(--red);background:rgba(248,113,113,0.08)}
+.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);background:none;flex-shrink:0;display:grid;place-items:center;color:#0A0A0F;font-size:12px;font-weight:700;margin-top:1px}
+.chk.on{background:var(--green);border-color:var(--green)}
+.done .t{text-decoration:line-through;color:var(--dim)}
+.road{position:relative;padding-left:22px}
+.road::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.road-i{position:relative;padding:0 0 18px}
+.road-i::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--dot,rgba(226,232,240,0.2))}
+.sel-sm{padding:6px 10px;font-size:12px;border-radius:7px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text);outline:none}
+.sel-sm option{background:#16161F}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#16161F;border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:9px;font-size:13px;transition:all .2s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<style>
+/* QG — carte des mondes */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(90deg,rgba(129,140,248,0.06),rgba(251,191,36,0.04));margin-bottom:16px}
+.hud-av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0A0A0F;background:linear-gradient(135deg,var(--gold),#F59E0B);box-shadow:0 0 24px rgba(251,191,36,0.35)}
+.hud-t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px}
+.hud-s{font-size:12px;color:var(--muted)}
+.hud-xp{flex:1;min-width:220px;max-width:420px}
+.bar{height:8px;border-radius:5px;background:rgba(255,255,255,0.06);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--indigo),var(--gold));transition:width .4s}
+.map{position:relative;aspect-ratio:16/9;min-height:520px;border-radius:20px;border:1px solid var(--border);overflow:hidden;background:radial-gradient(ellipse 50% 45% at 46% 46%,rgba(34,211,238,0.10),transparent 70%),radial-gradient(ellipse at 15% 20%,rgba(129,140,248,0.10),transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(251,191,36,0.07),transparent 50%),#07070C}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 33% 72%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 58% 12%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 78% 44%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 91% 83%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 22% 91%,rgba(255,255,255,.4),transparent),radial-gradient(1.5px 1.5px at 66% 58%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 5% 45%,rgba(255,255,255,.5),transparent);background-size:100% 100%;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.6}to{opacity:1}}
+.links{position:absolute;inset:0;width:100%;height:100%}
+.links line{stroke:rgba(226,232,240,0.12);stroke-width:.25;stroke-dasharray:1 1.2;vector-effect:non-scaling-stroke}
+.world{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:var(--text);padding:6px;border-radius:14px;transition:transform .2s}
+.world:hover{transform:translate(-50%,-50%) scale(1.07)}
+.world:focus-visible{outline:2px solid var(--h);outline-offset:4px}
+.orb{--p:0;position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--h) calc(var(--p)*1%),rgba(255,255,255,0.08) 0);box-shadow:0 0 34px color-mix(in srgb,var(--h) 45%,transparent)}
+.world.core .orb{width:104px;height:104px}
+.orb-in{width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--h) 55%,#fff 0%),color-mix(in srgb,var(--h) 30%,#0A0A0F) 60%,#0A0A0F)}
+.orb-in b{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.world.core .orb-in b{font-size:22px}
+.orb.sm{width:56px;height:56px}
+.w-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;margin-top:6px;white-space:nowrap}
+.w-sub{font-size:11px;color:var(--muted);white-space:nowrap}
+.w-q{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--h) 18%,transparent);color:var(--h);margin-top:2px}
+.w-head{display:flex;align-items:center;gap:16px;margin:20px 0 22px;flex-wrap:wrap}
+.w-head h1{font-size:26px}
+.w-prog{margin-left:auto;min-width:200px}
+@media(max-width:760px){
+  .map{aspect-ratio:auto;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:22px 10px}
+  .links{display:none}
+  .world{position:static;transform:none}
+  .world:hover{transform:scale(1.04)}
+  .world.core{grid-column:1/-1}
+}
+</style>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const BASE_KEYS = {}; // aucune clé dans la page : tout est vérifié par le bot
+const CPA_DEM = 10;
+const ROLE_LABEL = {admin:'Admin',demarcheur:'Démarcheur',pronostiqueur:'Pronostiqueur',agence:'Agence'};
+const ROLE_PREFIX = {demarcheur:'DEM',pronostiqueur:'PRO',agence:'AGE'};
+let keyStore = {created:{}, revoked:[]};   // clés créées depuis l'admin + clés révoquées
+let KEYS = {};
+function rebuildKeys(){
+  const all = Object.assign({}, BASE_KEYS, keyStore.created||{});
+  KEYS = {}; Object.keys(all).forEach(k=>{ if(all[k].role==='admin' || !(keyStore.revoked||[]).includes(k)) KEYS[k]=all[k]; });
+  return all;
+}
+function ALLKEYS(){ return Object.assign({}, BASE_KEYS, keyStore.created||{}); }
+let CELSIUS_UPDATED = '—'; // date du dernier relevé, fournie par le bot
+// Celsius Partner, Affiliate System (relevé manuel)
+// Période sélectionnée pour les stats (défaut = décembre 2026)
+let statsPeriod = 'dec2026';
+const STATS_PERIODS = {
+  'all':{label:'All-time'},
+  'nov2026':{label:'Novembre 2026'},
+  'dec2026':{label:'Décembre 2026'}
+};
+// Stats all-time
+// Chiffres Celsius : chargés depuis le bot (admin : tout ; démarcheur : seulement ses affiliés)
+const AFF_ZERO={users:0,ftd:0,ftdSum:0,depCount:0,depSum:0,ggr:0,ngr:0,credited:0,income:0};
+let AFFILIATES_ALL = [];
+// Stats décembre 2026 (01/12 - 31/12)
+let AFFILIATES_DEC = [];
+function getAffiliates(){
+  if(statsPeriod==='all') return AFFILIATES_ALL;
+  if(statsPeriod==='dec2026'){
+    return AFFILIATES_ALL.map(a=>{
+      const d=AFFILIATES_DEC.find(x=>x.id===a.id);
+      return d ? Object.assign({},a,d) : Object.assign({},a,{users:0,ftd:0,ftdSum:0,depCount:0,depSum:0,ggr:0,ngr:0,credited:0,income:0});
+    });
+  }
+  return AFFILIATES_ALL;
+}
+let AFFILIATES = getAffiliates();
+
+const PLANS = [
+  {id:'demarcheur',k:'Idéal pour démarrer',name:'Démarcheur',d:'Tu contactes des profils ciblés sur les réseaux sociaux avec des méthodes éprouvées. Commission sur chaque conversion.',
+   items:[['Formation prospection complète','149€'],['Scripts de DM haute conversion','49€'],['Templates messages testés','39€'],['Méthodes de ciblage avancées','59€'],['Plateforme formation IA 24/7','79€'],['Guides stratégie réseaux sociaux','39€'],['Tableau de bord performances','29€'],['Accès groupe privé Telegram','29€/mois'],['Support communauté 7j/7','19€/mois']],
+   total:'+490€',price:'24,99€',old:'349,99€'},
+  {id:'pronostiqueur',k:'Le plus demandé',name:'Pronostiqueur',pop:true,d:'Tu analyses les matchs, tu publies des pronos de qualité et tu monétises via les codes bookmakers. Formation complète incluse.',
+   items:[['Formation analyse sportive complète','199€'],['Méthode d’analyse exclusive','79€'],['Stratégie monétisation codes bookmakers','69€'],['Accès données stats avancées','49€/mois'],['Templates publications pronos','39€'],['Plateforme formation IA 24/7','79€'],['Tableau de bord performances','29€'],['Canal privé experts + accompagnement','29€/mois'],['Support prioritaire 7j/7','19€/mois']],
+   total:'+590€',price:'25,99€',old:'349,99€'},
+  {id:'agence',k:'Programme avancé',name:'Lancer ton agence',d:'Tu répliques le système complet. Tu apprends à recruter, former et gérer ta propre équipe. Le programme le plus complet.',
+   items:[['Formation business complète A-Z','499€'],['Système recrutement clé en main','199€'],['Formation management d’équipe','149€'],['Templates process et onboarding','79€'],['Plateforme formation IA 24/7','79€'],['Accompagnement 1-on-1 mensuel','99€/mois'],['Accès outils gestion d’agence','59€'],['Groupe privé fondateurs','49€/mois'],['Support prioritaire illimité','29€/mois']],
+   total:'+2 549€',price:'249,99€',old:'1 999,99€'}
+];
+
+const FORM_ROLES = {
+  demarcheur:{q4t:'Ton expérience en prospection',q4s:'Même débutant, dis-nous ce que tu sais faire.',exp:'As-tu déjà fait de la prospection ou du démarchage en ligne ?',expP:'Même informelle : vente, affiliation, MLM, freelance...',q5t:'Tes compétences social media',q1:'As-tu des comptes réseaux sociaux actifs ? Lesquels ?',q1P:'Instagram, TikTok, Twitter... avec combien d’abonnés environ',q2:'C’est quoi pour toi un bon message de prospection ?',q2P:'Décris en quelques lignes comment tu approcherais quelqu’un...',budget:false},
+  pronostiqueur:{q4t:'Ton rapport au sport',q4s:'On veut savoir ce que tu suis et comment.',exp:'Tu suis quels sports et quelles ligues régulièrement ?',expP:'Foot, basket, tennis... Ligue 1, Premier League, NBA...',q5t:'Ton expérience en pronos',q1:'As-tu déjà fait des pronostics ? Si oui, comment ?',q1P:'Perso, sur une app, sur un canal, avec des potes...',q2:'Comment tu analyses un match avant de donner un prono ?',q2P:'Stats, forme, compo, cotes... Explique ta méthode',budget:false},
+  agence:{q4t:'Ton expérience business',q4s:'Dis-nous où tu en es dans ton parcours.',exp:'As-tu déjà lancé un business ou un projet en ligne ?',expP:'E-commerce, freelance, affiliation, dropshipping, autre...',q5t:'Tes ambitions',q1:'C’est quoi ton objectif de revenu mensuel à 6 mois ?',q1P:'Sois réaliste mais ambitieux',q2:'As-tu déjà managé ou recruté des gens ?',q2P:'Même informellement : équipe, projet, groupe...',budget:true}
+};
+
+const SCRIPTS = ['Premier contact','Relance','Story reply','DM like','Intro service','C’est quoi','C’est combien','Pas le temps','Arnaque','Réfléchir','Closing doux','Closing direct','TikTok DM','Comment TikTok','Suivi J+1','Suivi J+7','Témoignage','Parrainage','Prospect froid','Appel','Prix','Confiance','Timing','Groupe','Équipe','Promo','Remerciement','Bienvenue','Avis négatif','Clôture'];
+
+const PRES_BLOCKS = [
+  {t:'Ton rôle de Démarcheur',c:'En tant que démarcheur, ta mission est de prospecter, contacter et convertir des influenceurs sur les réseaux sociaux. Tu es en première ligne — c’est toi qui fais grandir le réseau.'},
+  {t:'Ce que tu vas apprendre',c:'• Prospection via les réseaux sociaux (Instagram, TikTok, Telegram, Snapchat, Twitter, WhatsApp et bien d’autres)\n• Techniques de conversion et de closing\n• Gestion de ton pipeline de prospects au quotidien'},
+  {t:'Tes accès',c:'• Liste de scripts IA personnalisés\n• Assistant IA disponible 24/7\n• Outil de prospection avancée',badge:'Valeur 75 000€'},
+  {t:'Tes objectifs',c:'• 200 nouveaux messages envoyés par jour\n• Connexion quotidienne au dashboard\n• Utilisation des scripts fournis\n• Utilisation de tous nos outils'}
+];
+const LOCKED = [['Automatisations avancées','Dès 1 000€ de CA'],['Réseau Élite','Dès 2 500€ de CA'],['Programme Closing','Dès 5 000€ de CA']];
+const RULES = ['Qualité avant quantité — pas de spam','Tes accès, scripts et outils sont strictement personnels','Communication professionnelle uniquement','Aucune promesse de revenus garantis'];
+
+const QG_DEFAULT = {ideas:[],todos:[],autos:[],notes:[],roadmap:[]}; // le contenu du QG est stocké sur le bot (admin)
+
+const AI_SYS_DEM = "";
+const AI_SYS_QG = "";
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n||0);
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const store = {
+  get(k,d){try{const v=localStorage.getItem('ic_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('ic_'+k,JSON.stringify(v))}catch(e){}},
+  sget(k,d){try{const v=localStorage.getItem('ic_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  sset(k,v){try{if(v==null)localStorage.removeItem('ic_'+k);else localStorage.setItem('ic_'+k,JSON.stringify(v))}catch(e){}}
+};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),1800)}
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{if(btn){btn.textContent='Copié';setTimeout(()=>btn.textContent='Copier',1400)}else toast('Copié')}).catch(()=>toast('Copie impossible ici'))}
+
+/* ================= STATE ================= */
+let S = {
+  session: store.sget('session', null), // {key,name,role}
+  form: {step:1, role:'demarcheur', data:{}},
+  sim: {p:20, f:5},
+  tunnel: 0,
+  adminTab: 'qg-ideas',
+  chats: {dem:[], qg:[]},
+  aiBusy:false
+};
+// Données : localStorage + bot Railway (voir PERSISTENCE)
+let attributions = store.get('attributions', {}); // affiliateId -> key
+let paid = store.get('paid', {});                 // key -> amount paid
+let contratsPseudo = store.get('contratsPseudo', {}); // pseudoCelsius -> demarcheurKey (depuis les contrats bot)
+
+// Matching auto : rattache les affiliés aux démarcheurs via les pseudos Celsius des contrats
+function autoMatch(){
+  const affIds = AFFILIATES_ALL.map(a=>a.id.toLowerCase());
+  let changed = false;
+  for(const [pseudo, key] of Object.entries(contratsPseudo)){
+    // Cherche si ce pseudo correspond à un affilié non encore rattaché
+    const aff = AFFILIATES_ALL.find(a => a.id.toLowerCase() === pseudo.toLowerCase());
+    if(aff && !attributions[aff.id]){
+      attributions[aff.id] = key;
+      changed = true;
+    }
+  }
+  if(changed){ store.set('attributions', attributions); }
+  return changed;
+}
+// Enregistre un contrat pour le matching (appelé quand on reçoit les données du bot)
+function enregistrerContrat(pseudoCelsius, demarcheurKey){
+  if(!pseudoCelsius || !demarcheurKey) return;
+  contratsPseudo[pseudoCelsius] = demarcheurKey;
+  store.set('contratsPseudo', contratsPseudo);
+  autoMatch();
+}
+let QG = JSON.parse(JSON.stringify(QG_DEFAULT));
+let candidatures = [];
+let qgVersion = null, attrVersion = null;
+
+/* ================= ROUTES ================= */
+const ROUTES = {
+  accueil:{role:null,label:'Accueil'},
+  candidater:{role:null,label:'Candidater'},
+  connexion:{role:null,label:'Connexion'},
+  confidentialite:{role:null,label:'Confidentialité'},
+  bienvenue:{role:'demarcheur'},
+  dashboard:{role:'demarcheur',label:'Accueil'},
+  formation:{role:'demarcheur',label:'Formation'},
+  scripts:{role:'demarcheur',label:'Messages prêts'},
+  coach:{role:'demarcheur',label:'Formation IA'},
+  outils:{role:'demarcheur',label:'Simulateur'},
+  aide:{role:'demarcheur',label:'Aide'},
+  espace:{role:'pa',label:'Mon espace'},
+  'admin':{role:'admin',label:'Vue d’ensemble'},
+  'admin-affilies':{role:'admin',label:'Affiliés'},
+  'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
+  'admin-paiements':{role:'admin',label:'Paiements'},
+  'admin-candidatures':{role:'admin',label:'Candidatures'},
+  'admin-cles':{role:'admin',label:'Clés'},
+  'admin-qg':{role:'admin',label:'QG'}
+};
+const NAV = {
+  public:['accueil','candidater'],
+  demarcheur:['dashboard','formation','scripts','coach','outils','aide'],
+  pronostiqueur:['espace'],
+  agence:['espace'],
+  admin:['admin','admin-affilies','admin-demarcheurs','admin-paiements','admin-candidatures','admin-cles','admin-qg']
+};
+function role(){return S.session?S.session.role:null}
+function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):(r==='pronostiqueur'||r==='agence')?'espace':'accueil'}
+function allowed(need){const r=role();if(!need||r==='admin')return true;if(need==='pa')return r==='pronostiqueur'||r==='agence';return r===need}
+function current(){const h=(location.hash||'').replace('#','');return ROUTES[h]?h:''}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+
+function render(){
+  let r = current() || home();
+  const need = ROUTES[r].role;
+  if(need && !allowed(need)){ if(!role()) store.set('apres',r); r = role()? home() : 'connexion'; if(location.hash!=='#'+r){history.replaceState(null,'','#'+r);} }
+  if(!need && role() && r!=='accueil' && r!=='candidater'){ r = home(); history.replaceState(null,'','#'+r); }
+  if(r!=='admin-qg') S.world=null;
+  renderNav(r);
+  const app=$('app');
+  const fn = PAGES[r] || PAGES.accueil;
+  app.innerHTML = fn();
+  if(AFTER[r]) AFTER[r]();
+  chargerFormation();
+  if(!S._keepScroll) window.scrollTo(0,0);
+  S._keepScroll=false;
+}
+function renderNav(r){
+  const rl = role();
+  const items = rl ? NAV[rl] : NAV.public;
+  $('brand').setAttribute('href','#'+home());
+  $('brand-sub').textContent = rl==='admin'?'Admin':rl?'Espace '+ROLE_LABEL[rl].toLowerCase():'';
+  $('nav-links').innerHTML = items.map(id=>'<a onclick="S.world=null" class="nav-link'+(id===r||(r==='bienvenue'&&id==='formation')?' on':'')+'" href="#'+id+'">'+esc(ROUTES[id].label)+'</a>').join('');
+  $('nav-right').innerHTML = rl
+    ? '<span class="who">Connecté : <b>'+esc(S.session.name)+'</b></span><button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>'
+    : '<a class="btn btn-ghost btn-sm" href="#connexion">Espace membre</a><a class="btn btn-gold btn-sm" href="#candidater">Candidater</a>';
+}
+window.addEventListener('hashchange',render);
+
+/* ================= AUTH ================= */
+async function login(){
+  const v=($('key-in').value||'').trim().toUpperCase();
+  if(!v){$('login-err').textContent='Entre ta clé.';return}
+  $('login-err').textContent='Vérification…';
+  const info=await checkKeyRemote(v);
+  $('login-err').textContent='';
+  if(info&&info.revoked){$('login-err').textContent='Cette clé a été désactivée.';return}
+  if(info&&info.limite){$('login-err').textContent='Trop d’essais. Réessaie dans quelques minutes.';return}
+  if(!info){$('login-err').textContent='Connexion au serveur impossible. Réessaie dans un instant.';return}
+  if(info.invalid){$('login-err').textContent='Clé invalide.';return}
+  const k=info;
+  S.session={key:v,name:k.name,role:k.role};
+  store.sset('session',S.session);
+  S.tunnel=0;
+  const apres=store.get('apres',null); store.set('apres',null);
+  go(apres&&ROUTES[apres]&&allowed(ROUTES[apres].role)?apres:home());
+  syncAll();
+}
+function logout(){logoutContenu();S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
+
+/* ================= COMPUTED ================= */
+function demKeys(){return Object.keys(KEYS).filter(k=>KEYS[k].role==='demarcheur')}
+let cpaRates = store.get('cpaRates', {}); // affiliateId -> CPA démarcheur
+let myCpaRates = store.get('myCpaRates', {}); // affiliateId -> Mon CPA (ce que je touche par FTD)
+let MY_CPA_DEFAULT = 0; // CPA par défaut (fourni par le bot, admin uniquement)
+function rate(a){const r=cpaRates[a.id];return (r===0||r)?r:CPA_DEM}
+function myRate(a){const r=myCpaRates[a.id];return (r===0||r)?r:MY_CPA_DEFAULT}
+function affOf(key){return getAffiliates().filter(a=>attributions[a.id]===key)}
+function demStats(key){
+  const affs=affOf(key);
+  const ftd=affs.reduce((s,a)=>s+a.ftd,0);
+  const dep=affs.reduce((s,a)=>s+a.depSum,0);
+  const gains=affs.reduce((s,a)=>s+a.ftd*rate(a),0);
+  const pay=paid[key]||0;
+  return {affs,ftd,dep,gains,paid:pay,due:Math.max(0,gains-pay)};
+}
+function totals(){return getAffiliates().reduce((t,a)=>{['users','ftd','ftdSum','depCount','depSum','ggr','ngr','credited','income'].forEach(k=>t[k]+=a[k]);return t},{users:0,ftd:0,ftdSum:0,depCount:0,depSum:0,ggr:0,ngr:0,credited:0,income:0})}
+function totalDue(){return demKeys().reduce((s,k)=>s+demStats(k).due,0)}
+
+/* ================= PAGES ================= */
+const PAGES = {}, AFTER = {};
+
+/* ---------- Accueil ---------- */
+PAGES.accueil = () => `
+<section class="hero">
+  <span class="chip"><i></i>Recrutement ouvert</span>
+  <h1>Gagne de l'argent avec le <em>sport</em> et les <em>réseaux sociaux</em></h1>
+  <p>Rejoins un réseau structuré, formé et accompagné. Choisis ton rôle, suis ta formation, et commence à générer des revenus dès la première semaine.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#candidater">Candidater</a><button class="btn btn-ghost" onclick="document.getElementById('parcours').scrollIntoView()">Découvrir les parcours</button></div>
+  <div class="facts">
+    <div class="fact"><div class="num">3</div><div class="lb">Parcours disponibles</div></div>
+    <div class="fact"><div class="num">100%</div><div class="lb">En ligne, à ton rythme</div></div>
+    <div class="fact"><div class="num">24/7</div><div class="lb">Assistant IA dédié</div></div>
+    <div class="fact"><div class="num">48h</div><div class="lb">Réponse à ta candidature</div></div>
+  </div>
+</section>
+
+<section class="sec" id="parcours">
+  <div class="sec-h"><div class="eyebrow">3 parcours disponibles</div><h2>Choisis ton parcours</h2><p>Trois rôles, trois façons de gagner. Formation complète et accompagnement inclus.</p></div>
+  <div class="plans">${PLANS.map(p=>`
+    <div class="plan${p.pop?' pop':''}">${p.pop?'<span class="tag">Populaire</span>':''}
+      <div class="k">${esc(p.k)}</div><h3>${esc(p.name)}</h3><p class="d">${esc(p.d)}</p>
+      <ul>${p.items.map(i=>`<li>${esc(i[0])}<span>val. ${esc(i[1])}</span></li>`).join('')}</ul>
+      <div class="tot">Valeur totale : <b>${esc(p.total)}</b> de contenu</div>
+      <div class="price"><b>${esc(p.price)}</b><s>${esc(p.old)}</s></div>
+      <div class="pn">Paiement après validation — rien à payer maintenant</div>
+      <button class="btn ${p.pop?'btn-gold':'btn-ghost'}" onclick="pickPlan('${p.id}')">Postuler maintenant</button>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">Processus simple</div><h2>Comment ça marche</h2><p>De la candidature à tes premiers revenus, en 4 étapes.</p></div>
+  <div class="steps4">
+    ${[['Choisis ton parcours','Démarcheur, pronostiqueur ou agence — sélectionne le rôle qui te correspond.'],['Remplis ta candidature','Un formulaire adapté à ton profil. On veut des gens motivés, pas des touristes.'],['Suis ta formation','Une IA te forme de façon personnalisée. Tu avances à ton rythme, module par module.'],['Commence à gagner','Tu reçois ta clé, tu appliques, et tu génères tes premiers revenus.']].map((s,i)=>`<div class="stp"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">Profil recherché</div><h2>Ce qu'on attend de toi</h2><p>On ne prend pas tout le monde. On cherche des profils sérieux, motivés et prêts à bosser.</p></div>
+  <div class="steps4">
+    ${[['De la motivation','Pas besoin d’expérience, mais il faut être prêt à apprendre et à appliquer.'],['Du temps à investir','Minimum quelques heures par jour. Ce n’est pas un truc à faire entre deux cours.'],['De la discrétion','Nos méthodes et outils sont confidentiels. Ce qui se passe dans le réseau reste dans le réseau.'],['Un vrai objectif','Tu veux te créer un revenu en ligne, pas juste « tester pour voir ».']].map((s,i)=>`<div class="stp"><div class="n">${String.fromCharCode(65+i)}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="cta-box">
+    <div class="eyebrow">Appel découverte</div>
+    <h2 style="margin-top:10px">Tu veux en savoir plus ?</h2>
+    <p>Écris-nous sur Telegram : on t'explique le fonctionnement, on répond à tes questions et on voit quel parcours te correspond.</p>
+    <a class="btn btn-gold" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Nous écrire sur Telegram</a>
+    <div class="note">Sans engagement · 100% gratuit · @ZakPartner</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><div class="eyebrow">Questions fréquentes</div><h2>FAQ</h2></div>
+  <div class="faq">
+    ${[['J’ai besoin d’expérience ?','Non. La formation est faite pour t’apprendre tout de zéro. Ce qu’on demande c’est de la motivation et du sérieux.'],['Combien je peux gagner ?','Ça dépend de ton investissement. Pas de promesse irréaliste — tes résultats dépendent de toi.'],['La formation est en ligne ?','Oui, 100% en ligne. Une IA te guide à travers chaque module. Tu avances à ton rythme.'],['Je peux changer de parcours ?','Oui. Un démarcheur qui veut devenir pronostiqueur ou lancer son agence peut évoluer. Le réseau récompense ceux qui progressent.'],['C’est quoi la clé d’accès ?','Une fois validé, tu reçois un accès personnel et sécurisé à ta formation et tes outils. Cet accès est révocable.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="cta-box"><h2>Prêt à commencer ?</h2><p>Les places sont limitées. Si t'es motivé et sérieux, on a une place pour toi.</p><a class="btn btn-gold" href="#candidater">Remplir ma candidature</a></div>
+</section>
+<footer class="foot">© 2026 Affiliation · Tous droits réservés · <a href="#confidentialite" style="color:inherit">Confidentialité</a></footer>`;
+PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
+  <div class="page-h"><div><div class="eyebrow">Informations</div><h1>Confidentialité</h1><p>Ce que nous faisons de tes données, simplement.</p></div></div>
+  <div class="card" style="line-height:1.7">
+    <h3>Données collectées</h3>
+    <p>Quand tu candidates : les réponses du formulaire (prénom, nom, email, Telegram, disponibilités, motivation et réponses liées au rôle choisi). Quand tu utilises ton espace : ta clé d'accès et, pour les démarcheurs, les contrats envoyés via le bot Telegram.</p>
+    <h3>Utilisation</h3>
+    <p>Ces données servent uniquement à étudier ta candidature, te donner accès à ton espace, suivre tes contrats et calculer tes commissions. Elles ne sont ni vendues ni cédées.</p>
+    <h3>Stockage</h3>
+    <p>Les données sont stockées sur notre serveur (hébergé chez Railway) et, pour ta session, dans ton navigateur. Elles sont conservées le temps de la relation, puis supprimées sur demande.</p>
+    <h3>Tes droits</h3>
+    <p>Tu peux demander à consulter, corriger ou supprimer tes données à tout moment : écris à <a href="https://t.me/ZakPartner" target="_blank" rel="noopener" style="color:var(--gold)">@ZakPartner</a> sur Telegram.</p>
+    <h3>Âge</h3>
+    <p>Les activités liées aux jeux d'argent sont réservées aux personnes majeures. Les candidatures de mineurs ne sont pas acceptées.</p>
+  </div>
+</div>`;
+function pickPlan(id){S.form={step:2,role:id,data:{}};go('candidater')}
+
+/* ---------- Candidater ---------- */
+PAGES.candidater = () => {
+  const f=S.form, R=FORM_ROLES[f.role], P=PLANS.find(p=>p.id===f.role), d=f.data, T=6;
+  if(f.sent) return `<div class="wrap narrow"><div class="card" style="text-align:center;padding:48px 24px">
+    <div class="eyebrow">Candidature reçue</div><h1 style="font-size:26px;margin:10px 0">Merci ${esc(d.prenom||'')} !</h1>
+    <p class="c-muted">On revient vers toi sous 48h. Garde un œil sur ton Telegram.</p>
+    <div style="margin-top:24px"><a class="btn btn-ghost" href="#accueil">Retour à l'accueil</a></div></div></div>`;
+  const inp=(k,label,ph,type)=>`<div class="field"><label>${label}</label><input class="inp" data-k="${k}" type="${type||'text'}" placeholder="${esc(ph||'')}" value="${esc(d[k]||'')}"></div>`;
+  const ta=(k,label,ph)=>`<div class="field"><label>${label}</label><textarea class="inp" data-k="${k}" placeholder="${esc(ph||'')}">${esc(d[k]||'')}</textarea></div>`;
+  let body='';
+  if(f.step===1) body=`<h2>Quel parcours t'intéresse ?</h2><p class="c-muted" style="margin:4px 0 18px">Choisis le rôle qui te correspond le mieux.</p>
+    <div class="role-pick">${PLANS.map(p=>`<button class="role-opt${f.role===p.id?' on':''}" onclick="S.form.role='${p.id}';render()"><div class="mono">${p.name.slice(0,2).toUpperCase()}</div><div><div class="li-t">${esc(p.name)}</div><div class="li-d">${esc(p.k)}</div></div><div class="pr"><b>${esc(p.price)}</b><s>${esc(p.old)}</s></div></button>`).join('')}</div>`;
+  if(f.step===2) body=`<h2>Comment tu t'appelles ?</h2><p class="c-muted" style="margin:4px 0 18px">On a besoin de quelques infos pour te recontacter.</p>
+    <div class="grid g2">${inp('prenom','Prénom','Ton prénom')}${inp('nom','Nom','Ton nom')}</div>${inp('email','Email','ton@email.com','email')}`;
+  if(f.step===3) body=`<h2>Parle-nous un peu de toi</h2><p class="c-muted" style="margin:4px 0 18px">Quelques détails pour mieux te connaître.</p>
+    <div class="grid g2">${inp('age','Âge','18','number')}${inp('ville','Ville','Paris')}</div><div class="grid g2">${inp('tel','Téléphone','06...','tel')}${inp('reseau','Instagram / TikTok','@ton_compte')}</div>${inp('telegram','Telegram','@ton_pseudo')}`;
+  if(f.step===4) body=`<h2>${esc(R.q4t)}</h2><p class="c-muted" style="margin:4px 0 18px">${esc(R.q4s)}</p>
+    <div class="field"><label>Combien d'heures par jour peux-tu consacrer ?</label><select class="inp" data-k="heures">${['','Moins d’1h','1 à 2h','2 à 4h','4h et plus'].map(o=>`<option${d.heures===o?' selected':''}>${o}</option>`).join('')}</select></div>${ta('exp',R.exp,R.expP)}`;
+  if(f.step===5) body=`<h2>${esc(R.q5t)}</h2><p class="c-muted" style="margin:4px 0 18px">Ça nous aide à évaluer ton profil.</p>${ta('q1',R.q1,R.q1P)}${ta('q2',R.q2,R.q2P)}
+    ${R.budget?`<div class="field"><label>Quel budget peux-tu investir pour te lancer (hors formation) ?</label><select class="inp" data-k="budget">${['','Moins de 500€','500 à 1 000€','1 000 à 3 000€','Plus de 3 000€'].map(o=>`<option${d.budget===o?' selected':''}>${o}</option>`).join('')}</select></div>`:''}`;
+  if(f.step===6) body=`<h2>Dernière question</h2><p class="c-muted" style="margin:4px 0 18px">Dis-nous pourquoi on devrait te prendre.</p>${ta('motivation','Pourquoi tu veux nous rejoindre ? Qu’est-ce qui te motive ?','Sois honnête et précis...')}
+    <div class="blk" style="margin-top:6px"><div class="t">Parcours sélectionné<span class="c-gold">${esc(P.price)} <s class="c-dim" style="font-weight:400">${esc(P.old)}</s></span></div><div class="c">${esc(P.name)} — paiement après validation uniquement</div></div>
+    <p class="note">En soumettant ce formulaire, tu acceptes que tes informations soient traitées dans le cadre de ta candidature. Réponse sous 48h.</p>
+    <div class="err" id="form-err"></div>`;
+  return `<div class="wrap narrow">
+    <div class="tunnel-head"><span>Candidature · ${esc(P.name)}</span><span>Étape ${f.step} / ${T}</span></div>
+    <div class="stepper">${Array.from({length:T},(_,i)=>`<i class="${i<f.step?'on':''}"></i>`).join('')}</div>
+    <div class="card" style="padding:26px;margin-top:16px">${body}
+      <div class="nav-btns">${f.step>1?'<button class="btn btn-ghost" onclick="formStep(-1)">Retour</button>':'<a class="btn btn-ghost" href="#accueil">Annuler</a>'}
+      ${f.step<T?'<button class="btn btn-gold" onclick="formStep(1)">Continuer</button>':'<button class="btn btn-gold" id="send-btn" onclick="sendForm()">Envoyer ma candidature</button>'}</div>${f.step>=T?'<p class="note" style="margin-top:10px">En envoyant ta candidature, tu acceptes que tes réponses soient utilisées pour étudier ta demande. <a href="#confidentialite" style="color:var(--gold)">Confidentialité</a></p>':''}
+    </div></div>`;
+};
+function grabForm(){document.querySelectorAll('[data-k]').forEach(el=>{S.form.data[el.dataset.k]=el.value.trim()})}
+function formStep(n){
+  grabForm();
+  const d=S.form.data;
+  if(n>0&&S.form.step===2&&(!d.prenom||!d.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))){toast('Prénom et email valide requis');return}
+  S.form.step=Math.max(1,Math.min(6,S.form.step+n));S._keepScroll=false;render();
+}
+async function sendForm(){
+  grabForm();
+  const btn=$('send-btn');btn.disabled=true;btn.textContent='Envoi...';
+  const rec=Object.assign({role:S.form.role,date:new Date().toISOString()},S.form.data);
+  let ok=false;
+  try{
+    const r=await fetch('https://inner-circle-bot-production.up.railway.app/api/candidature',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(rec)});
+    if(r.ok) ok=true;
+  }catch(e){}
+  if(!ok){
+    // Sauvegarde locale en fallback
+    const local=store.get('candidatures_local',[]);local.push(rec);store.set('candidatures_local',local);
+    ok=true;
+  }
+  S.form.sent=true;render();
+}
+
+/* ---------- Connexion ---------- */
+PAGES.connexion = () => `<div class="login"><div class="login-box">
+  <div style="text-align:center;margin-bottom:18px"><span class="brand-mark" style="width:44px;height:44px;border-radius:12px;font-size:16px;display:inline-grid">IC</span></div>
+  <h1>Espace membre</h1><p>Entre ta clé d'accès pour continuer.</p>
+  <div class="field"><input class="inp" id="key-in" placeholder="IC-XXX-XXXXXXXX" autocomplete="off" style="text-align:center;letter-spacing:.08em;font-size:15px"></div>
+  <button class="btn btn-gold" style="width:100%;padding:13px" onclick="login()">Accéder</button>
+  <div class="err" id="login-err"></div>
+  <p class="note" style="text-align:center;margin-top:18px">Pas de clé ? <a class="c-gold" href="#candidater">Candidater</a></p>
+</div></div>`;
+AFTER.connexion = () => {const i=$('key-in');i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter')login()})};
+
+/* ---------- Démarcheur : tunnel d'accueil ---------- */
+const TUNNEL = ['Présentation','Rémunération','Formation','Scripts','Terminé'];
+function simHTML(){
+  const ftd=S.sim.p*S.sim.f;
+  return `<div class="sim">
+    <div class="li-t c-gold" style="margin-bottom:14px">Simulateur de gains</div>
+    <div class="sim-r"><div class="top"><span>Profils ramenés / mois</span><b id="sp">${S.sim.p}</b></div><input type="range" min="1" max="100" value="${S.sim.p}" oninput="S.sim.p=+this.value;updSim()"></div>
+    <div class="sim-r"><div class="top"><span>FTD validés par profil</span><b id="sf">${S.sim.f}</b></div><input type="range" min="1" max="100" value="${S.sim.f}" oninput="S.sim.f=+this.value;updSim()"></div>
+    <div class="sim-out"><div><b id="sftd">${ftd}</b><span>FTD générés</span></div><div><b class="c-indigo">10€</b><span>CPA / FTD</span></div><div style="background:rgba(251,191,36,0.07)"><b class="c-gold" id="stot">${eur(ftd*CPA_DEM)}</b><span>Gains estimés</span></div></div>
+    <p class="note" style="text-align:center">Estimation indicative — + primes mensuelles selon tes performances</p></div>`;
+}
+function updSim(){const f=S.sim.p*S.sim.f;$('sp').textContent=S.sim.p;$('sf').textContent=S.sim.f;$('sftd').textContent=f;$('stot').textContent=eur(f*CPA_DEM)}
+PAGES.bienvenue = () => {
+  const i=S.tunnel, n=S.session.name;
+  let b='';
+  if(i===0) b=`<h1 style="font-size:24px">Bienvenue ${esc(n)}</h1><p class="c-muted" style="margin:6px 0 18px">Félicitations, tu fais désormais partie d'Affiliation. Tu as fait le bon choix — maintenant c'est à toi de jouer.</p>
+    <div class="blocks">${PRES_BLOCKS.map(x=>`<div class="blk"><div class="t">${esc(x.t)}${x.badge?`<span class="badge b-gold">${esc(x.badge)}</span>`:''}</div><div class="c">${esc(x.c)}</div></div>`).join('')}</div>
+    <div class="blk" style="margin-top:10px;text-align:center;border-color:rgba(251,191,36,0.2);background:rgba(251,191,36,0.04)"><div class="c c-gold" style="font-weight:600">Ceux qui réussissent ici sont ceux qui passent à l'action. Tu as tous les outils. Le seul ingrédient qui manque, c'est toi.</div></div>`;
+  if(i===1) b=`<h1 style="font-size:24px">Rémunération</h1><p class="c-muted" style="margin:6px 0 18px">Comment tu es payé.</p>
+    <div class="blk" style="margin-bottom:14px"><div class="c">Tu touches <b class="c-gold">10€ de CPA</b> pour chaque FTD validé que tu génères.\nUn FTD = un joueur ramené par un de tes affiliés qui fait son premier dépôt (20€ minimum).\nEn plus du CPA, des primes mensuelles sont distribuées selon tes performances.\nPaiement entre le 5 et le 10 de chaque mois.</div></div>${simHTML()}`;
+  if(i===2) b=`<h1 style="font-size:24px">Formation</h1><p class="c-muted" style="margin:6px 0 18px">11 modules commentés : ton rôle, rémunération, règle d'or, identité pro, bases de l'affiliation, règles absolues, méthode en 6 étapes, grille de contrats, closing et IA. Lance l'audio et suis jusqu'au bout.</p>
+    <iframe class="formation-frame" data-formation title="Formation Démarcheurs"></iframe>`;
+  if(i===3) b=`<h1 style="font-size:24px">Tes 30 scripts</h1><p class="c-muted" style="margin:6px 0 18px">Une situation pour chaque étape de la conversation. Retrouve-les à tout moment dans l'onglet Scripts.</p>${scriptsGrid()}`;
+  if(i===4) b=`<div style="text-align:center;padding:20px 0"><div class="eyebrow">Formation terminée</div><h1 style="font-size:26px;margin:10px 0">Tu es prêt, ${esc(n)}.</h1><p class="c-muted">Ton espace est débloqué : dashboard, scripts, formation IA et outils.</p></div>`;
+  return `<div class="wrap narrow">
+    <div class="tunnel-head"><span>${esc(TUNNEL[i])}</span><span>Étape ${i+1} / ${TUNNEL.length}</span></div>
+    <div class="stepper">${TUNNEL.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+    <div style="margin-top:22px">${b}</div>
+    <div class="nav-btns">${i>0?'<button class="btn btn-ghost" onclick="S.tunnel--;render()">Retour</button>':'<span></span>'}
+    ${i<TUNNEL.length-1?'<button class="btn btn-gold" onclick="S.tunnel++;render()">Suivant</button>':'<button class="btn btn-gold" onclick="finishTunnel()">Accéder à mon dashboard</button>'}</div></div>`;
+};
+function finishTunnel(){store.set('done_'+S.session.key,true);go('dashboard')}
+
+/* ---------- Démarcheur : dashboard ---------- */
+const BOT_URL='https://t.me/affiliationbbot';
+const ETAPES=[
+  ['formation','Faire la formation','20 minutes en audio. Tu sauras quoi dire et comment tu es payé.','#formation','Ouvrir la formation'],
+  ['liste','Repérer 10 influenceurs','Comptes sport ou pronos sur Instagram, TikTok ou Telegram, avec une vraie communauté.','#aide','Voir la méthode'],
+  ['message','Envoyer ton premier message','Copie le message /approche dans Messages prêts et envoie-le à 10 influenceurs.','#scripts','Messages prêts'],
+  ['contrat','Envoyer ton premier contrat','Un influenceur dit oui : dans ton groupe Telegram, tape /contrat et remplis le formulaire.',BOT_URL,'Ouvrir Telegram'],
+  ['crypto','Enregistrer ton adresse crypto','Sans adresse, on ne peut pas te payer. Bouton « Rémunération » dans le /menu du bot.',BOT_URL,'Ouvrir Telegram']
+];
+function etapesFaites(){const d=store.get('etapes_'+S.session.key,{});if(store.get('done_'+S.session.key,false))d.formation=true;return d}
+function cocherEtape(id){const d=store.get('etapes_'+S.session.key,{});d[id]=!d[id];store.set('etapes_'+S.session.key,d);S._keepScroll=true;render()}
+PAGES.dashboard = () => {
+  const st=demStats(S.session.key), faites=etapesFaites();
+  const nb=ETAPES.filter(e=>faites[e[0]]).length, suivante=ETAPES.find(e=>!faites[e[0]]);
+  const chiffre=(l,v,cls,d)=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div><div class="c-dim" style="font-size:12px;margin-top:4px">${d}</div></div>`;
+  return `<div class="wrap">
+  <div class="page-h"><div><div class="eyebrow">Espace démarcheur</div><h1>Salut ${esc(S.session.name)}</h1><p>Ton travail en une phrase : tu trouves des influenceurs, ils signent, tu touches 10 € pour chaque joueur qu'ils ramènent.</p></div></div>
+
+  ${suivante?`<div class="card" style="border-color:rgba(251,191,36,0.25);background:rgba(251,191,36,0.05)">
+    <div class="eyebrow">Ta prochaine étape</div>
+    <h3 style="margin:6px 0 4px">${esc(suivante[1])}</h3><p class="c-muted" style="font-size:14px;margin:0 0 14px">${esc(suivante[2])}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="${suivante[3]}"${suivante[3].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(suivante[4])}</a><button class="btn btn-ghost btn-sm" onclick="cocherEtape('${suivante[0]}')">C'est fait</button></div>
+  </div>`:`<div class="card" style="border-color:rgba(52,211,153,0.25);background:rgba(52,211,153,0.05)"><div class="eyebrow c-green">Tout est en place</div><h3 style="margin:6px 0 4px">Maintenant, on répète</h3><p class="c-muted" style="font-size:14px;margin:0">10 messages par jour, et chaque oui devient un contrat avec /contrat sur Telegram.</p></div>`}
+
+  <div class="section-t">Ta checklist<span class="c-dim" style="font-size:12px;font-weight:400">${nb} / ${ETAPES.length}</span></div>
+  <div class="card" style="padding:8px 16px">${ETAPES.map((e,i)=>`<div class="row" style="gap:12px;padding:10px 0;${i?'border-top:1px solid var(--border)':''}"><button class="chk${faites[e[0]]?' on':''}" onclick="cocherEtape('${e[0]}')" aria-label="Cocher">${faites[e[0]]?'✓':''}</button><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;${faites[e[0]]?'opacity:.5;text-decoration:line-through':''}">${i+1}. ${esc(e[1])}</div></div><a class="c-dim" style="font-size:12px" href="${e[3]}"${e[3].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(e[4])} →</a></div>`).join('')}</div>
+
+  <div class="section-t">Ton argent</div>
+  <div class="grid g3">
+    ${chiffre('Gagné',eur(st.gains),'c-green','Joueurs validés × 10 €')}
+    ${chiffre('À recevoir',eur(st.due),'c-gold','Versé entre le 5 et le 10 du mois')}
+    ${chiffre('Déjà payé',eur(st.paid),'','Total reçu sur ton adresse crypto')}
+  </div>
+  <p class="note">Chiffres Celsius du ${CELSIUS_UPDATED}.</p>
+
+  <div class="section-t">Tes influenceurs</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Influenceur</th><th class="r">Joueurs</th><th class="r">Tes gains</th></tr></thead><tbody>
+    ${st.affs.length?st.affs.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td class="r">${a.ftd}</td><td class="r c-gold">${eur(a.ftd*rate(a))}</td></tr>`).join(''):'<tr><td colspan="3" class="ctr c-dim" style="padding:24px">Pas encore d\'influenceur. Ils apparaissent ici dès que leur contrat est validé.</td></tr>'}
+  </tbody></table></div>
+
+  <div class="section-t">Envoyer un contrat</div>
+  <div class="card"><div class="grid g3" style="gap:14px">
+    ${[['1','L\'influenceur dit oui','Tu lui as présenté l\'offre : jusqu\'à 70 € + 40 %.'],['2','Tape /contrat','Dans ton groupe Telegram avec le bot.'],['3','Remplis et envoie','Tu es prévenu dès qu\'il est validé.']].map(x=>`<div><span class="badge b-gold">${x[0]}</span><div style="font-weight:600;font-size:14px;margin:8px 0 2px">${x[1]}</div><div class="c-muted" style="font-size:13px">${x[2]}</div></div>`).join('')}
+  </div><p class="note" style="margin-top:14px">Il demande plus ? Choisis « Demande spéciale » dans le formulaire (tu touches alors 5 € par joueur).</p></div>
+
+  <div class="section-t">Les mots à connaître</div>
+  <div class="grid g3">
+    ${[['Joueur (FTD)','Une personne qui s\'inscrit avec le lien de ton influenceur et fait son premier dépôt.'],['Contrat','L\'accord avec l\'influenceur : jusqu\'à 70 € par joueur + 40 % des gains.'],['Démarcheur','Toi : tu trouves les influenceurs et tu les fais signer.']].map(g=>`<div class="list-item" style="align-items:flex-start;margin-top:0"><div><div class="li-t">${g[0]}</div><div class="li-d" style="white-space:normal">${g[1]}</div></div></div>`).join('')}
+  </div>
+
+  <div class="section-t">Aussi sur Telegram</div>
+  <p class="c-muted" style="font-size:13px;margin:0">Dans ton groupe, tape <code>/</code> : /formation, /scripts, /assistant, /gains, /simulateur et /aide t'amènent directement à la bonne page.</p>
+  </div>`;
+};
+
+/* ---------- Démarcheur : formation ---------- */
+PAGES.formation = () => `<div class="wrap">
+  <div class="page-h"><div><h1>Formation</h1><p>Revois les modules quand tu veux.</p></div><button class="btn btn-ghost btn-sm" onclick="S.tunnel=0;go('bienvenue')">Revoir le parcours d'accueil</button></div>
+  <iframe class="formation-frame" data-formation title="Formation Démarcheurs"></iframe>
+  <div class="section-t">Modules</div>
+  <div class="grid g2">
+    <div class="list-item"><div class="mono" style="background:rgba(251,191,36,0.1);color:var(--gold)">01</div><div><div class="li-t">Formation Démarcheur</div><div class="li-d">11 modules commentés — ci-dessus</div></div><span class="badge b-on" style="margin-left:auto">Disponible</span></div>
+    <div class="list-item" style="opacity:.6"><div class="mono">02</div><div><div class="li-t">Techniques avancées</div><div class="li-d">Conversion, closing avancé, optimisation</div></div><span class="badge b-off" style="margin-left:auto">Bientôt</span></div>
+  </div></div>`;
+
+/* ---------- Démarcheur : scripts ---------- */
+function scriptsGrid(){return `<div class="grid g3">${SCRIPTS.map((t,i)=>`<div class="list-item clickable" onclick="useScript(${i})"><div class="mono">${String(i+1).padStart(2,'0')}</div><div><div class="li-t">${esc(t)}</div><div class="li-d">Générer avec l'IA</div></div></div>`).join('')}</div>`}
+let RR = []; // bibliothèque de messages : chargée depuis le bot après connexion
+function monTg(){return store.get('tg_'+(S.session&&S.session.key),'')}
+function texteRR(t){const tg=monTg();return t.replace('{TG}',tg?(tg.startsWith('@')?tg:'@'+tg):'@ton_pseudo')}
+function copierRR(a,b,btn){copyText(texteRR(RR[a][2][b][2]),btn)}
+function sauverTg(){const v=($('tg-in').value||'').trim().replace(/\s/g,'');store.set('tg_'+S.session.key,v);S._keepScroll=true;render();toast('Enregistré')}
+PAGES.scripts = () => {
+  if(!CONTENU){chargerContenu();return `<div class="wrap"><div class="card" style="text-align:center;color:var(--muted)">Chargement…</div></div>`}
+  const tg=monTg(), total=RR.reduce((n,x)=>n+x[2].length,0);
+  return `<div class="wrap">
+  <div class="page-h"><div><div class="eyebrow">Réponses rapides</div><h1>Messages prêts</h1><p>${total} messages, dans l'ordre de la conversation avec un influenceur. Tu trouves la situation, tu cliques « Copier », tu colles.</p></div></div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <div class="eyebrow">À faire une fois</div>
+      <h3 style="margin:6px 0 4px">Ton @ Telegram</h3>
+      <p class="c-muted" style="font-size:13px;margin:0 0 12px">Il s'ajoute tout seul à la fin du message /approche.</p>
+      <div class="row" style="gap:8px"><input class="inp" id="tg-in" placeholder="@ton_pseudo" value="${esc(tg)}" style="flex:1;min-width:0"><button class="btn btn-gold btn-sm" onclick="sauverTg()">Enregistrer</button></div>
+    </div>
+    <div class="card" style="border-color:rgba(129,140,248,0.25);background:rgba(129,140,248,0.05)">
+      <div class="eyebrow c-indigo">Astuce Telegram Premium</div>
+      <h3 style="margin:6px 0 4px">Envoie un message en tapant /cpa</h3>
+      <p class="c-muted" style="font-size:13px;margin:0 0 10px">Avec Telegram Premium, tu enregistres ces messages une fois. Ensuite, dans n'importe quelle conversation privée, tu tapes <code>/</code> et le message part directement.</p>
+      <details><summary style="cursor:pointer;font-size:13px;font-weight:600">Comment faire (2 minutes)</summary>
+      <ol style="font-size:13px;color:var(--muted);margin:10px 0 0;padding-left:18px;line-height:1.7">
+        <li>Telegram → <b>Paramètres</b> → <b>Telegram Business</b> → <b>Réponses rapides</b>.</li>
+        <li>Appuie sur <b>Ajouter</b> et donne le nom du raccourci, sans le / (ex. <code>cpa</code>).</li>
+        <li>Colle le message copié ici, puis valide.</li>
+        <li>Recommence pour chaque message. Dans une conversation, tape <code>/</code> : la liste s'affiche.</li>
+      </ol>
+      <p class="note">Marche dans les conversations privées, pas dans les groupes. Garde les mêmes noms que sur cette page.</p></details>
+    </div>
+  </div>
+
+  ${RR.map((sec,a)=>`<div class="section-t"><span><span class="c-gold" style="margin-right:8px">${sec[0]}</span>${esc(sec[1])}</span><span class="c-dim" style="font-size:12px;font-weight:400">${sec[2].length} messages</span></div>
+  <div class="grid g2" style="align-items:start">${sec[2].map((m,b)=>`<div class="card" style="padding:16px">
+    <div class="row" style="justify-content:space-between;gap:10px;align-items:flex-start">
+      <div style="min-width:0"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px" class="c-gold">/${esc(m[0])}</div><div class="c-dim" style="font-size:12px;margin-top:2px">${esc(m[1])}</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="copierRR(${a},${b},this)">Copier</button>
+    </div>
+    <div style="white-space:pre-wrap;font-size:13px;line-height:1.55;color:var(--muted);margin-top:12px">${esc(texteRR(m[2]))}</div>
+  </div>`).join('')}</div>`).join('')}
+
+  <div class="section-t">Une situation qui n'est pas dans la liste ?</div>
+  <p class="c-muted" style="font-size:13px;margin:0 0 12px">Choisis une situation : le coach IA t'entraîne sur cette situation.</p>
+  <details><summary class="btn btn-ghost btn-sm" style="display:inline-block;list-style:none">Voir les 30 situations</summary><div style="margin-top:14px">${scriptsGrid()}</div></details>
+  </div>`;
+};
+function useScript(i){
+  if(role()!=='demarcheur')return;
+  toast('Utilise la Formation IA pour t\'entraîner sur cette situation.');
+  go('coach');
+}
+
+/* ---------- Chat (shared) ---------- */
+function chatHTML(kind,hello,ph){
+  const msgs=S.chats[kind];
+  return `<div class="chat"><div class="chat-msgs" id="msgs-${kind}">
+    <div class="msg bot">${esc(hello)}</div>
+    ${msgs.map((m,i)=>`<div class="msg ${m.role==='user'?'me':'bot'}">${esc(m.text)}${m.role==='assistant'&&kind==='dem'?`<button class="cp" onclick="copyText(S.chats.dem[${i}].text,this)">Copier</button>`:''}</div>`).join('')}
+    </div>
+    ${S.aiBusy?'<div class="typing">Rédaction en cours…</div>':''}
+    <div class="chat-bar"><textarea class="inp" id="in-${kind}" placeholder="${esc(ph)}" rows="1"></textarea><button class="btn btn-gold" id="send-${kind}" onclick="askAI('${kind}')"${S.aiBusy?' disabled':''}>Envoyer</button></div>
+  </div>`;
+}
+function chatAfter(kind){
+  const m=$('msgs-'+kind); if(m) m.scrollTop=m.scrollHeight;
+  const t=$('in-'+kind);
+  if(t){t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI(kind)}});
+    if(S.pendingPrompt&&kind==='dem'){const p=S.pendingPrompt;S.pendingPrompt=null;t.value=p;askAI('dem');}
+    else t.focus();}
+}
+async function askAI(kind){
+  const t=$('in-'+kind); if(!t||S.aiBusy) return;
+  const q=t.value.trim(); if(!q) return;
+  if(!isAdmin()){toast('Réservé à l’admin');return}
+  t.value='';
+  S.chats[kind].push({role:'user',text:q});
+  S.aiBusy=true; S._keepScroll=true; render();
+  try{
+    // L'IA passe par le bot (API Anthropic) : la clé reste sur le serveur
+    const r=await fetch(API+'/api/ia',{method:'POST',headers:adminHeaders(),body:JSON.stringify({messages:S.chats[kind].slice(-12).map(m=>({role:m.role,content:m.text}))})});
+    const d=await r.json().catch(()=>({}));
+    S.chats[kind].push({role:'assistant',text:d.ok?((d.text||'').trim()||'Pas de réponse, réessaie.'):(d.erreur||'Erreur, réessaie.')});
+  }catch(e){S.chats[kind].push({role:'assistant',text:'Connexion au serveur impossible, réessaie.'})}
+  S.aiBusy=false; S._keepScroll=true; render();
+}
+/* -- Formation IA conversationnelle (coach) -- */
+let COACH_MODULES = []; // modules du coach : chargés depuis le bot après connexion
+let coachState = {mod:0, q:0, answers:[], score:0, total:0, done:false};
+function coachReset(){coachState={mod:0,q:0,answers:[],score:0,total:0,done:false};S.chats.coach=[];render()}
+function coachQuestion(){const m=COACH_MODULES[coachState.mod];if(!m)return null;return m.q[coachState.q]||null}
+function coachCheck(input){
+  const q=coachQuestion(); if(!q) return;
+  const low=input.toLowerCase();
+  coachState.total++;
+  if(q.expect==='any'){coachState.score++;return {ok:true,msg:q.followup||'Bien reçu. On continue.'}}
+  const hit=q.good.some(w=>low.includes(w.toLowerCase()));
+  if(hit){coachState.score++;return {ok:true,msg:'Exact ! '+q.bad.split('.').slice(0,1)[0]+'.'}}
+  return {ok:false,msg:'Pas tout à fait. '+q.bad}
+}
+function coachNext(){
+  const m=COACH_MODULES[coachState.mod];
+  coachState.q++;
+  if(coachState.q>=m.q.length){coachState.mod++;coachState.q=0;}
+  if(coachState.mod>=COACH_MODULES.length){coachState.done=true;return null}
+  return coachQuestion();
+}
+async function coachSend(){
+  const t=$('in-coach'); if(!t) return;
+  const q=t.value.trim(); if(!q) return;
+  S.chats.coach=S.chats.coach||[];
+  S.chats.coach.push({role:'user',text:q});
+  const r=coachCheck(q);
+  const nxt=coachNext();
+  let reply=r.msg;
+  if(coachState.done) reply+='\n\n🎉 Formation terminée ! Score : '+coachState.score+'/'+coachState.total+'. '+(coachState.score>=coachState.total*0.7?'Tu es prêt à démarcher.':'Refais la formation pour améliorer ton score.');
+  else if(nxt){
+    const nm=COACH_MODULES[coachState.mod];
+    if(coachState.q===0 && coachState.mod>0) reply+='\n\n── '+nm.title+' ──\n\n'+nxt.ask;
+    else reply+='\n\n'+nxt.ask;
+  }
+  S.chats.coach.push({role:'assistant',text:reply});
+  S._keepScroll=true; render();
+}
+PAGES.coach = () => {
+  if(!CONTENU){chargerContenu();return `<div class="wrap"><div class="card" style="text-align:center;color:var(--muted)">Chargement…</div></div>`}
+  if(!COACH_MODULES.length) return `<div class="wrap"><div class="card">Coach indisponible pour le moment.</div></div>`;
+  S.chats.coach=S.chats.coach||[];
+  const first=COACH_MODULES[0].q[0].ask;
+  const modIdx=Math.min(coachState.mod,COACH_MODULES.length-1);
+  const progress=coachState.done?100:Math.round((coachState.mod*10+coachState.q)/(COACH_MODULES.reduce((s,m)=>s+m.q.length,0))*100);
+  return `<div class="wrap narrow" style="max-width:820px">
+  <div class="page-h"><div><div class="eyebrow">Formation IA</div><h1>Coach interactif</h1><p>Je te pose des questions sur tout ce que tu dois savoir. Réponds avec tes mots — je corrige en temps réel.</p></div>${S.chats.coach.length?'<button class="btn btn-ghost btn-sm" onclick="coachReset()">Recommencer</button>':''}</div>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="kpi"><div class="l">Module</div><div class="v">${esc(COACH_MODULES[modIdx].title)}</div></div>
+    <div class="kpi"><div class="l">Score</div><div class="v ${coachState.score>=coachState.total*0.7?'c-green':'c-gold'}">${coachState.score} / ${coachState.total}</div></div>
+    <div class="kpi"><div class="l">Progression</div><div class="v">${progress}%</div></div>
+  </div>
+  <div class="bar" style="margin-bottom:18px"><i style="width:${progress}%"></i></div>
+  <div class="chat"><div class="chat-msgs" id="msgs-coach">
+    <div class="msg bot">${esc(first)}</div>
+    ${(S.chats.coach||[]).map((m,i)=>`<div class="msg ${m.role==='user'?'me':'bot'}">${esc(m.text)}</div>`).join('')}
+    </div>
+    <div class="chat-bar"><textarea class="inp" id="in-coach" placeholder="Ta réponse…" rows="1"></textarea><button class="btn btn-gold" onclick="coachSend()"${coachState.done?' disabled':''}>Envoyer</button></div>
+  </div>
+  ${coachState.done?`<div class="card" style="margin-top:16px;border-color:rgba(52,211,153,0.25);background:rgba(52,211,153,0.05);text-align:center"><div class="eyebrow c-green">Formation complète</div><h3 style="margin:6px 0 4px">Score : ${coachState.score} / ${coachState.total}</h3><p class="c-muted" style="font-size:14px">Tu peux recommencer à tout moment pour améliorer ton score.</p></div>`:''}
+  </div>`;
+};
+AFTER.coach = () => {
+  const m=$('msgs-coach'); if(m) m.scrollTop=m.scrollHeight;
+  const t=$('in-coach');
+  if(t){t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();coachSend()}});t.focus()}
+};
+/* -- Ancien assistant (désactivé) -- */
+PAGES.assistant = () => `<div class="wrap narrow"><div class="card" style="text-align:center;padding:48px 24px"><div class="eyebrow">Désactivé</div><h1 style="font-size:22px;margin:10px 0">Assistant IA</h1><p class="c-muted">Cette fonctionnalité a été remplacée par la <a class="c-gold" href="#coach">Formation IA</a>.</p></div></div>`;
+AFTER.assistant = () => {};
+
+/* ---------- Démarcheur : outils ---------- */
+PAGES.outils = () => `<div class="wrap">
+  <div class="page-h"><div><h1>Outils</h1><p>Tes outils de travail.</p></div></div>
+  <div class="grid g2">
+    <a class="list-item clickable" href="#coach"><div class="mono" style="background:rgba(129,140,248,0.1);color:var(--indigo)">AI</div><div><div class="li-t">Formation IA</div><div class="li-d">Coach interactif qui t'entraîne sur le terrain</div></div><span class="badge b-on" style="margin-left:auto">Actif</span></a>
+    <a class="list-item clickable" href="#scripts"><div class="mono" style="background:rgba(34,211,238,0.1);color:var(--cyan)">SC</div><div><div class="li-t">Scripts</div><div class="li-d">30 situations de prospection</div></div><span class="badge b-on" style="margin-left:auto">Actif</span></a>
+    <div class="list-item" style="opacity:.6"><div class="mono">AU</div><div><div class="li-t">Automatisations</div><div class="li-d">Prospection et suivi automatisés</div></div><span class="badge b-off" style="margin-left:auto">1 000€ CA</span></div>
+    <div class="list-item" style="opacity:.6"><div class="mono">RE</div><div><div class="li-t">Réseau Élite</div><div class="li-d">Accès réservé aux top performers</div></div><span class="badge b-off" style="margin-left:auto">2 500€ CA</span></div>
+  </div>
+  <div class="section-t">Simulateur de gains</div><div style="max-width:620px">${simHTML()}</div></div>`;
+
+/* ---------- Démarcheur : aide ---------- */
+PAGES.aide = () => `<div class="wrap narrow" style="max-width:820px">
+  <div class="page-h"><div><h1>Aide</h1><p>Ressources et règles.</p></div></div>
+  <div class="blk" style="border-color:rgba(251,191,36,0.2);background:rgba(251,191,36,0.04)"><div class="t c-gold">Principe</div><div class="c">La qualité prime sur la quantité. Un deal solide génère plus de valeur que cinq deals morts.</div></div>
+  <div class="section-t">Ta méthode en 3 étapes</div>
+  ${[['Approche','Identifie et contacte des influenceurs pertinents, amène la discussion sur Telegram.'],['Qualification','Demande ses stats (FTD/mois, vues, abonnés) avant de proposer un chiffre.'],['Conversion','Propose un deal adapté, accompagne l’inscription et transmets le dossier.']].map((m,i)=>`<div class="list-item"><div class="mono" style="background:rgba(251,191,36,0.1);color:var(--gold)">${i+1}</div><div><div class="li-t">${m[0]}</div><div class="li-d">${m[1]}</div></div></div>`).join('')}
+  <div class="section-t">Conditions d'utilisation</div>
+  <div class="card">${RULES.map(r=>`<div class="row" style="padding:6px 0;font-size:13px"><span class="c-gold">—</span>${esc(r)}</div>`).join('')}</div>
+  <div class="section-t">Besoin d'aide ?</div>
+  <div class="list-item"><div class="mono">TG</div><div><div class="li-t">Ton groupe Telegram</div><div class="li-d">Pose tes questions directement à l'équipe dans ton groupe privé.</div></div></div>
+</div>`;
+
+/* ---------- Admin : vue d'ensemble ---------- */
+PAGES['admin'] = () => {
+  AFFILIATES=getAffiliates();
+  const t=totals(), act=AFFILIATES.filter(a=>a.ftd>0).length, dk=demKeys();
+  const activeDem=dk.filter(k=>affOf(k).length).length;
+  const k=(l,v,cls)=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;
+  const top=[...AFFILIATES].sort((a,b)=>b.credited-a.credited).slice(0,5);
+  const todo=QG.todos.filter(x=>!x.done).slice(0,5);
+  return `<div class="wrap">
+  <div class="page-h"><div><div class="eyebrow">Administration</div><h1>Vue d'ensemble</h1><p>Données Celsius Partner du ${CELSIUS_UPDATED}</p></div></div>
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px;border-color:rgba(251,191,36,0.35);background:rgba(251,191,36,0.05)"><div><div class="li-t">Formation démarcheurs</div><div class="li-d">La formation audio (11 modules, 6 min 20) et son fichier MP3.</div></div><div class="row" style="gap:8px"><button class="btn btn-ghost btn-sm" onclick="go('formation')">Voir la formation</button><button class="btn btn-gold btn-sm" onclick="telechargerAudio(this)">Télécharger l’audio</button></div></div>
+  <div class="grid g4">${k('Income crédité',eur(t.credited),'c-green')}${k('FTD total',t.ftd)}${k('Dépôts totaux',eur(t.depSum))}${k('Dû aux démarcheurs',eur(totalDue()),'c-gold')}</div>
+  <div class="grid g4" style="margin-top:12px">${k('Affiliés',AFFILIATES.length+' <span class="c-dim" style="font-size:13px">('+act+' actifs)</span>')}${k('Joueurs inscrits',t.users)}${k('NGR',eur(t.ngr),t.ngr>=0?'c-green':'c-red')}${k('Démarcheurs actifs',activeDem+' / '+dk.length)}</div>
+  <div class="grid g2" style="margin-top:28px">
+    <div><div class="section-t" style="margin-top:0">Top affiliés<a class="btn btn-ghost btn-sm" href="#admin-affilies">Tout voir</a></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Affilié</th><th class="r">FTD</th><th class="r">Income</th></tr></thead><tbody>${top.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td class="r">${a.ftd}</td><td class="r c-green">${eur(a.credited)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><div class="section-t" style="margin-top:0">À faire<a class="btn btn-ghost btn-sm" href="#admin-qg">Ouvrir le QG</a></div>
+      ${todo.length?todo.map(x=>`<div class="qg-card"><span class="badge ${x.prio==='Urgent'?'b-red':x.prio==='Haut'?'b-gold':'b-indigo'}">${esc(x.prio||'')}</span><div class="body"><div class="t" style="font-size:13px">${esc(x.text)}</div></div></div>`).join(''):'<div class="empty">Tout est fait.</div>'}</div>
+  </div></div>`;
+};
+
+/* ---------- Admin : affiliés ---------- */
+function myGains(a){
+  return a.ftd * myRate(a); // mon CPA × FTD, indépendant du crédité Celsius
+}
+function demShare(a){
+  const demKey=attributions[a.id];
+  if(!demKey) return 0;
+  return a.ftd * rate(a);
+}
+function switchPeriod(v){statsPeriod=v;AFFILIATES=getAffiliates();S._keepScroll=true;render()}
+PAGES['admin-affilies'] = () => {
+  AFFILIATES=getAffiliates();
+  const t=totals(), dk=demKeys();
+  const rows=[...AFFILIATES].sort((a,b)=>b.credited-a.credited||b.ftd-a.ftd);
+  const totalMy=rows.reduce((s,a)=>s+myGains(a),0), totalDem=rows.reduce((s,a)=>s+demShare(a),0);
+  return `<div class="wrap">
+  <div class="page-h"><div><h1>Affiliés Celsius</h1><p>${AFFILIATES.length} affiliés · relevé du ${CELSIUS_UPDATED}</p></div>
+  <div class="row" style="gap:8px"><button class="btn btn-ghost btn-sm" onclick="syncContrats()" id="sync-btn">Sync contrats</button><select class="sel-sm" onchange="switchPeriod(this.value)">${Object.keys(STATS_PERIODS).map(k=>`<option value="${k}"${statsPeriod===k?' selected':''}>${esc(STATS_PERIODS[k].label)}</option>`).join('')}</select></div></div>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="kpi"><div class="l">Mes gains <span class="tip" data-tip="Mon CPA × FTD de chaque affilié. C'est en plus du crédité Celsius.">?</span></div><div class="v c-gold">${eur(totalMy)}</div></div>
+    <div class="kpi"><div class="l">Income crédité</div><div class="v c-green">${eur(t.credited)}</div></div>
+    <div class="kpi"><div class="l">Part démarcheurs</div><div class="v c-indigo">${eur(totalDem)}</div></div>
+    <div class="kpi"><div class="l">FTD total</div><div class="v">${t.ftd}</div></div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Affilié</th><th>Inscription</th><th class="r">Joueurs</th><th class="r">FTD</th><th class="r">Dépôts</th><th class="r">Crédité</th><th>Mon CPA</th><th class="r" style="color:var(--gold)">Mes gains</th><th>Démarcheur</th><th>CPA dém.</th><th class="r" style="color:var(--indigo)">Part dém.</th><th>Statut</th></tr></thead><tbody>
+  ${rows.map(a=>{const my=myGains(a),dm=demShare(a);return `<tr><td><b>${esc(a.id)}</b></td><td class="c-muted">${esc(a.signUp)}</td><td class="r">${a.users}</td><td class="r">${a.ftd}</td><td class="r">${eur(a.depSum)}</td><td class="r c-green">${eur(a.credited)}</td><td>${myCpaCtl(a)}</td><td class="r c-gold">${eur(my)}</td>
+  <td><select class="sel-sm" onchange="setAttr('${esc(a.id)}',this.value)"><option value="">Direct (aucun)</option>${dk.map(k=>`<option value="${k}"${attributions[a.id]===k?' selected':''}>${esc(KEYS[k].name)}</option>`).join('')}</select></td>
+  <td>${rateCtl(a)}</td><td class="r c-indigo">${eur(dm)}</td>
+  <td><span class="badge ${a.ftd>0?'b-on':'b-off'}">${a.ftd>0?'Actif':'Inactif'}</span></td></tr>`}).join('')}
+  <tr class="total"><td>Total</td><td></td><td class="r">${t.users}</td><td class="r">${t.ftd}</td><td class="r">${eur(t.depSum)}</td><td class="r c-green">${eur(t.credited)}</td><td></td><td class="r c-gold">${eur(totalMy)}</td><td></td><td></td><td class="r c-indigo">${eur(totalDem)}</td><td></td></tr>
+  </tbody></table></div>
+  <p class="note">Pour mettre à jour les stats : connecte-toi à Celsius Partner, puis demande à Claude de relever les stats. Le bouton <b>Sync contrats</b> récupère les contrats du bot et rattache automatiquement les affiliés aux démarcheurs via le pseudo Celsius.</p>
+  ${Object.keys(contratsPseudo).length?`<div class="section-t">Contrats enregistrés (matching auto)</div><div class="tbl-wrap"><table><thead><tr><th>Pseudo Celsius</th><th>Démarcheur</th><th>Rattaché à</th></tr></thead><tbody>${Object.entries(contratsPseudo).map(([p,k])=>{const aff=AFFILIATES_ALL.find(a=>a.id.toLowerCase()===p.toLowerCase());return `<tr><td><b>${esc(p)}</b></td><td>${KEYS[k]?esc(KEYS[k].name):esc(k)}</td><td>${aff?'<span class="badge b-on">'+esc(aff.id)+'</span>':'<span class="badge b-off">Pas encore sur Celsius</span>'}</td></tr>`}).join('')}</tbody></table></div>`:''}
+  </div>`;
+};
+function rateCtl(a){
+  const r=rate(a), std=r===10||r===5;
+  return `<div class="row" style="gap:6px"><select class="sel-sm" onchange="if(this.value==='x'){this.nextElementSibling.style.display='';this.nextElementSibling.focus()}else{setRate('${esc(a.id)}',+this.value)}">
+    <option value="10"${r===10?' selected':''}>10€ standard</option><option value="5"${r===5?' selected':''}>5€ spécial</option><option value="x"${std?'':' selected'}>Autre…</option></select>
+    <input class="sel-sm" type="number" min="0" step="0.5" style="width:72px;${std?'display:none':''}" value="${r}" onchange="setRate('${esc(a.id)}',+this.value)"></div>`;
+}
+async function setRate(aff,v){
+  if(!(v>=0)) return;
+  if(v===CPA_DEM) delete cpaRates[aff]; else cpaRates[aff]=v;
+  store.set('cpaRates',cpaRates); await saveShared(); toast('CPA dém. de '+aff+' : '+eur(v)+' / FTD'); S._keepScroll=true; render();
+}
+function myCpaCtl(a){
+  const r=myRate(a);
+  return `<div class="row" style="gap:6px"><input class="sel-sm" type="number" min="0" step="5" style="width:72px" value="${r}" onchange="setMyCpa('${esc(a.id)}',+this.value)"><span class="c-dim" style="font-size:11px">€/FTD</span></div>`;
+}
+async function setMyCpa(aff,v){
+  if(!(v>=0)) return;
+  if(v===MY_CPA_DEFAULT) delete myCpaRates[aff]; else myCpaRates[aff]=v;
+  store.set('myCpaRates',myCpaRates); await saveShared(); toast('Mon CPA sur '+aff+' : '+eur(v)+' / FTD'); S._keepScroll=true; render();
+}
+
+// Sync contrats depuis le bot Railway : rattache chaque pseudo Celsius au démarcheur qui a envoyé le contrat
+async function syncContrats(){
+  const btn=$('sync-btn'); if(btn){btn.disabled=true;btn.textContent='Sync...';}
+  try{
+    const r = await fetch(API+'/api/contrats',{headers:adminHeaders()});
+    if(!r.ok) throw new Error(r.status===401?'accès refusé':'bot injoignable');
+    const c = await r.json();
+    let nb = 0;
+    (c.contrats||[]).forEach(ct=>{
+      const pseudo = ct.pseudoCelsius || (ct.data && ct.data.pseudoCelsius);
+      if(pseudo && ct.demarcheurKey && ct.status!=='refuse'){ enregistrerContrat(pseudo, ct.demarcheurKey); nb++; }
+    });
+    autoMatch();
+    toast(nb ? nb+' contrat(s) synchronisé(s), rattachements mis à jour' : 'Aucun contrat pour le moment');
+  }catch(e){
+    toast('Sync impossible : '+e.message);
+  }
+  if(btn){btn.disabled=false;btn.textContent='Sync contrats';}
+  S._keepScroll=true; render();
+}
+async function setAttr(aff,key){
+  if(key) attributions[aff]=key; else delete attributions[aff];
+  store.set('attributions',attributions);
+  await saveShared(); toast(key?'Rattaché à '+KEYS[key].name:'Rattachement retiré');
+}
+
+/* ---------- Admin : démarcheurs ---------- */
+PAGES['admin-demarcheurs'] = () => {
+  const dk=demKeys();
+  return `<div class="wrap">
+  <div class="page-h"><div><h1>Démarcheurs</h1><p>Ce que chaque démarcheur a généré, selon les affiliés qui lui sont rattachés et le CPA réglé pour chacun.</p></div><a class="btn btn-gold btn-sm" href="#admin-cles">Créer une clé</a></div>
+  ${dk.length?dk.map(k=>{const st=demStats(k);return `<div class="card" style="margin-bottom:12px">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:${st.affs.length?14:0}px"><div class="row"><div class="mono">${esc(KEYS[k].name.slice(0,2).toUpperCase())}</div><div><div class="li-t">${esc(KEYS[k].name)}</div><div class="li-d">${esc(k)} · ${st.affs.length} affilié${st.affs.length>1?'s':''}</div></div></div>
+    <div class="row" style="gap:20px"><div><div class="c-dim" style="font-size:11px">FTD</div><b class="num">${st.ftd}</b></div><div><div class="c-dim" style="font-size:11px">Généré</div><b class="num">${eur(st.gains)}</b></div><div><div class="c-dim" style="font-size:11px">Reste dû</div><b class="num c-gold">${eur(st.due)}</b></div></div></div>
+    ${st.affs.length?`<div class="tbl-wrap"><table><thead><tr><th>Affilié</th><th class="r">FTD</th><th class="r">Dépôts</th><th class="r">CPA</th><th class="r">Gains démarcheur</th></tr></thead><tbody>${st.affs.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td class="r">${a.ftd}</td><td class="r">${eur(a.depSum)}</td><td class="r">${eur(rate(a))}</td><td class="r c-gold">${eur(a.ftd*rate(a))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Aucun affilié rattaché. Rattache-les depuis l’onglet Affiliés.</p>'}
+  </div>`}).join(''):'<div class="empty"><div class="big">0</div>Aucun démarcheur. Crée sa clé dans l’onglet Clés.</div>'}
+  </div>`;
+};
+
+/* ---------- Admin : paiements ---------- */
+PAGES['admin-paiements'] = () => {
+  const dk=demKeys(), rows=dk.map(k=>Object.assign({k},demStats(k)));
+  const due=rows.reduce((s,r)=>s+r.due,0), done=rows.reduce((s,r)=>s+r.paid,0);
+  return `<div class="wrap">
+  <div class="page-h"><div><h1>Paiements</h1><p>À verser entre le 5 et le 10 du mois, en crypto.</p></div></div>
+  <div class="grid g3"><div class="kpi"><div class="l">Reste à payer</div><div class="v c-gold">${eur(due)}</div></div><div class="kpi"><div class="l">Déjà payé</div><div class="v c-green">${eur(done)}</div></div><div class="kpi"><div class="l">CPA démarcheur</div><div class="v">5€ – 10€ <span class="c-dim" style="font-size:13px">/ FTD</span></div></div></div>
+  <div class="section-t">Par démarcheur</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Démarcheur</th><th class="r">FTD</th><th class="r">Généré</th><th class="r">Payé</th><th class="r">Reste dû</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><b>${esc(KEYS[r.k].name)}</b> <span class="c-dim">${esc(r.k)}</span></td><td class="r">${r.ftd}</td><td class="r">${eur(r.gains)}</td><td class="r c-green">${eur(r.paid)}</td><td class="r c-gold">${eur(r.due)}</td><td><span class="badge ${r.due>0?'b-gold':'b-off'}">${r.due>0?'À payer':'À jour'}</span></td><td class="r">${r.due>0?`<button class="btn btn-ghost btn-sm" onclick="markPaid('${r.k}')">Marquer payé</button>`:''}</td></tr>`).join('')}
+  <tr class="total"><td>Total</td><td class="r">${rows.reduce((s,r)=>s+r.ftd,0)}</td><td class="r">${eur(rows.reduce((s,r)=>s+r.gains,0))}</td><td class="r c-green">${eur(done)}</td><td class="r c-gold">${eur(due)}</td><td></td><td></td></tr>
+  </tbody></table></div></div>`;
+};
+async function markPaid(k){const st=demStats(k);paid[k]=(paid[k]||0)+st.due;store.set('paid',paid);await saveShared();toast('Paiement enregistré');render()}
+
+/* ---------- Admin : candidatures ---------- */
+PAGES['admin-candidatures'] = () => `<div class="wrap">
+  <div class="page-h"><div><h1>Candidatures</h1><p>Reçues via le formulaire du site.</p></div></div>
+  ${candidatures.length?`<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Nom</th><th>Rôle</th><th>Email</th><th>Telegram</th><th>Heures/jour</th><th>Motivation</th><th></th></tr></thead><tbody>
+  ${candidatures.map((c,i)=>`<tr><td class="c-muted">${esc((c.date||'').slice(0,10))}</td><td><b>${esc((c.prenom||'')+' '+(c.nom||''))}</b></td><td><span class="badge b-indigo">${esc(ROLE_LABEL[c.role]||c.role)}</span></td><td>${esc(c.email)}</td><td>${esc(c.telegram)}</td><td>${esc(c.heures)}</td><td style="white-space:normal;min-width:260px;color:var(--muted)">${esc(c.motivation)}</td><td class="r"><button class="btn btn-gold btn-sm" onclick="keyFromCandidate(${i})">Créer sa clé</button></td></tr>`).join('')}
+  </tbody></table></div>`:'<div class="empty"><div class="big">0</div>Aucune candidature pour le moment.</div>'}</div>`;
+function keyFromCandidate(i){const c=candidatures[i];S.newKey={role:ROLE_PREFIX[c.role]?c.role:'demarcheur',name:((c.prenom||'')+' '+(c.nom||'')).trim(),tg:c.telegram||''};go('admin-cles')}
+
+/* ---------- Admin : clés ---------- */
+PAGES['admin-cles'] = () => {
+  const all=ALLKEYS(), nk=S.newKey||{role:'demarcheur',name:'',tg:''};
+  const order=Object.keys(all).sort((a,b)=>(all[b].created||'').localeCompare(all[a].created||''));
+  return `<div class="wrap">
+  <div class="page-h"><div><h1>Clés d'accès</h1><p>Crée une clé pour un démarcheur, un pronostiqueur ou une agence, puis envoie-la lui.</p></div></div>
+  <div class="card" style="margin-bottom:24px">
+    <h3>Nouvelle clé</h3>
+    <div class="grid g4" style="margin-top:14px;align-items:end">
+      <div class="field" style="margin:0"><label>Rôle</label><select class="inp" id="nk-role">${['demarcheur','pronostiqueur','agence'].map(r=>`<option value="${r}"${nk.role===r?' selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select></div>
+      <div class="field" style="margin:0"><label>Nom</label><input class="inp" id="nk-name" placeholder="Prénom N." value="${esc(nk.name)}"></div>
+      <div class="field" style="margin:0"><label>Telegram (optionnel)</label><input class="inp" id="nk-tg" placeholder="@pseudo" value="${esc(nk.tg)}"></div>
+      <button class="btn btn-gold" style="height:46px" onclick="createKey()">Générer la clé</button>
+    </div>
+    ${S.lastKey?`<div style="margin-top:16px;border:1px solid rgba(251,191,36,0.3);border-radius:14px;background:rgba(251,191,36,0.05);padding:18px">
+      <div class="eyebrow">Clé créée pour ${esc(S.lastKey.name)}</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin:8px 0;letter-spacing:.05em">${esc(S.lastKey.key)}</div>
+      <div class="grid g2" style="gap:8px;margin-top:14px">
+        <div class="card" style="padding:14px">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:6px">1. Envoie la clé</div>
+          <p class="c-muted" style="font-size:12px;margin:0 0 8px">Le démarcheur l'utilise pour se connecter au site.</p>
+          <button class="btn btn-gold btn-sm" style="width:100%" onclick="copyText('${esc(S.lastKey.key)}')">Copier la clé</button>
+        </div>
+        <div class="card" style="padding:14px">
+          <div style="font-size:12px;font-weight:600;color:var(--indigo);margin-bottom:6px">2. Valide dans le bot</div>
+          <p class="c-muted" style="font-size:12px;margin:0 0 8px">Quand il fait /key dans le bot, tu reçois Valider/Refuser.</p>
+          <a class="btn btn-ghost btn-sm" style="width:100%" href="https://t.me/affiliationbbot" target="_blank" rel="noopener">Ouvrir le bot</a>
+        </div>
+      </div>
+    </div>`:''}
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Clé</th><th>Nom</th><th>Rôle</th><th>Telegram</th><th>Créée le</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${order.map(k=>{const v=all[k], off=(keyStore.revoked||[]).includes(k)&&v.role!=='admin';return `<tr style="${off?'opacity:.5':''}"><td><code style="font-size:12px">${esc(k)}</code></td><td>${esc(v.name)}</td><td><span class="badge ${v.role==='admin'?'b-gold':'b-indigo'}">${esc(ROLE_LABEL[v.role])}</span></td><td class="c-muted">${esc(v.tg||'—')}</td><td class="c-muted">${esc(v.created?v.created.slice(0,10):'—')}</td>
+    <td>${off?'<span class="badge b-red">Désactivée</span>':'<span class="badge b-on">Active</span>'}</td>
+    <td class="r" style="display:flex;gap:6px;justify-content:flex-end"><button class="btn btn-ghost btn-sm" onclick="copyText('${esc(k)}')">Copier</button>${v.role==='admin'?'':`<button class="btn btn-ghost btn-sm" onclick="toggleKey('${esc(k)}')">${off?'Réactiver':'Désactiver'}</button>`}</td></tr>`}).join('')}
+  </tbody></table></div>
+  <p class="note">Une clé désactivée ne permet plus d'entrer dans l'espace membre. Les clés du site et la validation dans le bot Telegram sont deux étapes distinctes : donne la même clé au démarcheur pour /key dans le bot.</p></div>`;
+};
+function genKey(role){const a=new Uint8Array(4);crypto.getRandomValues(a);return 'IC-'+ROLE_PREFIX[role]+'-'+[...a].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
+async function createKey(){
+  const role=$('nk-role').value, name=$('nk-name').value.trim(), tg=$('nk-tg').value.trim();
+  if(!name){toast('Indique un nom');return}
+  let key; do{key=genKey(role)}while(ALLKEYS()[key]);
+  keyStore.created=keyStore.created||{};
+  keyStore.created[key]={name,role,tg,created:new Date().toISOString()};
+  await saveKeys(); S.newKey=null; S.lastKey={key,name}; S._keepScroll=true; render();
+}
+async function toggleKey(k){
+  const r=keyStore.revoked||(keyStore.revoked=[]);
+  const i=r.indexOf(k); if(i>=0) r.splice(i,1); else r.push(k);
+  await saveKeys(); toast(i>=0?'Clé réactivée':'Clé désactivée'); S._keepScroll=true; render();
+}
+
+/* ---------- Pronostiqueur / Agence ---------- */
+PAGES.espace = () => {
+  const r=role(), lab=ROLE_LABEL[r];
+  const plan=PLANS.find(p=>p.id===r);
+  const etapes = r==='agence'
+    ? [['Ton accès est actif','Tu fais partie d\'Affiliation en tant qu\'agence.'],['On cale ton lancement','L\'équipe te contacte sur Telegram pour démarrer ton agence.'],['Tu recrutes et tu encaisses','Tes démarcheurs signent des influenceurs, tu touches sur chaque joueur.']]
+    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Tu reçois ton lien','L\'équipe t\'envoie ton lien Celsius sur Telegram.'],['Tu partages, tu es payé','Chaque joueur de ta communauté qui dépose te rapporte, chaque mois.']];
+  return `<div class="wrap narrow" style="max-width:820px">
+  <div class="page-h"><div><div class="eyebrow">Espace ${esc(lab.toLowerCase())}</div><h1>Salut ${esc(S.session.name)}</h1><p>Voici où tu en es, et la suite.</p></div></div>
+  <div class="card">${etapes.map((e,i)=>`<div class="row" style="gap:14px;padding:12px 0;align-items:flex-start;${i?'border-top:1px solid var(--border)':''}"><span class="badge ${i===0?'b-on':'b-gold'}" style="min-width:26px;text-align:center">${i===0?'✓':i+1}</span><div><div style="font-weight:600;font-size:14px">${esc(e[0])}</div><div class="c-muted" style="font-size:13px;margin-top:2px">${esc(e[1])}</div></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:14px;border-color:rgba(251,191,36,0.25);background:rgba(251,191,36,0.05)"><div class="eyebrow">À faire maintenant</div><h3 style="margin:6px 0 4px">Écris à l'équipe sur Telegram</h3><p class="c-muted" style="font-size:14px;margin:0 0 14px">Dis-nous que ton accès est actif : on t'envoie la suite.</p><a class="btn btn-gold btn-sm" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Écrire à @ZakPartner</a></div>
+  <div class="section-t">Ta formation (bientôt en ligne)</div>
+  <div class="grid g2">${plan.items.map(i=>`<div class="list-item" style="margin-top:0"><div><div class="li-t" style="font-size:13px">${esc(i[0])}</div></div></div>`).join('')}</div>
+  <p class="note">Tu seras prévenu sur Telegram dès qu'elle est disponible.</p>
+  </div>`;
+};
+
+/* ---------- Admin : QG (carte des mondes) ---------- */
+const WORLDS = [
+  {id:'bot',   name:'Station Relais', sub:'Bot Telegram',            hue:'#38BDF8', x:18, y:30},
+  {id:'dem',   name:'Caserne',        sub:'Démarcheurs & clés',      hue:'#818CF8', x:44, y:18},
+  {id:'celsius',name:'Coffre-fort',   sub:'Celsius & affiliés',      hue:'#FBBF24', x:72, y:28},
+  {id:'contenu',name:'Académie',      sub:'Formation, scripts, IA',  hue:'#34D399', x:84, y:62},
+  {id:'labo',  name:'Laboratoire',    sub:'Idées & roadmap',         hue:'#E879F9', x:58, y:72},
+  {id:'usine', name:'Usine',          sub:'Automatisations',         hue:'#FB923C', x:30, y:76},
+  {id:'archives',name:'Archives',     sub:'Notes',                   hue:'#94A3B8', x:8,  y:62},
+  {id:'oracle',name:'Oracle',         sub:'IA privée',               hue:'#22D3EE', x:46, y:46, core:true}
+];
+const W = id => WORLDS.find(w=>w.id===id);
+function quests(id){return (QG.todos||[]).filter(t=>(t.world||'labo')===id)}
+function worldProgress(id){const q=quests(id);return q.length?Math.round(q.filter(x=>x.done).length/q.length*100):100}
+function hqLevel(){const all=QG.todos||[],done=all.filter(t=>t.done).length;return {done,total:all.length,lvl:1+Math.floor(done/3),xp:(done%3)/3*100}}
+
+PAGES['admin-qg'] = () => S.world ? worldPage(W(S.world)) : mapPage();
+function mapPage(){
+  const L=hqLevel();
+  const lines=WORLDS.filter(w=>!w.core).map(w=>`<line x1="46" y1="46" x2="${w.x}" y2="${w.y}" />`).join('');
+  return `<div class="wrap">
+  <div class="hud">
+    <div class="row"><div class="hud-av">Z</div><div><div class="hud-t">Commandant Zak</div><div class="hud-s">QG Affiliation · Niveau ${L.lvl}</div></div></div>
+    <div class="hud-xp"><div class="row" style="justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px"><span>Quêtes accomplies</span><span>${L.done} / ${L.total}</span></div><div class="bar"><i style="width:${L.total?Math.round(L.done/L.total*100):0}%"></i></div></div>
+  </div>
+  <div class="map">
+    <div class="stars"></div>
+    <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
+    ${WORLDS.map(w=>{const q=quests(w.id),open=q.filter(x=>!x.done).length,p=worldProgress(w.id);return `
+    <button class="world${w.core?' core':''}" style="--h:${w.hue};left:${w.x}%;top:${w.y}%" onclick="enterWorld('${w.id}')">
+      <span class="orb" style="--p:${p}"><span class="orb-in"><b>${esc(w.name.slice(0,2).toUpperCase())}</b></span></span>
+      <span class="w-name">${esc(w.name)}</span><span class="w-sub">${esc(w.sub)}</span>
+      ${open?`<span class="w-q">${open} quête${open>1?'s':''}</span>`:''}
+    </button>`}).join('')}
+  </div>
+  <p class="note" style="text-align:center">Clique sur un monde pour y entrer. Chaque monde a ses quêtes et ses raccourcis.</p>
+  </div>`;
+}
+function enterWorld(id){S.world=id;S._keepScroll=false;render()}
+function questBlock(id){
+  const q=quests(id);
+  return `<div class="section-t">Quêtes<span class="c-dim" style="font-size:12px;font-weight:400">${q.filter(x=>x.done).length} / ${q.length} accomplies</span></div>
+  <div class="add"><input class="inp" id="qg-in" placeholder="Nouvelle quête…"><select class="sel-sm" id="qg-prio"><option value="">Priorité</option><option>Urgent</option><option>Haut</option><option>Moyen</option></select><button class="btn btn-gold" onclick="qgAdd('todos')">Ajouter</button></div>
+  ${q.map(x=>`<div class="qg-card${x.done?' done':''}"><button class="chk${x.done?' on':''}" onclick="qgToggle('${x.id}')">${x.done?'✓':''}</button><div class="body"><div class="t">${esc(x.text)}</div>${x.prio?`<div class="pill-row" style="margin-top:6px"><span class="badge ${x.prio==='Urgent'?'b-red':x.prio==='Haut'?'b-gold':'b-indigo'}">${esc(x.prio)}</span></div>`:''}</div><button class="x" onclick="qgDel('todos','${x.id}')">×</button></div>`).join('')||'<div class="empty" style="padding:24px">Aucune quête dans ce monde.</div>'}`;
+}
+function portal(href,mono,t,d,ext){return `<a class="list-item clickable" href="${href}"${ext?' target="_blank" rel="noopener"':''}><div class="mono">${mono}</div><div><div class="li-t">${t}</div><div class="li-d">${d}</div></div></a>`}
+function statTile(l,v,cls){return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`}
+function worldPage(w){
+  let body='';
+  if(w.id==='bot') body=`
+    <div class="grid g3">${statTile('Hébergement','Railway','c-green')}${statTile('Statut','En ligne 24/7')}${statTile('Mise à jour','Auto depuis GitHub')}</div>
+    <div class="section-t">Portails</div>
+    <div class="grid g3">${portal('https://github.com/v1rtual7/inner-circle-bot','GH','Code du bot','GitHub · bot.js, messages.js, config.js',1)}${portal('https://railway.com/dashboard','RW','Railway','Logs, redémarrage, variables',1)}${portal('https://web.telegram.org','TG','Telegram','Groupes démarcheurs, agence-ZAC',1)}</div>
+    <div class="section-t">Fonctionnement</div>
+    <div class="card"><div class="blocks" style="gap:8px">${[['1','Le démarcheur fait /start puis /key IC-DEM-XXXX en privé'],['2','Tu reçois la demande avec Valider / Refuser'],['3','Tu crées le groupe (toi + bot + démarcheur) et fais /link IC-DEM-XXXX'],['4','Tu valides : le bot envoie la confirmation et le message de bienvenue'],['5','Les contrats partent vers agence-ZAC, les validations reviennent dans le groupe']].map(s=>`<div class="row" style="font-size:13px"><span class="badge b-indigo">${s[0]}</span><span class="c-muted">${s[1]}</span></div>`).join('')}</div></div>
+    <div class="section-t">Commandes admin</div>
+    <div class="grid g3">${[['/stats','Statistiques du bot'],['/list','Démarcheurs enregistrés'],['/broadcast','Message à tous'],['/removekey','Supprimer une clé'],['/reset','Réinitialiser'],['/link','Lier un groupe']].map(c=>`<div class="list-item" style="cursor:pointer" onclick="copyText('${c[0]}')"><div class="mono" style="font-size:11px">/</div><div><div class="li-t"><code>${c[0]}</code></div><div class="li-d">${c[1]} · clic pour copier</div></div></div>`).join('')}</div>`;
+  if(w.id==='dem'){const dk=demKeys(),active=dk.filter(k=>affOf(k).length).length;body=`
+    <div class="grid g3">${statTile('Clés démarcheurs',dk.length)}${statTile('Avec affiliés',active)}${statTile('Reste dû',eur(totalDue()),'c-gold')}</div>
+    <div class="section-t">Portails</div>
+    <div class="grid g3">${portal('#admin-cles','CL','Créer une clé','Démarcheur, pronostiqueur, agence')}${portal('#admin-demarcheurs','DM','Démarcheurs','Affiliés et gains de chacun')}${portal('#admin-paiements','PA','Paiements','Ce que tu dois, marquer payé')}</div>`;}
+  if(w.id==='celsius'){const t=totals();body=`
+    <div class="grid g4">${statTile('Income crédité',eur(t.income),'c-green')}${statTile('FTD',t.ftd)}${statTile('Dépôts',eur(t.depSum))}${statTile('Affiliés',AFFILIATES.length)}</div>
+    <div class="section-t">Portails</div>
+    <div class="grid g3">${portal('#admin-affilies','AF','Affiliés','Stats, rattachement, CPA démarcheur')}${portal('https://celsiuspartner.com/affiliate-system','CP','Celsius Partner','Affiliate System',1)}${portal('#admin-candidatures','CA','Candidatures','Reçues par le site')}</div>
+    <p class="note">Dernier relevé : ${CELSIUS_UPDATED}. Pour mettre à jour, connecte-toi à Celsius Partner puis demande à Claude de relever les stats.</p>`;}
+  if(w.id==='contenu') body=`
+    <div class="grid g3">${statTile('Modules formation','11')}${statTile('Scripts','30')}${statTile('Conversations IA','115')}</div>
+    <div class="section-t">Portails</div>
+    <div class="grid g3">${portal('#accueil','LP','Landing page','Ce que voient les candidats')}${portal('#candidater','FO','Formulaire','Candidature en 6 étapes')}${portal('#admin-cles','TE','Tester l’espace','Se connecter avec une clé test')}</div>`;
+  if(w.id==='labo') body=`
+    <div class="section-t">Idées</div>
+    <div class="add"><input class="inp" id="idea-in" placeholder="Nouvelle idée…"><button class="btn btn-gold" onclick="qgAdd('ideas')">Ajouter</button></div>
+    ${QG.ideas.map(i=>`<div class="qg-card"><div class="body"><div class="t">${esc(i.title)}</div>${i.desc?`<div class="d">${esc(i.desc)}</div>`:''}${i.tag?`<span class="badge b-indigo" style="margin-top:8px">${esc(i.tag)}</span>`:''}</div><button class="x" onclick="qgDel('ideas','${i.id}')">×</button></div>`).join('')||'<div class="empty">Aucune idée.</div>'}
+    <div class="section-t">Roadmap</div>
+    <div class="road">${QG.roadmap.map(r=>{const m={done:'#34D399',current:'#FBBF24',todo:'rgba(226,232,240,0.2)'}[r.status];return `<div class="road-i" style="--dot:${m}"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div class="li-t">${esc(r.title)}</div><select class="sel-sm" onchange="qgRoad('${r.id}',this.value)">${[['done','Fait'],['current','En cours'],['todo','À venir']].map(o=>`<option value="${o[0]}"${r.status===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div><div class="li-d">${esc(r.desc||'')}</div></div>`}).join('')}</div>`;
+  if(w.id==='usine') body=`
+    <div class="add"><input class="inp" id="auto-in" placeholder="Nouvelle automatisation…"><button class="btn btn-gold" onclick="qgAdd('autos')">Ajouter</button></div>
+    ${QG.autos.map(a=>`<div class="qg-card"><div class="body"><div class="t">${esc(a.name)}</div>${a.desc?`<div class="d">${esc(a.desc)}</div>`:''}${a.tool?`<div class="note" style="margin-top:6px">${esc(a.tool)}</div>`:''}</div><select class="sel-sm" onchange="qgStatus('${a.id}',this.value)">${['Idée','En cours','Actif'].map(s=>`<option${a.status===s?' selected':''}>${s}</option>`).join('')}</select><button class="x" onclick="qgDel('autos','${a.id}')">×</button></div>`).join('')||'<div class="empty">Aucune automatisation.</div>'}`;
+  if(w.id==='archives') body=`
+    <div style="margin-bottom:16px"><textarea class="inp" id="note-in" placeholder="Nouvelle note — titre sur la première ligne"></textarea><button class="btn btn-gold" style="margin-top:8px" onclick="qgAdd('notes')">Ajouter la note</button></div>
+    ${QG.notes.map(n=>`<div class="qg-card"><div class="body"><div class="row" style="justify-content:space-between"><div class="t">${esc(n.title)}</div><span class="c-dim" style="font-size:11px">${esc(n.date)}</span></div>${n.content?`<div class="d">${esc(n.content)}</div>`:''}</div><button class="x" onclick="qgDel('notes','${n.id}')">×</button></div>`).join('')||'<div class="empty">Aucune note.</div>'}`;
+  if(w.id==='oracle') body=chatHTML('qg','Je suis l’Oracle, ton assistant privé. Pose une question sur ton business, tes idées ou tes outils.','Ta question…');
+  const hasQuests=!['oracle','archives','usine'].includes(w.id);
+  return `<div class="wrap" style="max-width:980px">
+    <button class="btn btn-ghost btn-sm" onclick="S.world=null;render()">← Carte des mondes</button>
+    <div class="w-head" style="--h:${w.hue}"><span class="orb sm" style="--p:${worldProgress(w.id)}"><span class="orb-in"><b>${esc(w.name.slice(0,2).toUpperCase())}</b></span></span>
+      <div><div class="eyebrow" style="color:${w.hue}">${esc(w.sub)}</div><h1>${esc(w.name)}</h1></div>
+      ${hasQuests?`<div class="w-prog"><div class="c-dim" style="font-size:11px;margin-bottom:6px">Progression ${worldProgress(w.id)}%</div><div class="bar"><i style="width:${worldProgress(w.id)}%;background:${w.hue}"></i></div></div>`:''}</div>
+    ${body}
+    ${hasQuests?questBlock(w.id):''}
+    <p class="note c-dim">Le QG est enregistré dans ce navigateur.</p>
+  </div>`;
+}
+AFTER['admin-qg'] = () => {
+  if(S.world==='oracle') return chatAfter('qg');
+  [['qg-in','todos'],['idea-in','ideas'],['auto-in','autos']].forEach(([id,l])=>{const i=$(id);if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter')qgAdd(l)})});
+};
+function qgAdd(list){
+  const ids={todos:'qg-in',ideas:'idea-in',autos:'auto-in',notes:'note-in'};
+  const el=$(ids[list]); const v=(el&&el.value||'').trim(); if(!v) return;
+  if(list==='ideas') QG.ideas.unshift({id:uid(),title:v,desc:'',tag:''});
+  if(list==='todos'){const p=$('qg-prio');QG.todos.unshift({id:uid(),text:v,prio:p?p.value:'',done:false,world:S.world||'labo'})}
+  if(list==='autos') QG.autos.push({id:uid(),name:v,desc:'',tool:'',status:'Idée'});
+  if(list==='notes'){const L=v.split('\n');const d=new Date();QG.notes.unshift({id:uid(),title:L[0],content:L.slice(1).join('\n').trim(),date:d.getDate().toString().padStart(2,'0')+' '+['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'][d.getMonth()]})}
+  saveQG(); S._keepScroll=true; render();
+}
+function qgDel(list,id){QG[list]=QG[list].filter(x=>x.id!==id);saveQG();S._keepScroll=true;render()}
+function qgToggle(id){const x=QG.todos.find(t=>t.id===id);if(x){x.done=!x.done;saveQG();S._keepScroll=true;render()}}
+function qgStatus(id,s){const a=QG.autos.find(x=>x.id===id);if(a){a.status=s;saveQG()}}
+function qgRoad(id,s){const r=QG.roadmap.find(x=>x.id===id);if(r){r.status=s;saveQG();S._keepScroll=true;render()}}
+// Anciennes données du QG : chaque tâche reçoit un monde, et les quêtes de départ par monde sont ajoutées une fois
+const QUEST_SEED = [
+  {id:'q-bot1',text:'Faire accepter au bot les clés créées sur le site',prio:'Haut',world:'bot'},
+  {id:'q-bot2',text:'Tester le parcours complet /start → /key → Valider → /link',prio:'Moyen',world:'bot'},
+  {id:'q-dem1',text:'Valider le premier vrai démarcheur',prio:'Urgent',world:'dem'},
+  {id:'q-dem2',text:'Rattacher chaque affilié à son démarcheur',prio:'Moyen',world:'dem'},
+  {id:'q-cel1',text:'Relever les stats Celsius chaque semaine',prio:'Haut',world:'celsius'}
+];
+const WORLD_OF = {t1:'contenu',t2:'contenu',t3:'labo',t4:'labo',t5:'contenu',t6:'contenu',t7:'labo'};
+function migrateQG(){
+  QG.todos=QG.todos||[];
+  QG.todos.forEach(t=>{if(!t.world) t.world=WORLD_OF[t.id]||(t.cat==='Contenu'?'contenu':'labo')});
+  if(!QG.seeded){QUEST_SEED.forEach(q=>{if(!QG.todos.find(t=>t.id===q.id)) QG.todos.push(Object.assign({done:false},q))});QG.seeded=1;return true}
+  return false;
+}
+
+/* ================= CONTENU RÉSERVÉ (servi par le bot) ================= */
+let CONTENU=null, AUDIO_URL=null, contenuEnCours=null;
+function chargerContenu(){
+  if(!S.session) return Promise.resolve();
+  if(CONTENU) return Promise.resolve();
+  if(contenuEnCours) return contenuEnCours;
+  contenuEnCours=(async()=>{try{
+    const r=await fetch(API+'/api/contenu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key})});
+    if(r.ok){const d=await r.json();CONTENU=d;RR=d.rr||[];COACH_MODULES=d.coach||[];S._keepScroll=true;render()}
+  }catch(e){console.warn('contenu:',e)} contenuEnCours=null})();
+  return contenuEnCours;
+}
+async function audioUrl(){
+  if(AUDIO_URL||!S.session) return AUDIO_URL;
+  try{const r=await fetch(API+'/api/audio',{headers:{'x-user-key':S.session.key}});if(r.ok)AUDIO_URL=URL.createObjectURL(await r.blob())}catch(e){}
+  return AUDIO_URL;
+}
+async function chargerFormation(){
+  const frames=[...document.querySelectorAll('iframe[data-formation]')].filter(f=>!f.dataset.ok);
+  if(!frames.length) return;
+  frames.forEach(f=>{f.dataset.ok='1';f.srcdoc='<body style="background:#0A0A0F;color:#888;font-family:sans-serif;padding:24px">Chargement de la formation…</body>'});
+  await chargerContenu();
+  if(!CONTENU||!CONTENU.formation){frames.forEach(f=>f.srcdoc='<body style="background:#0A0A0F;color:#888;font-family:sans-serif;padding:24px">Formation indisponible. Reconnecte-toi.</body>');return}
+  const u=await audioUrl();
+  const html=CONTENU.formation.replace('src="formation-audio.mp3"','src="'+(u||'')+'"');
+  frames.forEach(f=>{f.srcdoc=html});
+}
+async function telechargerAudio(btn){
+  if(btn) btn.textContent='Préparation…';
+  const u=await audioUrl();
+  if(btn) btn.textContent='Télécharger l’audio';
+  if(!u){toast('Audio indisponible');return}
+  const a=document.createElement('a');a.href=u;a.download='formation-affiliation.mp3';document.body.appendChild(a);a.click();a.remove();
+}
+function logoutContenu(){CONTENU=null;RR=[];COACH_MODULES=[];if(AUDIO_URL){URL.revokeObjectURL(AUDIO_URL);AUDIO_URL=null}}
+
+/* ================= PERSISTENCE ================= */
+// Le bot Railway sert de base de données en ligne (clés, données admin, candidatures)
+const API = 'https://inner-circle-bot-production.up.railway.app';
+function adminHeaders(){return {'Content-Type':'application/json','x-admin-key':(S.session&&S.session.role==='admin')?S.session.key:''}}
+function isAdmin(){return !!(S.session&&S.session.role==='admin')}
+let saving=Promise.resolve();
+function saveQG(){
+  store.set('qg',QG);
+  if(!isAdmin()) return;
+  fetch(API+'/api/admin-data',{method:'POST',headers:adminHeaders(),body:JSON.stringify({qg:QG})}).catch(()=>toast('QG enregistré sur ce navigateur seulement'));
+}
+async function saveShared(){
+  store.set('attributions',attributions);store.set('paid',paid);store.set('cpaRates',cpaRates);store.set('myCpaRates',myCpaRates);
+  if(!isAdmin()) return;
+  try{const r=await fetch(API+'/api/admin-data',{method:'POST',headers:adminHeaders(),body:JSON.stringify({attributions,paid,cpaRates,myCpaRates})});if(!r.ok)throw 0}catch(e){toast('Sauvegarde en ligne impossible, enregistré sur ce navigateur')}
+}
+async function saveKeys(){
+  store.set('keys',keyStore); rebuildKeys();
+  if(!isAdmin()) return;
+  try{const r=await fetch(API+'/api/keys',{method:'POST',headers:adminHeaders(),body:JSON.stringify(keyStore)});if(!r.ok)throw 0}catch(e){toast('Le bot n\'a pas reçu la clé, réessaie dans un instant')}
+}
+// Vérifie une clé auprès du bot (connexion depuis un nouvel appareil)
+async function checkKeyRemote(k){
+  try{const r=await fetch(API+'/api/check-key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k})});
+    if(r.status===429) return {limite:true};
+    if(!r.ok) return null; const d=await r.json(); return d.ok?d.info:(d.revoked?{revoked:true}:{invalid:true})}catch(e){return null}
+}
+async function loadKeys(){
+  if(!isAdmin()) return;
+  try{
+    const r=await fetch(API+'/api/keys-get',{headers:adminHeaders()});
+    if(!r.ok) return;
+    const d=await r.json(); const remote=(d.siteKeys||{});
+    // Le bot fait foi : la liste des clés est celle enregistrée sur le bot
+    keyStore={created:Object.assign({},remote.created||{}),revoked:(remote.revoked||[]).slice()};
+    store.set('keys',keyStore);rebuildKeys();
+  }catch(e){console.warn('loadKeys:',e)}
+}
+async function loadDB(){
+  candidatures=store.get('candidatures_local',[]);
+  if(isAdmin()){
+    try{
+      const r=await fetch(API+'/api/admin-data',{headers:adminHeaders()});
+      if(r.ok){const d=await r.json();const remote=d.data||{};
+        appliquerAffilies(remote.affiliates,remote.celsiusUpdated);
+        if(typeof remote.myCpaDefault==='number') MY_CPA_DEFAULT=remote.myCpaDefault;
+        if(remote.qg&&typeof remote.qg==='object'){QG=remote.qg;migrateQG();store.set('qg',QG)}
+        else if(QG&&((QG.notes||[]).length||(QG.ideas||[]).length)) saveQG();
+        if(remote.attributions&&!Object.keys(attributions).length){attributions=remote.attributions;store.set('attributions',attributions)}
+        if(remote.paid&&!Object.keys(paid).length){paid=remote.paid;store.set('paid',paid)}
+        if(remote.cpaRates&&!Object.keys(cpaRates).length){cpaRates=remote.cpaRates;store.set('cpaRates',cpaRates)}
+        if(remote.myCpaRates&&!Object.keys(myCpaRates).length){myCpaRates=remote.myCpaRates;store.set('myCpaRates',myCpaRates)}
+      }
+    }catch(e){console.warn('admin-data:',e)}
+    try{
+      const r=await fetch(API+'/api/candidatures',{headers:adminHeaders()});
+      if(r.ok){const d=await r.json();candidatures=(d.candidatures||[]).concat(candidatures)}
+    }catch(e){console.warn('candidatures:',e)}
+  }
+  else if(S.session&&S.session.key){
+    // Démarcheur : le bot renvoie uniquement SES affiliés et SES montants
+    try{
+      const r=await fetch(API+'/api/mes-stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key})});
+      if(r.ok){const d=await r.json();
+        appliquerAffilies({all:d.all,dec:d.dec},d.celsiusUpdated);
+        attributions=d.attributions||{};cpaRates=d.cpaRates||{};paid=d.paid||{};
+      }
+    }catch(e){console.warn('mes-stats:',e)}
+  }
+  candidatures.sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+}
+function appliquerAffilies(aff,maj){
+  if(!aff) return;
+  AFFILIATES_ALL=(aff.all||[]).map(a=>Object.assign({},AFF_ZERO,a));
+  AFFILIATES_DEC=(aff.dec||[]).map(a=>Object.assign({},AFF_ZERO,a));
+  AFFILIATES=getAffiliates();
+  if(maj) CELSIUS_UPDATED=maj;
+}
+async function syncAll(){await Promise.all([loadKeys(),loadDB(),chargerContenu()]);S._keepScroll=true;render()}
+
+/* ================= INIT ================= */
+keyStore = store.get('keys', keyStore);
+rebuildKeys();
+QG = store.get('qg', QG);
+migrateQG();
+render();
+// Synchro avec le bot Railway au démarrage
+syncAll();
+if(S.session){checkKeyRemote(S.session.key).then(info=>{if(info&&(info.revoked||info.invalid)){toast(info.revoked?'Ta clé a été désactivée':'Session expirée, reconnecte-toi');logout()}})}
+</script>
+</body>
+</html>
