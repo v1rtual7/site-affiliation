@@ -36,7 +36,8 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
    messages, coach) vient du bot APRÈS vérification de la clé, est tatoué au nom
    du démarcheur, et disparaît dès qu'on tente d'inspecter la page. */
 (function(){
-  if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=''}return}
+  // Anti-iframe : seulement sur le vrai site (l'artifact claude.ai, lui, s'affiche toujours dans un cadre)
+  if(/(^|\.)winaffiliation\.xyz$/.test(location.hostname)&&window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=''}return}
   const champ=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');
   const stop=e=>{e.preventDefault();e.stopPropagation();return false};
   window.bouclierEvents=function(doc){
