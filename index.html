@@ -128,9 +128,26 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .tb th:hover{background:#1a1a24}
 .tb th .tb-l{display:inline-block;font-size:10px;color:var(--dim);margin-right:6px;font-weight:700}
 .tb th .tb-t{display:block;font-size:10px;font-weight:500;color:var(--indigo);margin-top:2px}
-.tb td{padding:0 10px;height:36px;border-bottom:1px solid rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.05);white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+.tb td{padding:0 10px;height:auto;border-bottom:1px solid rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.05);white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
 .tb tbody tr:hover td{background:rgba(255,255,255,.02)}
 .tb td.tb-c{cursor:cell;position:relative}
+.tb-cv{min-height:36px;display:flex;align-items:center;gap:6px;overflow:hidden}
+.tb-cv.fixe{overflow:auto;scrollbar-width:thin}
+.tb-cv.multi{flex-wrap:wrap;white-space:normal;padding:5px 0;align-content:center}
+.tb-cv.multi .tb-ligne{width:100%}
+.tb-cv.medias{flex-wrap:nowrap;padding:4px 0}
+.tb td.tb-mx{max-width:none}
+.tb td.tb-nombre .tb-cv,.tb td.tb-euro .tb-cv,.tb td.tb-pourcent .tb-cv{justify-content:flex-end}
+.tb td.tb-case .tb-cv{justify-content:center}
+.tb .tb-n{position:sticky}
+.tb-rs{position:absolute;left:0;right:0;bottom:-3px;height:7px;cursor:row-resize;z-index:4}
+.tb-rs:hover,.tb-rs.on{background:rgba(251,191,36,.55)}
+.tb-media.grand{padding:3px;flex-direction:column;align-items:flex-start;gap:3px}
+.tb-media.grand img,.tb-media.grand video{width:auto;height:var(--hm);max-width:min(360px,60vw);border-radius:6px;object-fit:cover;display:block;background:#0b0b12}
+.tb-media.grand .tb-vwrap{position:relative;display:block}
+.tb-media.grand .tb-vwrap::after{content:'▶';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tb-media.grand > span:last-child{font-size:11px;padding:0 4px 2px}
+textarea.tb-in{height:auto;min-height:60px;resize:vertical;padding:6px 0;line-height:1.4}
 .tb td.sel{outline:2px solid var(--gold);outline-offset:-2px;background:rgba(251,191,36,.06)!important}
 .tb td.tb-nombre,.tb td.tb-euro,.tb td.tb-pourcent{text-align:right;font-variant-numeric:tabular-nums}
 .tb td.tb-case{text-align:center}
@@ -1515,12 +1532,13 @@ function valeurCellule(t,l,c,pile){
   if(typeof v==='string' && v.startsWith('=')){ try{ const r=evalFormule(v.slice(1),t,pile); return isFinite(r)?Math.round(r*1e6)/1e6:'#ERREUR'; }catch(e){ return '#ERREUR'; } }
   return v;
 }
-function affCellule(t,l,c){
+function affCellule(t,l,c,haut){
   const v = valeurCellule(t,l,c);
   if(c.type==='case') return v===true||v==='true' ? '<span class="tb-ok">✓</span>' : '<span class="tb-ko"></span>';
   if(v===''||v==null) return '';
   if(v==='#ERREUR') return '<span class="c-red">#ERREUR</span>';
-  if(typeof v==='string' && /^https?:\/\//i.test(v)){ const a=affLien(v); if(a) return a; }
+  if(typeof v==='string' && v.includes('\n')) return v.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>affLien(x,haut)||`<span class="tb-ligne">${esc(x)}</span>`).join('');
+  if(typeof v==='string' && /^https?:\/\//i.test(v)){ const a=affLien(v,haut); if(a) return a; }
   if(c.type==='statut'){ const k=(c.options||[]).indexOf(v); const w=String(v).toLowerCase();
     const col=/(valid|sign|pay|fait|ok|termin|gagn|actif|revenu)/.test(w)?'#34D399':/(refus|annul|perdu|pas |non|bloqu|inactif|d[ée]pense)/.test(w)?'#F87171':/(cours|attente|re[çc]u|v[ée]rifi|discussion|contacter)/.test(w)?'#FBBF24':COULEURS_STATUT[(k<0?7:k)%COULEURS_STATUT.length]; return `<span class="tb-pill" style="--p:${col}">${esc(v)}</span>`; }
   const n = nombre(v);
@@ -1621,8 +1639,9 @@ function grilleHTML(t, lecture){
   const vis = lecture ? t.lignes.map((l,i)=>({l,i})).filter(({l})=>{const q=(TAB_FILTRE||'').trim().toLowerCase();return !q||t.colonnes.some(c=>String(valeurCellule(t,l,c)??'').toLowerCase().includes(q))}) : lignesVisibles();
   const larg = c => ({texte:180,nombre:110,euro:120,pourcent:100,date:120,statut:140,case:70})[c.type]||150;
   const tot = t.colonnes.map(c=>totalColonne(t,c,vis.map(x=>x.l)));
+  const hLigne = l => +l._h || +t.hauteur || 0;
   return `<div class="tb-wrap"><table class="tb"><thead><tr><th class="tb-n">#</th>${t.colonnes.map((c,ci)=>`<th style="min-width:${larg(c)}px" ${lecture?'':`onclick="menuColonne(${ci})" title="Cliquer pour modifier la colonne"`}>${lecture?'':`<span class="tb-l">${lettre(ci)}</span>`}${esc(c.nom)}${lecture?'':`<span class="tb-t">${TYPES_COL[c.type]||''}</span>`}</th>`).join('')}${lecture?'':'<th class="tb-add" onclick="ajouterColonne()" title="Ajouter une colonne">+</th>'}</tr></thead>
-  <tbody>${vis.map(({l,i})=>`<tr>${lecture?`<td class="tb-n">${i+1}</td>`:`<td class="tb-n"><span>${i+1}</span><button class="tb-del" title="Supprimer la ligne" onclick="supprimerLigne(${i})">×</button></td>`}${t.colonnes.map((c,ci)=>`<td class="tb-c tb-${c.type}${!lecture&&TAB_SEL.r===i&&TAB_SEL.c===ci?' sel':''}" ${lecture?'':`data-r="${i}" data-c="${ci}"`}>${affCellule(t,l,c)}</td>`).join('')}${lecture?'':'<td></td>'}</tr>`).join('')}
+  <tbody>${vis.map(({l,i})=>{ const h=hLigne(l); return `<tr>${lecture?`<td class="tb-n">${i+1}</td>`:`<td class="tb-n"><span>${i+1}</span><button class="tb-del" title="Supprimer la ligne" onclick="supprimerLigne(${i})">×</button><div class="tb-rs" data-rs="${i}" title="Glisse pour agrandir ou réduire la ligne · double-clic : taille automatique"></div></td>`}${t.colonnes.map((c,ci)=>{ const v=l[c.id]; const multi=typeof v==='string'&&v.includes('\n'); const lignesV=multi?v.split('\n').map(x=>x.trim()).filter(Boolean):[]; const medias=multi&&lignesV.every(x=>/^https?:\/\//i.test(x)); return `<td class="tb-c tb-${c.type}${medias?' tb-mx':''}${!lecture&&TAB_SEL.r===i&&TAB_SEL.c===ci?' sel':''}" ${lecture?'':`data-r="${i}" data-c="${ci}"`}><div class="tb-cv${h?' fixe':''}${medias?' medias':multi?' multi':''}" ${h?`style="height:${h}px"`:''}>${affCellule(t,l,c,h)}</div></td>`}).join('')}${lecture?'':'<td></td>'}</tr>`}).join('')}
   ${!lecture?`<tr><td class="tb-n"></td><td colspan="${t.colonnes.length+1}" class="tb-plus" onclick="ajouterLigne()">+ Ajouter une ligne</td></tr>`:''}</tbody>
   ${tot.some(Boolean)?`<tfoot><tr><td class="tb-n">Σ</td>${tot.map(x=>`<td>${x}</td>`).join('')}${lecture?'':'<td></td>'}</tr></tfoot>`:''}</table></div>`;
 }
@@ -1641,6 +1660,7 @@ PAGES['admin-tableaux'] = () => {
     <div class="row" style="gap:10px;align-items:center;flex:1;min-width:240px"><button class="btn btn-ghost btn-sm" onclick="fermerTableau()">← Tableaux</button>
     <input class="tb-titre" value="${esc(TAB.titre)}" onchange="TAB.titre=this.value.trim()||'Sans titre';sauverTableau()" aria-label="Titre du tableau"></div>
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="ajouterLigne()">+ Ligne</button><button class="btn btn-ghost btn-sm" onclick="ajouterColonne()">+ Colonne</button>
+    <select class="sel-sm" title="Hauteur de toutes les lignes" onchange="hauteurTout(+this.value)"><option value="0"${!TAB.hauteur?' selected':''}>Lignes : auto</option><option value="44"${TAB.hauteur==44?' selected':''}>Lignes : compactes</option><option value="90"${TAB.hauteur==90?' selected':''}>Lignes : moyennes</option><option value="160"${TAB.hauteur==160?' selected':''}>Lignes : grandes</option><option value="260"${TAB.hauteur==260?' selected':''}>Lignes : très grandes</option></select>
     <button class="btn btn-ghost btn-sm" onclick="choisirMediasTableau()" title="Ajoute une image ou une vidéo : son lien va dans la case sélectionnée">+ Image / vidéo</button>
     <button class="btn btn-ghost btn-sm" onclick="exporterCSV()">Copier pour Excel</button>
     <button class="btn ${part?'btn-ghost':'btn-gold'} btn-sm" onclick="fenPartage()">${part?'🔗 Lien actif':'Générer un lien'}</button>
@@ -1652,10 +1672,22 @@ PAGES['admin-tableaux'] = () => {
   <div id="tb-barre" class="tb-barre"></div></div>`;
 };
 AFTER['admin-tableaux'] = () => { if(TAB) brancherGrille(); };
+function hauteurTout(h){ TAB.hauteur=h||0; TAB.lignes.forEach(l=>delete l._h); sauverTableau(); majGrille(); }
 function majGrille(){ const g=$('tb-grille'); if(!g) return; g.innerHTML=grilleHTML(TAB,false); brancherGrille(); }
 
 function brancherGrille(){
   const g=$('tb-grille'); if(!g) return;
+  g.querySelectorAll('.tb-rs').forEach(rs=>{
+    rs.ondblclick=e=>{ e.stopPropagation(); const l=TAB.lignes[+rs.dataset.rs]; if(l){ delete l._h; sauverTableau(); majGrille(); } };
+    rs.onmousedown=e=>{
+      e.preventDefault(); e.stopPropagation();
+      const i=+rs.dataset.rs, l=TAB.lignes[i], tr=rs.closest('tr'), cvs=[...tr.querySelectorAll('.tb-cv')];
+      const y0=e.clientY, h0=tr.getBoundingClientRect().height; let h=h0; rs.classList.add('on');
+      const mv=ev=>{ h=Math.max(28,Math.min(600,Math.round(h0+ev.clientY-y0))); cvs.forEach(cv=>{cv.style.height=h+'px';cv.classList.add('fixe')}); };
+      const up=()=>{ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); rs.classList.remove('on'); if(Math.abs(h-h0)>2){ l._h=h; sauverTableau(); majGrille(); } };
+      document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up);
+    };
+  });
   g.ondragover=e=>{ if([...(e.dataTransfer.types||[])].includes('Files')){ e.preventDefault(); const td=e.target.closest&&e.target.closest('td.tb-c'); g.querySelectorAll('td.drop').forEach(x=>x.classList.remove('drop')); if(td) td.classList.add('drop'); } };
   g.ondragleave=e=>{ if(!g.contains(e.relatedTarget)) g.querySelectorAll('td.drop').forEach(x=>x.classList.remove('drop')); };
   g.ondrop=e=>{ if(!e.dataTransfer.files.length) return; e.preventDefault(); const td=e.target.closest&&e.target.closest('td.tb-c'); if(td) selectionner(+td.dataset.r,+td.dataset.c); mediasDansTableau(e.dataTransfer.files); };
@@ -1697,6 +1729,8 @@ function editer(initial){
   let el;
   if(c.type==='statut' && initial==null){
     el=document.createElement('select'); el.innerHTML='<option value=""></option>'+(c.options||[]).map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+  } else if(initial==null && String(v).includes('\n')){
+    el=document.createElement('textarea'); el.value=v; el.rows=Math.min(10,String(v).split('\n').length+1);
   } else {
     el=document.createElement('input');
     el.type=(c.type==='date' && initial==null && !String(v).startsWith('='))?'date':'text';
@@ -1713,6 +1747,7 @@ function editer(initial){
     majGrille(); if(dr!=null) bouger(dr,dc); };
   const annuler=()=>{ if(fini) return; fini=true; TAB_EDIT=false; majGrille(); };
   el.onkeydown=e=>{
+    if(e.key==='Enter' && el.tagName==='TEXTAREA' && (e.shiftKey||e.altKey)){ e.stopPropagation(); return; }
     if(e.key==='Enter'){ e.preventDefault(); valider(e.shiftKey?-1:1,0); }
     else if(e.key==='Tab'){ e.preventDefault(); valider(0,e.shiftKey?-1:1); }
     else if(e.key==='Escape'){ e.preventDefault(); annuler(); }
@@ -1840,8 +1875,10 @@ async function envoyerMedia(file){
   return lienMedia(j.media);
 }
 // Affichage d'un lien dans une case : vignette pour les médias, lien cliquable sinon
-function affLien(v){
+function affLien(v,haut){
   const s=String(v).trim(), m=RE_MEDIA.exec(s);
+  if(m && haut>=64){ const video=EXT_VIDEO.includes(m[2]||''); const hm=Math.max(30,Math.min(420,haut-34));
+    return `<a class="tb-media grand" style="--hm:${hm}px" href="${esc(s)}" target="_blank" rel="noopener" title="Ouvrir ${video?'la vidéo':'l’image'}">${video?`<span class="tb-vwrap"><video src="${esc(s)}#t=0.1" preload="metadata" muted playsinline></video></span>`:`<img src="${esc(s)}" alt="" loading="lazy">`}<span>${video?'Vidéo':'Image'}</span></a>`; }
   if(m){ const video=EXT_VIDEO.includes(m[2]||'');
     return `<a class="tb-media" href="${esc(s)}" target="_blank" rel="noopener" title="Ouvrir ${video?'la vidéo':'l’image'}">${video?'<span class="tb-vid">▶</span>':`<img src="${esc(s)}" alt="" loading="lazy">`}<span>${video?'Vidéo':'Image'}</span></a>`; }
   if(/^https?:\/\/[^\s<>"]+$/i.test(s)){ let h=s; try{ h=new URL(s).hostname.replace(/^www\./,''); }catch(e){}
@@ -1854,15 +1891,16 @@ async function mediasDansTableau(files){
   if(!files.length){ toast('Aucune image ou vidéo à envoyer'); return; }
   const c=TAB.colonnes[TAB_SEL.c]; if(!c) return;
   if(c.type==='case'){ toast('Choisis une case de texte pour y mettre le lien'); return; }
-  const r0=TAB_SEL.r, ci=TAB_SEL.c, tab=TAB;
+  const l=TAB.lignes[TAB_SEL.r], tab=TAB; if(!l) return;
   toast('Envoi de '+files.length+' fichier'+(files.length>1?'s':'')+'…');
-  let n=0;
-  for(let k=0;k<files.length;k++){
-    try{ const url=await envoyerMedia(files[k]); const ri=r0+k; while(tab.lignes.length<=ri) tab.lignes.push({_id:uid()}); tab.lignes[ri][tab.colonnes[ci].id]=url; n++; }
-    catch(e){ toast('Échec : '+e.message); }
-  }
+  const liens=[];
+  for(const f of files){ try{ liens.push(await envoyerMedia(f)); }catch(e){ toast('Échec : '+e.message); } }
+  if(!liens.length) return;
+  // tous les liens dans la MÊME case (un par ligne), à la suite de ce qu'elle contient déjà
+  const avant=String(l[c.id]??'').trim();
+  l[c.id]=(avant?avant+'\n':'')+liens.join('\n');
   if(TAB===tab){ sauverTableau(); majGrille(); }
-  if(n) toast(n+' lien'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+' dans le tableau');
+  toast(liens.length+' média'+(liens.length>1?'s':'')+' ajouté'+(liens.length>1?'s':'')+' dans la case');
 }
 function choisirMediasTableau(){
   const i=document.createElement('input'); i.type='file'; i.multiple=true; i.accept='image/*,video/mp4,video/webm,video/quicktime,.mov';
