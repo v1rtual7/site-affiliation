@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affiliation</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,7 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .nav-link{padding:7px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .15s,background .15s}
 .nav-link:hover{color:var(--text);background:var(--card2)}
 .nav-link.on{color:var(--text);background:rgba(251,191,36,0.09);box-shadow:inset 0 0 0 1px rgba(251,191,36,0.18)}
+@media(max-width:1500px){.nav-link{padding:7px 9px;font-size:12.5px}}
 .nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .who{font-size:12px;color:var(--muted);padding:5px 10px;border:1px solid var(--border);border-radius:7px;white-space:nowrap}
 .who b{color:var(--text);font-weight:600}
@@ -146,6 +147,24 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .tb-in{width:100%;height:34px;background:#0b0b12;border:0;color:var(--text);font:inherit;outline:none;padding:0}
 select.tb-in{cursor:pointer}
 .tb-barre{margin-top:8px;font-size:12px;color:var(--dim);min-height:18px}
+.tb-media{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;padding:2px 8px 2px 2px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.03);vertical-align:middle}
+.tb-media:hover{border-color:var(--gold)}
+.tb-media img{width:26px;height:26px;object-fit:cover;border-radius:5px;display:block}
+.tb-media .tb-vid{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;background:rgba(129,140,248,.2);color:var(--indigo);font-size:11px}
+.tb-media span:last-child{font-size:12px;font-weight:600}
+.tb-lien{color:var(--cyan);text-decoration:none}.tb-lien:hover{text-decoration:underline}
+.tb td.drop{outline:2px dashed var(--gold);outline-offset:-3px}
+.md-zone{border:2px dashed rgba(251,191,36,.35);border-radius:14px;padding:30px 20px;text-align:center;background:rgba(251,191,36,.03);outline:none;transition:background .15s,border-color .15s}
+.md-zone.on,.md-zone:focus{background:rgba(251,191,36,.08);border-color:var(--gold)}
+.md-ic{font-size:26px;color:var(--gold);margin-bottom:6px}
+.md-progress{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(129,140,248,.1);color:var(--indigo);font-size:13px}
+.md-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.md-carte{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.md-apercu{display:block;position:relative;aspect-ratio:16/10;background:#0b0b12}
+.md-apercu img,.md-apercu video{width:100%;height:100%;object-fit:cover;display:block}
+.md-play{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.md-info{padding:10px 12px}
+.md-nom{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .cel .c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;min-width:0}
 .cel .c .v{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -521,13 +540,14 @@ const ROUTES = {
   outils:{role:'demarcheur',label:'Simulateur'},
   aide:{role:'demarcheur',label:'Aide'},
   espace:{role:'pa',label:'Mon espace'},
-  'admin':{role:'admin',label:'Vue d’ensemble'},
+  'admin':{role:'admin',label:'Accueil'},
   'admin-affilies':{role:'admin',label:'Affiliés'},
   'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
   'admin-paiements':{role:'admin',label:'Paiements'},
   'admin-candidatures':{role:'admin',label:'Candidatures'},
   'admin-cles':{role:'admin',label:'Clés'},
   'admin-tableaux':{role:'admin',label:'Tableaux'},
+  'admin-medias':{role:'admin',label:'Médias'},
   'admin-qg':{role:'admin',label:'QG'}
 };
 const NAV = {
@@ -535,7 +555,7 @@ const NAV = {
   demarcheur:['dashboard','formation','scripts','coach','outils','aide'],
   pronostiqueur:['espace'],
   agence:['espace'],
-  admin:['admin','admin-affilies','admin-demarcheurs','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-qg']
+  admin:['admin','admin-affilies','admin-demarcheurs','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
 };
 function role(){return S.session?S.session.role:null}
 function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):(r==='pronostiqueur'||r==='agence')?'espace':'accueil'}
@@ -591,7 +611,7 @@ async function login(){
   go(apres&&ROUTES[apres]&&allowed(ROUTES[apres].role)?apres:home());
   syncAll();
 }
-function logout(){logoutContenu();adminDataCharge=false;TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
+function logout(){logoutContenu();adminDataCharge=false;MEDIAS=[];TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
 
 /* ================= COMPUTED ================= */
 function demKeys(){return Object.keys(KEYS).filter(k=>KEYS[k].role==='demarcheur')}
@@ -1500,6 +1520,7 @@ function affCellule(t,l,c){
   if(c.type==='case') return v===true||v==='true' ? '<span class="tb-ok">✓</span>' : '<span class="tb-ko"></span>';
   if(v===''||v==null) return '';
   if(v==='#ERREUR') return '<span class="c-red">#ERREUR</span>';
+  if(typeof v==='string' && /^https?:\/\//i.test(v)){ const a=affLien(v); if(a) return a; }
   if(c.type==='statut'){ const k=(c.options||[]).indexOf(v); const w=String(v).toLowerCase();
     const col=/(valid|sign|pay|fait|ok|termin|gagn|actif|revenu)/.test(w)?'#34D399':/(refus|annul|perdu|pas |non|bloqu|inactif|d[ée]pense)/.test(w)?'#F87171':/(cours|attente|re[çc]u|v[ée]rifi|discussion|contacter)/.test(w)?'#FBBF24':COULEURS_STATUT[(k<0?7:k)%COULEURS_STATUT.length]; return `<span class="tb-pill" style="--p:${col}">${esc(v)}</span>`; }
   const n = nombre(v);
@@ -1620,11 +1641,12 @@ PAGES['admin-tableaux'] = () => {
     <div class="row" style="gap:10px;align-items:center;flex:1;min-width:240px"><button class="btn btn-ghost btn-sm" onclick="fermerTableau()">← Tableaux</button>
     <input class="tb-titre" value="${esc(TAB.titre)}" onchange="TAB.titre=this.value.trim()||'Sans titre';sauverTableau()" aria-label="Titre du tableau"></div>
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="ajouterLigne()">+ Ligne</button><button class="btn btn-ghost btn-sm" onclick="ajouterColonne()">+ Colonne</button>
+    <button class="btn btn-ghost btn-sm" onclick="choisirMediasTableau()" title="Ajoute une image ou une vidéo : son lien va dans la case sélectionnée">+ Image / vidéo</button>
     <button class="btn btn-ghost btn-sm" onclick="exporterCSV()">Copier pour Excel</button>
     <button class="btn ${part?'btn-ghost':'btn-gold'} btn-sm" onclick="fenPartage()">${part?'🔗 Lien actif':'Générer un lien'}</button>
     <button class="btn btn-ghost btn-sm c-red" onclick="supprimerTableau()">Supprimer</button></div></div>
   <div class="row" style="gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><input class="sel-sm" style="width:240px;padding:8px 10px" placeholder="Rechercher dans le tableau…" value="${esc(TAB_FILTRE)}" oninput="TAB_FILTRE=this.value;majGrille()">
-  <span class="c-dim" style="font-size:12px">Clique une case et tape · Entrée / Tab pour avancer · flèches pour te déplacer · Suppr pour vider · colle depuis Excel (Ctrl+V) · formules : =B1*C1, =SOMME(C1:C20)</span>
+  <span class="c-dim" style="font-size:12px">Clique une case et tape · Entrée / Tab pour avancer · flèches pour te déplacer · Suppr pour vider · colle depuis Excel ou colle / glisse une image ou vidéo (Ctrl+V) · formules : =B1*C1, =SOMME(C1:C20)</span>
   <span id="tb-etat" class="c-dim" style="font-size:12px;margin-left:auto">${esc(TAB_ETAT)}</span></div>
   <div id="tb-grille" data-libre>${grilleHTML(TAB,false)}</div>
   <div id="tb-barre" class="tb-barre"></div></div>`;
@@ -1634,6 +1656,9 @@ function majGrille(){ const g=$('tb-grille'); if(!g) return; g.innerHTML=grilleH
 
 function brancherGrille(){
   const g=$('tb-grille'); if(!g) return;
+  g.ondragover=e=>{ if([...(e.dataTransfer.types||[])].includes('Files')){ e.preventDefault(); const td=e.target.closest&&e.target.closest('td.tb-c'); g.querySelectorAll('td.drop').forEach(x=>x.classList.remove('drop')); if(td) td.classList.add('drop'); } };
+  g.ondragleave=e=>{ if(!g.contains(e.relatedTarget)) g.querySelectorAll('td.drop').forEach(x=>x.classList.remove('drop')); };
+  g.ondrop=e=>{ if(!e.dataTransfer.files.length) return; e.preventDefault(); const td=e.target.closest&&e.target.closest('td.tb-c'); if(td) selectionner(+td.dataset.r,+td.dataset.c); mediasDansTableau(e.dataTransfer.files); };
   g.querySelectorAll('td.tb-c').forEach(td=>{
     td.onmousedown=e=>{ if(TAB_EDIT) return; selectionner(+td.dataset.r,+td.dataset.c); };
     td.ondblclick=()=>editer();
@@ -1715,6 +1740,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('paste',e=>{
   if(!TAB || TAB_EDIT || current()!=='admin-tableaux' || document.querySelector('.fen')) return;
   if(e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
+  const fichiers=[...(((e.clipboardData||{}).files)||[])];
+  if(fichiers.length){ e.preventDefault(); mediasDansTableau(fichiers); return; }
   const txt=(e.clipboardData||window.clipboardData).getData('text'); if(!txt) return;
   e.preventDefault();
   const rows=txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(r=>r.split('\t'));
@@ -1792,6 +1819,92 @@ function signaler(type){
 // Le bot Railway sert de base de données en ligne (clés, données admin, candidatures)
 const API = 'https://inner-circle-bot-production.up.railway.app';
 function adminHeaders(){return {'Content-Type':'application/json','x-admin-key':(S.session&&S.session.role==='admin')?S.session.key:''}}
+/* ================= MÉDIAS : images / vidéos -> lien ================= */
+const RE_MEDIA = new RegExp('^'+API.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/m/([A-Za-z0-9]{16})(?:\\.([a-z0-9]{2,5}))?$');
+const EXT_VIDEO = ['mp4','webm','mov'];
+const TYPES_OK = ['image/png','image/jpeg','image/gif','image/webp','image/avif','video/mp4','video/webm','video/quicktime'];
+let MEDIAS = [];
+const tailleTxt = n => n>1048576 ? (n/1048576).toFixed(1).replace('.',',')+' Mo' : Math.max(1,Math.round(n/1024))+' Ko';
+function lienMedia(m){ return API+'/m/'+m.id+'.'+m.ext; }
+// Envoie un fichier au bot et renvoie son lien
+async function envoyerMedia(file){
+  let type=(file.type||'').toLowerCase();
+  if(!type && /\.mov$/i.test(file.name||'')) type='video/quicktime';
+  if(!TYPES_OK.includes(type)) throw new Error('format non accepté ('+(file.name||type||'?')+')');
+  if(file.size>250*1048576) throw new Error('fichier trop lourd (250 Mo max)');
+  const nom=file.name&&file.name!=='image.png'?file.name:('capture-'+new Date().toLocaleString('fr-FR').replace(/[/: ]/g,'-')+'.'+type.split('/')[1]);
+  const r=await fetch(API+'/api/media-upload?nom='+encodeURIComponent(nom),{method:'POST',headers:{'Content-Type':type,'x-admin-key':adminHeaders()['x-admin-key']},body:file});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok) throw new Error(j.erreur||('erreur '+r.status));
+  MEDIAS.unshift(j.media);
+  return lienMedia(j.media);
+}
+// Affichage d'un lien dans une case : vignette pour les médias, lien cliquable sinon
+function affLien(v){
+  const s=String(v).trim(), m=RE_MEDIA.exec(s);
+  if(m){ const video=EXT_VIDEO.includes(m[2]||'');
+    return `<a class="tb-media" href="${esc(s)}" target="_blank" rel="noopener" title="Ouvrir ${video?'la vidéo':'l’image'}">${video?'<span class="tb-vid">▶</span>':`<img src="${esc(s)}" alt="" loading="lazy">`}<span>${video?'Vidéo':'Image'}</span></a>`; }
+  if(/^https?:\/\/[^\s<>"]+$/i.test(s)){ let h=s; try{ h=new URL(s).hostname.replace(/^www\./,''); }catch(e){}
+    return `<a class="tb-lien" href="${esc(s)}" target="_blank" rel="noopener" title="${esc(s)}">↗ ${esc(h)}</a>`; }
+  return null;
+}
+// Plusieurs fichiers -> liens dans les cases à partir de la case sélectionnée (vers le bas)
+async function mediasDansTableau(files){
+  files=[...files].filter(f=>TYPES_OK.includes((f.type||'').toLowerCase())||/\.mov$/i.test(f.name||''));
+  if(!files.length){ toast('Aucune image ou vidéo à envoyer'); return; }
+  const c=TAB.colonnes[TAB_SEL.c]; if(!c) return;
+  if(c.type==='case'){ toast('Choisis une case de texte pour y mettre le lien'); return; }
+  const r0=TAB_SEL.r, ci=TAB_SEL.c, tab=TAB;
+  toast('Envoi de '+files.length+' fichier'+(files.length>1?'s':'')+'…');
+  let n=0;
+  for(let k=0;k<files.length;k++){
+    try{ const url=await envoyerMedia(files[k]); const ri=r0+k; while(tab.lignes.length<=ri) tab.lignes.push({_id:uid()}); tab.lignes[ri][tab.colonnes[ci].id]=url; n++; }
+    catch(e){ toast('Échec : '+e.message); }
+  }
+  if(TAB===tab){ sauverTableau(); majGrille(); }
+  if(n) toast(n+' lien'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+' dans le tableau');
+}
+function choisirMediasTableau(){
+  const i=document.createElement('input'); i.type='file'; i.multiple=true; i.accept='image/*,video/mp4,video/webm,video/quicktime,.mov';
+  i.onchange=()=>mediasDansTableau(i.files); i.click();
+}
+
+// ---- Onglet « Médias » ----
+async function chargerMedias(){ try{ const r=await fetch(API+'/api/medias',{headers:adminHeaders()}); if(r.ok) MEDIAS=(await r.json()).medias||[]; }catch(e){} }
+PAGES['admin-medias'] = () => `<div class="wrap"><div class="page-h"><div><h1>Médias</h1><p>Transforme tes images et vidéos en liens : ouvre le lien et tu vois l’image ou la vidéo. Colle-les ensuite où tu veux (tableaux, Telegram…).</p></div></div>
+  <div class="md-zone" id="md-zone" data-libre tabindex="0"><div class="md-ic">⬆</div><div><b>Glisse tes images ou vidéos ici</b>, colle-les (Ctrl+V) ou <button class="btn btn-gold btn-sm" onclick="choisirMedias()">Choisir des fichiers</button></div><div class="c-dim" style="font-size:12px;margin-top:6px">PNG, JPG, GIF, WEBP · MP4, WEBM, MOV · 250 Mo max par fichier</div></div>
+  <div id="md-encours"></div>
+  <div class="section-t">Mes médias (${MEDIAS.length})</div>
+  ${MEDIAS.length?`<div class="md-grille">${MEDIAS.map(m=>{const u=lienMedia(m),video=EXT_VIDEO.includes(m.ext);return `<div class="md-carte"><a href="${esc(u)}" target="_blank" rel="noopener" class="md-apercu">${video?`<video src="${esc(u)}#t=0.1" preload="metadata" muted></video><span class="md-play">▶</span>`:`<img src="${esc(u)}" alt="" loading="lazy">`}</a>
+  <div class="md-info"><div class="md-nom" title="${esc(m.nom)}">${esc(m.nom||m.id)}</div><div class="c-dim" style="font-size:11px">${video?'Vidéo':'Image'} · ${tailleTxt(m.taille)} · ${new Date(m.cree).toLocaleDateString('fr-FR')}</div>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn btn-gold btn-sm" onclick="copierLien('${esc(u)}',this)">Copier le lien</button><a class="btn btn-ghost btn-sm" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a><button class="btn btn-ghost btn-sm c-red" onclick="supprimerMedia('${esc(m.id)}')">×</button></div></div></div>`}).join('')}</div>`:'<div class="empty">Aucun média pour l’instant.</div>'}</div>`;
+AFTER['admin-medias'] = () => {
+  const z=$('md-zone'); if(!z) return;
+  z.ondragover=e=>{e.preventDefault();z.classList.add('on')}; z.ondragleave=()=>z.classList.remove('on');
+  z.ondrop=e=>{e.preventDefault();z.classList.remove('on');envoyerPlusieurs(e.dataTransfer.files)};
+};
+function choisirMedias(){ const i=document.createElement('input'); i.type='file'; i.multiple=true; i.accept='image/*,video/mp4,video/webm,video/quicktime,.mov'; i.onchange=()=>envoyerPlusieurs(i.files); i.click(); }
+async function envoyerPlusieurs(files){
+  files=[...files]; if(!files.length) return;
+  const box=$('md-encours'); const liens=[];
+  for(const f of files){
+    if(box) box.innerHTML=`<div class="md-progress">Envoi de ${esc(f.name||'fichier')} (${tailleTxt(f.size)})…</div>`;
+    try{ liens.push(await envoyerMedia(f)); }catch(e){ toast('Échec : '+e.message); }
+  }
+  S._keepScroll=true; render();
+  if(liens.length){ try{ await navigator.clipboard.writeText(liens.join('\n')); toast(liens.length>1?liens.length+' liens créés et copiés':'Lien créé et copié'); }catch(e){ toast('Lien'+(liens.length>1?'s':'')+' créé'+(liens.length>1?'s':'')); } }
+}
+async function copierLien(u,b){ try{ await navigator.clipboard.writeText(u); if(b){ const t=b.textContent; b.textContent='Copié ✓'; setTimeout(()=>b.textContent=t,1500); } }catch(e){ toast('Copie impossible'); } }
+async function supprimerMedia(id){
+  if(!confirmerUI('Supprimer ce média ? Son lien ne marchera plus.')) return;
+  try{ await fetch(API+'/api/media-supprimer',{method:'POST',headers:adminHeaders(),body:JSON.stringify({id})}); MEDIAS=MEDIAS.filter(m=>m.id!==id); toast('Média supprimé'); S._keepScroll=true; render(); }catch(e){ toast('Bot injoignable'); }
+}
+// Coller des fichiers sur la page Médias
+document.addEventListener('paste',e=>{
+  if(current()!=='admin-medias') return;
+  const files=[...((e.clipboardData||{}).files||[])]; if(!files.length) return;
+  e.preventDefault(); envoyerPlusieurs(files);
+});
 function isAdmin(){return !!(S.session&&S.session.role==='admin')}
 let saving=Promise.resolve(), adminDataCharge=false;
 function saveQG(){
@@ -1869,7 +1982,7 @@ function appliquerAffilies(aff,maj){
   AFFILIATES=getAffiliates();
   if(maj) CELSIUS_UPDATED=maj;
 }
-async function syncAll(){await Promise.all([loadKeys(),loadDB(),chargerContenu()]);if(isAdmin()){await chargerTableaux();syncContrats.silencieux=true;try{await syncContrats()}finally{syncContrats.silencieux=false}}S._keepScroll=true;render()}
+async function syncAll(){await Promise.all([loadKeys(),loadDB(),chargerContenu()]);if(isAdmin()){await Promise.all([chargerTableaux(),chargerMedias()]);syncContrats.silencieux=true;try{await syncContrats()}finally{syncContrats.silencieux=false}}S._keepScroll=true;render()}
 
 /* ================= INIT ================= */
 keyStore = store.get('keys', keyStore);
