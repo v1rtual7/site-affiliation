@@ -190,6 +190,20 @@ select.tb-in{cursor:pointer}
 .cel .c.hi .v{color:var(--green)}
 .cel .c.hi.neg{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.25)}.cel .c.hi.neg .v{color:var(--red,#ef4444)}
 @media(max-width:700px){.cel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.id-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.id-ps{padding:12px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:inherit;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.id-ps:hover{border-color:rgba(251,191,36,.5)}.id-ps.on{border-color:var(--gold);background:rgba(251,191,36,.12);color:var(--gold)}
+.id-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.id-ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#0b0b12;padding:0}
+.id-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.id-ph:hover{border-color:rgba(251,191,36,.5)}.id-ph.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
+.id-ph .pris{position:absolute;inset:auto 0 0 0;padding:4px 6px;font-size:11px;background:rgba(0,0,0,.7);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-ph .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:14px;line-height:24px}
+.id-moi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.id-moi img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.id-nom{font:700 28px 'Space Grotesk',sans-serif;color:var(--gold)}
+.id-barre{position:sticky;bottom:12px;z-index:30;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--gold);background:rgba(10,10,15,.95);display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.id-verrou{opacity:.45;pointer-events:none}
 .fen{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
 .fen .in{background:var(--bg,#0a0a0f);border:1px solid var(--border);border-radius:16px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:20px}
 tr.clic{cursor:pointer}tr.clic:hover td{background:rgba(255,255,255,.03)}
@@ -554,6 +568,7 @@ const ROUTES = {
   formation:{role:'demarcheur',label:'Formation'},
   scripts:{role:'demarcheur',label:'Messages prêts'},
   coach:{role:'demarcheur',label:'Formation IA'},
+  identite:{role:'demarcheur',label:'Mon identité'},
   outils:{role:'demarcheur',label:'Simulateur'},
   aide:{role:'demarcheur',label:'Aide'},
   espace:{role:'pa',label:'Mon espace'},
@@ -561,6 +576,7 @@ const ROUTES = {
   'admin-affilies':{role:'admin',label:'Affiliés'},
   'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
   'admin-paiements':{role:'admin',label:'Paiements'},
+  'admin-identites':{role:'admin',label:'Identités'},
   'admin-candidatures':{role:'admin',label:'Candidatures'},
   'admin-cles':{role:'admin',label:'Clés'},
   'admin-tableaux':{role:'admin',label:'Tableaux'},
@@ -569,10 +585,10 @@ const ROUTES = {
 };
 const NAV = {
   public:['accueil','candidater'],
-  demarcheur:['dashboard','formation','scripts','coach','outils','aide'],
+  demarcheur:['dashboard','identite','formation','scripts','coach','outils','aide'],
   pronostiqueur:['espace'],
   agence:['espace'],
-  admin:['admin','admin-affilies','admin-demarcheurs','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
+  admin:['admin','admin-affilies','admin-demarcheurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
 };
 function role(){return S.session?S.session.role:null}
 function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):(r==='pronostiqueur'||r==='agence')?'espace':'accueil'}
@@ -587,6 +603,11 @@ function render(){
   const need = ROUTES[r].role;
   if(need && !allowed(need)){ if(!role()) store.set('apres',r); r = role()? home() : 'connexion'; if(location.hash!=='#'+r){history.replaceState(null,'','#'+r);} }
   if(!need && role() && r!=='accueil' && r!=='candidater'){ r = home(); history.replaceState(null,'','#'+r); }
+  // Après l'accueil : pseudo puis photo obligatoires avant le reste de l'espace
+  if(role()==='demarcheur' && store.get('done_'+S.session.key,false) && !['identite','formation','bienvenue','aide'].includes(r)){
+    if(!IDENT) chargerIdentite();
+    else if(identiteManque()){ r='identite'; history.replaceState(null,'','#identite'); }
+  }
   if(r!=='admin-qg') S.world=null;
   renderNav(r);
   const app=$('app');
@@ -628,7 +649,7 @@ async function login(){
   go(apres&&ROUTES[apres]&&allowed(ROUTES[apres].role)?apres:home());
   syncAll();
 }
-function logout(){logoutContenu();adminDataCharge=false;MEDIAS=[];TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
+function logout(){logoutContenu();IDENT=null;IDENTS=null;S.idSel=null;adminDataCharge=false;MEDIAS=[];TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
 
 /* ================= COMPUTED ================= */
 function demKeys(){return Object.keys(KEYS).filter(k=>KEYS[k].role==='demarcheur')}
@@ -833,20 +854,22 @@ PAGES.bienvenue = () => {
     <div class="nav-btns">${i>0?'<button class="btn btn-ghost" onclick="S.tunnel--;render()">Retour</button>':'<span></span>'}
     ${i<TUNNEL.length-1?'<button class="btn btn-gold" onclick="S.tunnel++;render()">Suivant</button>':'<button class="btn btn-gold" onclick="finishTunnel()">Accéder à mon dashboard</button>'}</div></div>`;
 };
-function finishTunnel(){store.set('done_'+S.session.key,true);go('dashboard')}
+function finishTunnel(){store.set('done_'+S.session.key,true);go('identite')}
 
 /* ---------- Démarcheur : dashboard ---------- */
 const BOT_URL='https://t.me/affiliationbbot';
 const ETAPES=[
   ['telegram','Activer ton accès Telegram','Ouvre le bot @affiliationbbot et envoie-lui exactement ce message : /key {CLE} — Zak valide ta demande et t\'ajoute à ton groupe privé, où tu enverras tes contrats.',BOT_URL,'Ouvrir le bot'],
   ['formation','Faire la formation','20 minutes en audio. Tu sauras quoi dire et comment tu es payé.','#formation','Ouvrir la formation'],
+  ['pseudo','Choisir ton pseudo Partner','Ton nom de démarcheur, unique : tu l\'utilises sur tous tes réseaux.','#identite','Choisir'],
+  ['pdp','Choisir ta photo de profil','Une photo rien qu\'à toi, à mettre sur tous tes réseaux.','#identite','Choisir'],
   ['liste','Repérer 10 influenceurs','Comptes sport ou pronos sur Instagram, TikTok ou Telegram, avec une vraie communauté.','#aide','Voir la méthode'],
   ['message','Envoyer ton premier message','Copie le message /approche dans Messages prêts et envoie-le à 10 influenceurs.','#scripts','Messages prêts'],
   ['contrat','Envoyer ton premier contrat','Un influenceur dit oui : dans ton groupe Telegram, tape /contrat et remplis le formulaire.',BOT_URL,'Ouvrir Telegram'],
   ['crypto','Enregistrer ton adresse crypto','Sans adresse, on ne peut pas te payer. Bouton « Rémunération » dans le /menu du bot.',BOT_URL,'Ouvrir Telegram']
 ];
-function etapesFaites(){const d=store.get('etapes_'+S.session.key,{});if(store.get('done_'+S.session.key,false))d.formation=true;return d}
-function cocherEtape(id){const d=store.get('etapes_'+S.session.key,{});d[id]=!d[id];store.set('etapes_'+S.session.key,d);S._keepScroll=true;render()}
+function etapesFaites(){const d=store.get('etapes_'+S.session.key,{});if(store.get('done_'+S.session.key,false))d.formation=true;d.pseudo=!!(IDENT&&IDENT.pseudo);d.pdp=!!(IDENT&&IDENT.pdp);return d}
+function cocherEtape(id){if(id==='pseudo'||id==='pdp'){go('identite');return}const d=store.get('etapes_'+S.session.key,{});d[id]=!d[id];store.set('etapes_'+S.session.key,d);S._keepScroll=true;render()}
 PAGES.dashboard = () => {
   const st=demStats(S.session.key), faites=etapesFaites();
   const nb=ETAPES.filter(e=>faites[e[0]]).length, suivante=ETAPES.find(e=>!faites[e[0]]);
@@ -1936,6 +1959,134 @@ async function copierLien(u,b){ try{ await navigator.clipboard.writeText(u); if(
 async function supprimerMedia(id){
   if(!confirmerUI('Supprimer ce média ? Son lien ne marchera plus.')) return;
   try{ await fetch(API+'/api/media-supprimer',{method:'POST',headers:adminHeaders(),body:JSON.stringify({id})}); MEDIAS=MEDIAS.filter(m=>m.id!==id); toast('Média supprimé'); S._keepScroll=true; render(); }catch(e){ toast('Bot injoignable'); }
+}
+
+/* ---------- Démarcheur : identité (pseudo « Prénom Partner » + photo de profil, uniques) ---------- */
+let IDENT=null, identEnCours=null, IDENTS=null;
+function identiteManque(){ return !!IDENT && (!IDENT.pseudo || (!IDENT.pdp && (IDENT.pdps||[]).length>0)); }
+function chargerIdentite(){
+  if(!S.session||role()!=='demarcheur') return Promise.resolve();
+  if(identEnCours) return identEnCours;
+  identEnCours=(async()=>{ try{
+    const r=await fetch(API+'/api/identite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key})});
+    if(r.ok){ IDENT=await r.json(); S._keepScroll=true; render(); }
+  }catch(e){ console.warn('identite:',e); } identEnCours=null; })();
+  return identEnCours;
+}
+function selIdentite(type,valeur){ S.idSel={type,valeur}; S._keepScroll=true; render(); }
+async function confirmerIdentite(){
+  const sel=S.idSel; if(!sel) return;
+  const b=$('id-ok'); if(b){ b.disabled=true; b.textContent='Un instant…'; }
+  try{
+    const r=await fetch(API+'/api/identite-choisir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key,type:sel.type,valeur:sel.valeur})});
+    const j=await r.json().catch(()=>({}));
+    if(j.pseudos) IDENT=j;
+    S.idSel=null;
+    if(!r.ok||!j.ok) toast(j.erreur||'Impossible pour le moment');
+    else toast(sel.type==='pseudo'?'Pseudo enregistré ✓':'Photo enregistrée ✓');
+  }catch(e){ toast('Serveur injoignable, réessaie'); }
+  S._keepScroll=true; render();
+}
+function filtrerPseudos(q){ q=String(q||'').toLowerCase().trim(); document.querySelectorAll('#id-liste .id-ps').forEach(b=>{ b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none'; }); }
+async function telechargerPdp(){
+  if(!IDENT||!IDENT.pdp) return;
+  try{
+    const r=await fetch(API+IDENT.pdp.url); const bl=await r.blob();
+    const u=URL.createObjectURL(bl), a=document.createElement('a');
+    a.href=u; a.download='photo-'+String(IDENT.pseudo||'profil').replace(/[^\w-]+/g,'-')+'.'+(IDENT.pdp.url.split('.').pop()||'jpg');
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+  }catch(e){ window.open(API+IDENT.pdp.url,'_blank','noopener'); }
+}
+PAGES.identite = () => {
+  if(!IDENT){ chargerIdentite(); return `<div class="wrap"><div class="page-h"><div><h1>Ton identité</h1><p>Chargement…</p></div></div></div>`; }
+  const I=IDENT, sel=S.idSel||{}, fini=I.pseudo&&(I.pdp||!(I.pdps||[]).length);
+  const etape=(n,t,ok)=>`<div class="section-t"><span>${ok?'<span class="c-green">✓</span>':`<span class="badge b-gold">${n}</span>`} ${t}</span></div>`;
+  return `<div class="wrap">
+  <div class="page-h"><div><div class="eyebrow">Étape obligatoire</div><h1>Ton identité de démarcheur</h1><p>Choisis ton pseudo et ta photo. Ils sont uniques : personne d'autre ne les aura. Tu dois les utiliser sur <b>tous tes réseaux</b> (Instagram, TikTok, Telegram…) quand tu démarches.</p></div></div>
+
+  ${fini?`<div class="card" style="border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.05)"><div class="eyebrow c-green">C'est bon</div>
+    <div class="id-moi" style="margin-top:10px">${I.pdp?`<img src="${esc(API+I.pdp.url)}" alt="">`:''}<div><div class="id-nom">${esc(I.pseudo)}</div><div class="c-muted" style="font-size:13px;margin-top:4px">Mets ce nom${I.pdp?' et cette photo':''} sur Instagram, TikTok et Telegram avant d'envoyer tes messages.</div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="copyText(IDENT.pseudo,this)">Copier</button>${I.pdp?'<button class="btn btn-ghost btn-sm" onclick="telechargerPdp()">Télécharger la photo</button>':''}<a class="btn btn-gold btn-sm" href="#dashboard">Aller à mon espace →</a></div></div></div>
+    ${!I.pdp?'<p class="note" style="margin-top:12px">Les photos de profil arrivent bientôt : reviens sur cette page quand elles seront là.</p>':''}</div>`:''}
+
+  ${fini?'':etape(1,'Ton pseudo',!!I.pseudo)}
+  ${I.pseudo?(fini?'':`<div class="card"><div class="id-nom">${esc(I.pseudo)}</div><div class="c-muted" style="font-size:13px;margin-top:4px">C'est ton nom sur tous tes réseaux.</div></div>`)
+  :`<div class="card"><p class="c-muted" style="font-size:14px;margin:0 0 12px">Clique sur le pseudo qui te plaît. ${(I.pseudos||[]).length} disponibles. Une fois choisi, il est à toi et disparaît de la liste des autres.</p>
+    <input class="inp" data-libre placeholder="Chercher un prénom…" oninput="filtrerPseudos(this.value)" style="margin-bottom:12px">
+    ${(I.pseudos||[]).length?`<div class="id-grille" id="id-liste">${I.pseudos.map(p=>`<button class="id-ps${sel.type==='pseudo'&&sel.valeur===p?' on':''}" onclick="selIdentite('pseudo',${esc(JSON.stringify(p))})">${esc(p)}</button>`).join('')}</div>`:'<div class="empty">Plus aucun pseudo disponible : écris à @ZakPartner.</div>'}</div>`}
+
+  ${fini?'':etape(2,'Ta photo de profil',!!I.pdp)}
+  ${I.pdp?(fini?'':'')
+  :!I.pseudo?`<div class="card id-verrou"><p class="c-muted" style="margin:0">Choisis d'abord ton pseudo.</p></div>`
+  :!(I.pdps||[]).length?`<div class="card"><p class="c-muted" style="margin:0">Les photos de profil arrivent bientôt. Tu peux déjà commencer : reviens ici quand elles seront disponibles.</p></div>`
+  :`<div class="card"><p class="c-muted" style="font-size:14px;margin:0 0 12px">Clique sur la photo qui te plaît. ${I.pdps.length} disponibles. Une fois choisie, personne d'autre ne pourra la prendre.</p>
+    <div class="id-photos">${I.pdps.map(p=>`<button class="id-ph${sel.type==='pdp'&&sel.valeur===p.id?' on':''}" onclick="selIdentite('pdp','${esc(p.id)}')"><img src="${esc(API+p.url)}" alt="" loading="lazy"></button>`).join('')}</div></div>`}
+
+  ${sel.type?`<div class="id-barre"><div style="flex:1;min-width:200px">${sel.type==='pseudo'?`Tu choisis <b class="c-gold">${esc(sel.valeur)}</b> ?`:'Tu choisis cette photo ?'} <span class="c-dim" style="font-size:12px">C'est définitif.</span></div><button class="btn btn-ghost btn-sm" onclick="S.idSel=null;S._keepScroll=true;render()">Annuler</button><button class="btn btn-gold btn-sm" id="id-ok" onclick="confirmerIdentite()">Je confirme</button></div>`:''}
+  </div>`;
+};
+
+/* ---------- Admin : identités ---------- */
+async function chargerIdentites(){ try{ const r=await fetch(API+'/api/identites',{headers:adminHeaders()}); if(r.ok){ IDENTS=await r.json(); S._keepScroll=true; if(current()==='admin-identites') render(); } }catch(e){} }
+PAGES['admin-identites'] = () => {
+  if(!IDENTS){ chargerIdentites(); return `<div class="wrap"><div class="page-h"><div><h1>Identités</h1><p>Chargement…</p></div></div></div>`; }
+  const I=IDENTS, choix=Object.entries(I.choix||{});
+  const pris=new Set(choix.map(([k,c])=>(c.pseudo||'').toLowerCase()).filter(Boolean));
+  const dispoPs=I.pseudos.filter(p=>!pris.has(p.toLowerCase())).length, prisesPh=I.pdp.filter(p=>p.prisPar).length;
+  const nomDe=k=>{ const c=(I.choix||{})[k]||{}; return c.name||((keyStore.created||{})[k]||{}).name||k; };
+  const kpi=(l,v,d)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="c-dim" style="font-size:12px;margin-top:4px">${d}</div></div>`;
+  return `<div class="wrap"><div class="page-h"><div><h1>Identités</h1><p>Après la formation, chaque démarcheur choisit un pseudo « Prénom Partner » puis une photo de profil. Un pseudo ou une photo choisi disparaît pour les autres.</p></div><button class="btn btn-ghost btn-sm" onclick="IDENTS=null;render()">Actualiser</button></div>
+  <div class="grid g3">${kpi('Pseudos disponibles',dispoPs,(I.pseudos.length-dispoPs)+' pris sur '+I.pseudos.length)}${kpi('Photos disponibles',I.pdp.length-prisesPh,prisesPh+' prises sur '+I.pdp.length)}${kpi('Démarcheurs',choix.length,'ont déjà choisi')}</div>
+
+  <div class="section-t">Qui a choisi quoi</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Démarcheur</th><th>Pseudo</th><th>Photo</th><th class="r">Libérer</th></tr></thead><tbody>
+  ${choix.length?choix.map(([k,c])=>{ const ph=c.pdp&&I.pdp.find(p=>p.id===c.pdp); return `<tr><td><b>${esc(nomDe(k))}</b><div class="c-dim" style="font-size:11px">${esc(k)}</div></td><td class="c-gold"><b>${esc(c.pseudo||'—')}</b></td><td>${ph&&ph.url?`<a href="${esc(API+ph.url)}" target="_blank" rel="noopener"><img src="${esc(API+ph.url)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"></a>`:'—'}</td><td class="r"><div class="row" style="gap:6px;justify-content:flex-end">${c.pseudo?`<button class="btn btn-ghost btn-sm" onclick="libererIdentite('${esc(k)}','pseudo')">Pseudo</button>`:''}${c.pdp?`<button class="btn btn-ghost btn-sm" onclick="libererIdentite('${esc(k)}','pdp')">Photo</button>`:''}</div></td></tr>`; }).join(''):'<tr><td colspan="4" class="ctr c-dim" style="padding:24px">Personne n\'a encore choisi.</td></tr>'}
+  </tbody></table></div>
+
+  <div class="section-t">Banque de photos de profil (${I.pdp.length})</div>
+  <div class="md-zone" id="idp-zone" data-libre tabindex="0"><div class="md-ic">⬆</div><div><b>Glisse tes photos ici</b>, colle-les (Ctrl+V) ou <button class="btn btn-gold btn-sm" onclick="choisirPdp()">Choisir des photos</button></div><div class="c-dim" style="font-size:12px;margin-top:6px">PNG, JPG, WEBP · tu peux en mettre plusieurs d'un coup</div></div>
+  <div id="idp-encours"></div>
+  ${I.pdp.length?`<div class="id-photos" style="margin-top:14px">${I.pdp.map(p=>`<div class="id-ph" style="cursor:default">${p.url?`<img src="${esc(API+p.url)}" alt="" loading="lazy">`:''}${p.prisPar?`<div class="pris">✓ ${esc(nomDe(p.prisPar))}</div>`:`<button class="x" title="Retirer de la banque" onclick="retirerPdp('${esc(p.id)}')">×</button>`}</div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">Aucune photo pour l’instant.</div>'}
+
+  <div class="section-t">Liste des pseudos (${I.pseudos.length})</div>
+  <div class="card"><p class="c-muted" style="font-size:13px;margin:0 0 10px">Un pseudo par ligne. Les pseudos déjà pris restent à leur démarcheur même si tu les retires de la liste.</p>
+  <textarea class="inp" id="idps-txt" data-libre rows="10" style="font-family:inherit;resize:vertical">${esc(I.pseudos.join('\n'))}</textarea>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn btn-gold btn-sm" onclick="sauverPseudos()">Enregistrer la liste</button></div></div>
+  </div>`;
+};
+AFTER['admin-identites'] = () => {
+  const z=$('idp-zone'); if(!z) return;
+  z.ondragover=e=>{e.preventDefault();z.classList.add('on')}; z.ondragleave=()=>z.classList.remove('on');
+  z.ondrop=e=>{e.preventDefault();z.classList.remove('on');ajouterPdp(e.dataTransfer.files)};
+};
+document.addEventListener('paste',e=>{
+  if(current()!=='admin-identites') return;
+  const files=[...((e.clipboardData||{}).files||[])]; if(!files.length) return;
+  e.preventDefault(); ajouterPdp(files);
+});
+function choisirPdp(){ const i=document.createElement('input'); i.type='file'; i.multiple=true; i.accept='image/png,image/jpeg,image/webp,image/gif,image/avif'; i.onchange=()=>ajouterPdp(i.files); i.click(); }
+async function ajouterPdp(files){
+  files=[...files].filter(f=>/^image\//.test(f.type||'')); if(!files.length){ toast('Aucune image'); return; }
+  const box=$('idp-encours'), ids=[]; let n=0;
+  for(const f of files){
+    n++; if(box) box.innerHTML=`<div class="md-progress">Envoi de la photo ${n} / ${files.length}…</div>`;
+    try{ await envoyerMedia(f); ids.push(MEDIAS[0].id); }catch(e){ toast('Échec : '+e.message); }
+  }
+  if(ids.length){ try{ const r=await fetch(API+'/api/identites-pdp-ajouter',{method:'POST',headers:adminHeaders(),body:JSON.stringify({ids})}); const j=await r.json(); toast(j.ajoutees+' photo'+(j.ajoutees>1?'s':'')+' ajoutée'+(j.ajoutees>1?'s':'')); }catch(e){ toast('Bot injoignable'); } }
+  await chargerIdentites();
+}
+async function retirerPdp(id){
+  try{ await fetch(API+'/api/identites-pdp-retirer',{method:'POST',headers:adminHeaders(),body:JSON.stringify({id})}); await fetch(API+'/api/media-supprimer',{method:'POST',headers:adminHeaders(),body:JSON.stringify({id})}); MEDIAS=MEDIAS.filter(m=>m.id!==id); toast('Photo retirée'); }catch(e){ toast('Bot injoignable'); }
+  await chargerIdentites();
+}
+async function sauverPseudos(){
+  const l=($('idps-txt').value||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  try{ const r=await fetch(API+'/api/identites-pseudos',{method:'POST',headers:adminHeaders(),body:JSON.stringify({pseudos:l})}); const j=await r.json(); toast(j.ok?j.n+' pseudos enregistrés':(j.erreur||'Erreur')); }catch(e){ toast('Bot injoignable'); }
+  await chargerIdentites();
+}
+async function libererIdentite(k,type){
+  try{ await fetch(API+'/api/identite-liberer',{method:'POST',headers:adminHeaders(),body:JSON.stringify({key:k,type})}); toast(type==='pseudo'?'Pseudo libéré : il peut en choisir un autre':'Photo libérée : il peut en choisir une autre'); }catch(e){ toast('Bot injoignable'); }
+  await chargerIdentites();
 }
 // Coller des fichiers sur la page Médias
 document.addEventListener('paste',e=>{
