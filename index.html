@@ -75,7 +75,7 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
 .brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#F59E0B);display:grid;place-items:center;color:#0A0A0F;font-size:12px;font-weight:700}
 .brand-sub{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;padding-left:10px;border-left:1px solid var(--border)}
-.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0;cursor:grab;-webkit-overflow-scrolling:touch}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-link{padding:7px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .15s,background .15s}
 .nav-link:hover{color:var(--text);background:var(--card2)}
@@ -2182,6 +2182,9 @@ render();
 // Synchro avec le bot Railway au démarrage
 syncAll();
 if(S.session){checkKeyRemote(S.session.key).then(info=>{if(info&&(info.revoked||info.invalid)){toast(info.revoked?'Ta clé a été désactivée':'Session expirée, reconnecte-toi');logout()}})}
+
+// Drag-to-scroll pour la barre de navigation
+(function(){const el=document.getElementById('nav-links');if(!el)return;let down=false,sx,sl,moved;el.addEventListener('mousedown',function(e){down=true;moved=false;sx=e.pageX;sl=el.scrollLeft;el.style.cursor='grabbing';});document.addEventListener('mouseup',function(){if(down){down=false;el.style.cursor='grab';}});document.addEventListener('mousemove',function(e){if(!down)return;const dx=e.pageX-sx;if(Math.abs(dx)>3)moved=true;el.scrollLeft=sl-dx;});el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);})();
 </script>
 </body>
 </html>
