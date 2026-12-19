@@ -1126,7 +1126,7 @@ PAGES['admin'] = () => {
     <div><div class="section-t" style="margin-top:0">Top affiliés<a class="btn btn-ghost btn-sm" href="#admin-affilies">Tout voir</a></div>
       <div class="tbl-wrap"><table><thead><tr><th>Affilié</th><th class="r">FTD</th><th class="r">Income</th></tr></thead><tbody>${top.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td class="r">${a.ftd}</td><td class="r c-green">${eur(a.credited)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><div class="section-t" style="margin-top:0">À faire<a class="btn btn-ghost btn-sm" href="#admin-qg">Ouvrir le QG</a></div>
-      ${todo.length?todo.map(x=>`<div class="qg-card"><span class="badge ${x.prio==='Urgent'?'b-red':x.prio==='Haut'?'b-gold':'b-indigo'}">${esc(x.prio||'')}</span><div class="body"><div class="t" style="font-size:13px">${esc(x.text)}</div></div></div>`).join(''):'<div class="empty">Tout est fait.</div>'}</div>
+      ${todo.length?todo.map(x=>`<div class="qg-card"><span class="badge ${x.prio==='Urgent'?'b-red':x.prio==='Haut'?'b-gold':'b-indigo'}">${esc(x.prio||'')}</span><div class="body"><div class="t" style="font-size:13px">${esc(x.text)}</div></div></div>`).join(''):'<div class="empty">Tout est fait.</div>'}</div> 
   </div></div>`;
 };
 
