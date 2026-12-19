@@ -575,6 +575,7 @@ const ROUTES = {
   'admin':{role:'admin',label:'Accueil'},
   'admin-affilies':{role:'admin',label:'Affiliés'},
   'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
+'admin-pronostiqueurs':{role:'admin',label:'Pronostiqueurs'},
   'admin-paiements':{role:'admin',label:'Paiements'},
   'admin-identites':{role:'admin',label:'Identités'},
   'admin-candidatures':{role:'admin',label:'Candidatures'},
@@ -588,7 +589,7 @@ const NAV = {
   demarcheur:['dashboard','identite','formation','scripts','coach','outils','aide'],
   pronostiqueur:['espace'],
   agence:['espace'],
-  admin:['admin','admin-affilies','admin-demarcheurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
+  admin:['admin','admin-affilies','admin-demarcheurs','admin-pronostiqueurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
 };
 function role(){return S.session?S.session.role:null}
 function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):(r==='pronostiqueur'||r==='agence')?'espace':'accueil'}
@@ -1249,6 +1250,53 @@ PAGES['admin-demarcheurs'] = () => {
 };
 
 /* ---------- Admin : paiements ---------- */
+PAGES['admin-pronostiqueurs'] = () => {
+  const sk = keyStore || {};
+  const created = sk.created || {};
+  const revoked = sk.revoked || [];
+  const pronos = Object.entries(created).filter(([k,v]) => v.role === 'pronostiqueur' && !revoked.includes(k));
+
+  return `<div class="wrap narrow" style="max-width:1100px">
+  <div class="page-h"><div><div class="eyebrow">Administration</div><h1>Pronostiqueurs</h1><p>${pronos.length} pronostiqueur${pronos.length>1?'s':''} actif${pronos.length>1?'s':''}</p></div></div>
+
+  <div class="grid-2" style="gap:16px;margin-bottom:24px">
+    <div class="card"><div class="stat-label">Pronostiqueurs actifs</div><div class="stat-val c-gold">${pronos.length}</div></div>
+    <div class="card"><div class="stat-label">Clés IC-PRO créées</div><div class="stat-val">${Object.entries(created).filter(([k,v])=>v.role==='pronostiqueur').length}</div></div>
+  </div>
+
+  ${pronos.length ? `<div class="card"><h3>Liste des pronostiqueurs</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Nom</th><th>Clé</th><th>Telegram</th><th>Créé le</th><th></th></tr></thead><tbody>
+  ${pronos.map(([k,v]) => `<tr>
+    <td><strong>${esc(v.name)}</strong></td>
+    <td><code style="font-size:11px">${esc(k)}</code></td>
+    <td>${v.tg ? '@'+esc(v.tg) : '<span class="c-dim">—</span>'}</td>
+    <td class="c-dim">${v.created ? new Date(v.created).toLocaleDateString('fr-FR') : '—'}</td>
+    <td class="r"><button class="btn btn-ghost btn-sm" onclick="copyText('${esc(k)}')">Copier</button></td>
+  </tr>`).join('')}
+  </tbody></table></div></div>` : '<div class="card ctr" style="padding:40px"><p class="c-dim">Aucun pronostiqueur pour le moment.</p><p>Crée une clé IC-PRO dans l\\'onglet <a onclick=\\"go(\\'admin-cles\\')\\">Clés</a> pour en ajouter un.</p></div>'}
+
+  <div class="card" style="margin-top:24px">
+    <h3>Prono Manager Bot</h3>
+    <p class="sub">Bot Telegram qui gère les pronostiqueurs automatiquement.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+      <a href="https://t.me/pronomanager_bot" target="_blank" class="btn btn-gold">Ouvrir le bot</a>
+      <button class="btn btn-ghost" onclick="copyText('/invite')">Copier /invite</button>
+    </div>
+    <div style="margin-top:16px;padding:16px;background:rgba(255,255,255,0.03);border-radius:8px">
+      <p style="margin:0 0 8px"><strong>Fonctionnalités :</strong></p>
+      <ul style="margin:0;padding-left:20px;color:var(--dim)">
+        <li>Auto-posting : 12 créneaux/jour</li>
+        <li>Messages engagement communauté</li>
+        <li>Pronos safe, combinés, fun, montantes</li>
+        <li>Clés IC-PRO + invitations /invite</li>
+        <li>Mini-app Prono Manager</li>
+        <li>SportScore (foot, tennis, NBA, rugby)</li>
+      </ul>
+    </div>
+  </div>
+</div>`;
+};
+
 PAGES['admin-paiements'] = () => {
   const dk=demKeys(), rows=dk.map(k=>Object.assign({k},demStats(k)));
   const due=rows.reduce((s,r)=>s+r.due,0), done=rows.reduce((s,r)=>s+r.paid,0);
