@@ -676,6 +676,7 @@ const ROUTES = {
   outils:{role:'demarcheur',label:'Simulateur'},
   aide:{role:'demarcheur',label:'Aide'},
   espace:{role:'pa',label:'Mon espace'},
+  demarrage:{role:'pronostiqueur',label:'Démarrage'},
   'admin':{role:'admin',label:'Accueil'},
   'admin-affilies':{role:'admin',label:'Affiliés'},
   'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
@@ -691,12 +692,12 @@ const ROUTES = {
 const NAV = {
   public:['accueil','candidater'],
   demarcheur:['dashboard','identite','formation','scripts','coach','parrainage','outils','aide'],
-  pronostiqueur:['espace'],
+  pronostiqueur:['espace','demarrage'],
   agence:['espace'],
   admin:['admin','admin-affilies','admin-demarcheurs','admin-pronostiqueurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
 };
 function role(){return S.session?S.session.role:null}
-function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):(r==='pronostiqueur'||r==='agence')?'espace':'accueil'}
+function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):r==='pronostiqueur'?(store.get('doneP_'+S.session.key,false)?'espace':'demarrage'):r==='agence'?'espace':'accueil'}
 function allowed(need){const r=role();if(!need||r==='admin')return true;if(need==='pa')return r==='pronostiqueur'||r==='agence';return r===need}
 function current(){const h=(location.hash||'').replace('#','');return ROUTES[h]?h:''}
 function go(r){if(location.hash==='#'+r)render();else location.hash=r}
@@ -1702,7 +1703,7 @@ const etapesListe = l => l.map((e,i)=>`<div class="list-item"><div class="mono" 
 function espacePronostiqueur(){
   if(!PRONO){chargerProno();return `<div class="wrap"><div class="card" style="text-align:center;color:var(--muted)">Chargement…</div></div>`}
   const d=PRONO, t=S.espTab||'apercu', nom=S.session.name;
-  const tete=`<div class="page-h"><div><div class="eyebrow">Espace pronostiqueur</div><h1>Salut ${esc(nom)}</h1><p>Ton canal de pronos, géré avec le bot Prono Manager.</p></div><div class="row" style="gap:8px"><button class="btn btn-ghost btn-sm" onclick="chargerProno(true)">Actualiser</button><a class="btn btn-gold btn-sm" href="${PRONO_BOT}" target="_blank" rel="noopener">Ouvrir Prono Manager</a></div></div>`;
+  const tete=`<div class="page-h"><div><div class="eyebrow">Espace pronostiqueur</div><h1>Salut ${esc(nom)}</h1><p>Ton canal de pronos, géré avec le bot Prono Manager.</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="#demarrage">Revoir le démarrage</a><button class="btn btn-ghost btn-sm" onclick="chargerProno(true)">Actualiser</button><a class="btn btn-gold btn-sm" href="${PRONO_BOT}" target="_blank" rel="noopener">Ouvrir Prono Manager</a></div></div>`;
   if(!d.ok) return `<div class="wrap narrow" style="max-width:820px">${tete}
     <div class="card" style="border-color:rgba(251,191,36,0.25);background:rgba(251,191,36,0.05)"><div class="eyebrow">${d.injoignable?'Serveur injoignable':'Ta prochaine étape'}</div>
     <h3 style="margin:6px 0 4px">${d.injoignable?'Impossible de charger tes chiffres pour le moment':'Relie le bot Prono Manager à ta clé'}</h3>
@@ -1710,11 +1711,11 @@ function espacePronostiqueur(){
     ${d.injoignable?'':`<div class="row" style="gap:8px;margin:0 0 14px;flex-wrap:wrap"><code style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.06);font-size:14px">/start ${esc(S.session.key)}</code><button class="btn btn-ghost btn-sm" onclick="copyText('/start '+S.session.key,this)">Copier</button></div>`}
     <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="${PRONO_BOT}${d.injoignable?'':'?start='+encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">Ouvrir Prono Manager</a><button class="btn btn-ghost btn-sm" onclick="chargerProno(true)">${d.injoignable?'Réessayer':'J’ai relié le bot'}</button></div></div>
     <div class="section-t">Ton parcours</div>
-    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Ajoute le bot Prono Manager comme admin : il poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','Chaque joueur inscrit via Celsius grâce à ta communauté te rapporte.']])}
+    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Dans Prono Manager, touche « Ajouter le bot à mon canal » : il le relie tout seul et poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','Chaque joueur inscrit via Celsius grâce à ta communauté te rapporte.']])}
   </div>`;
   const st=d.stats||{}, canal=d.canal||{}, g=d.grille||[], actifs=g.filter(x=>x.active!==false).length;
   const k=(l,v,cls)=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;
-  const guide=[['Lier ton canal','Ajoute le bot comme admin de ton canal, puis tape /canal_ici.',!!d.channelId],['Activer l’auto-post','Le bot publie tes pronos aux heures du planning.',!!d.autoMode],['Lancer ton canal VIP','Un canal privé qui reçoit 2 pronos par jour.',!!d.vipChannelId],['Demander ton bot VIP','Il gère l’accès de tes abonnés : dépôt de 20 € + bonus, accès automatique.',!!S.vipDemande]];
+  const guide=[['Lier ton canal','Dans Prono Manager, touche « Ajouter le bot à mon canal » et choisis ton canal : le bot le détecte tout seul.',!!d.channelId],['Activer l’auto-post','Le bot publie tes pronos aux heures du planning.',!!d.autoMode],['Lancer ton canal VIP','Un canal privé qui reçoit 2 pronos par jour.',!!d.vipChannelId],['Demander ton bot VIP','Il gère l’accès de tes abonnés : dépôt de 20 € + bonus, accès automatique.',!!S.vipDemande]];
   let corps='';
   if(t==='apercu') corps=`
     <div class="grid g4">${k('Abonnés',canal.members||0)}${k('Pronos postés',st.totalPosts||0)}${k('Taux de réussite',(st.taux||0)+' %',(st.taux||0)>=60?'c-green':'c-gold')}${k('Auto-post',etatOn(d.autoMode))}</div>
@@ -1728,7 +1729,7 @@ function espacePronostiqueur(){
     <div class="section-t">Tes messages perso</div>
     <div class="card"><p class="c-muted" style="font-size:13px;margin:0">${d.customMsgCount?`${d.customMsgCount} message${d.customMsgCount>1?'s':''} personnalisé${d.customMsgCount>1?'s':''}.`:'Aucun message perso pour le moment.'} Ajoute-en un avec <code>/ajoutermsg 12:00 ton message</code>, et retrouve-les avec <code>/mesmessages</code>.</p></div>
     <div class="section-t">Commandes du canal<span class="c-dim" style="font-size:12px;font-weight:400">clique pour copier</span></div>
-    ${cmdsHTML(['/canal_ici','/poster','/horaires','/heure safe 09:00','/ajoutermsg 12:00 ...','/mesmessages'])}`;
+    ${cmdsHTML(['/poster','/horaires','/heure safe 09:00','/ajoutermsg 12:00 ...','/mesmessages'])}`;
   if(t==='vip') corps=`
     <div class="grid g3">${k('Canal VIP',etatOn(d.vipChannelId,'Lié','Pas encore lié'))}${k('Auto-post VIP',etatOn(d.vipAutoMode))}${k('Heure d’envoi',esc(d.vipHeure||'14:00'))}</div>
     <div class="grid g2" style="margin-top:28px;align-items:start">
@@ -1755,6 +1756,79 @@ function espacePronostiqueur(){
     ${corps}</div>`;
 }
 PAGES.espace = () => role()==='agence' ? espaceEtapes() : espacePronostiqueur();
+
+/* ---------- Pronostiqueur : tunnel d'accueil ----------
+   Chaque étape = un objet { t: titre, h: () => contenu }. Pour ajouter une étape, l'insérer dans PRONO_TUNNEL. */
+const PRONO_GRILLE=[
+  ['07:00','Motivation','Un message pour lancer la journée.'],
+  ['07:30','Safe du jour','Ton prono le plus sûr, avec ton lien Celsius.'],
+  ['10:00','Conseil','Une astuce de gestion ou d\'analyse.'],
+  ['12:00','Preview des matchs','Le programme du jour.'],
+  ['14:00','Question à la communauté','Pour faire réagir tes abonnés.'],
+  ['16:00','Combiné','2 ou 3 matchs dans un même pari, certains jours.'],
+  ['17:30','Fun','Une grosse cote pour le plaisir, certains jours.'],
+  ['18:30','Rappel','Le match arrive bientôt, certains jours.'],
+  ['20:00','Montante','Un palier de la montante, certains jours.'],
+  ['21:30','Réaction live','Pendant les matchs du soir.'],
+  ['22:30','Résultat','Validé ou raté, avec le score, certains jours.'],
+  ['23:00','Recap','On clôt la journée.']
+];
+const pBlk=(t,c)=>`<div class="blk"><div class="t">${esc(t)}</div><div class="c">${c}</div></div>`;
+const pEtape=(n,t,c)=>`<div class="row" style="gap:14px;padding:14px 0;align-items:flex-start;${n>1?'border-top:1px solid var(--border)':''}"><span class="badge b-gold" style="min-width:26px;text-align:center">${n}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${t}</div><div class="c-muted" style="font-size:13px;margin-top:3px;line-height:1.55">${c}</div></div></div>`;
+const PRONO_TUNNEL=[
+  {t:'Bienvenue', h:()=>`<h1 style="font-size:24px">Bienvenue ${esc(S.session.name)}</h1>
+    <p class="c-muted" style="margin:6px 0 18px">Tu fais maintenant partie d'Affiliation en tant que pronostiqueur. Tu t'occupes de ta communauté, le système s'occupe du reste.</p>
+    <div class="blocks">
+      ${pBlk('Ton rôle','Tu animes un canal Telegram de pronos dans ton sport. Plus ta communauté te fait confiance, plus elle grandit.')}
+      ${pBlk('Ce qu\'on te donne','Prono Manager, un bot qui publie pour toi jusqu\'à 12 messages par jour : pronos, conseils, rappels, résultats. Il choisit les matchs et écrit les messages.')}
+      ${pBlk('Ton espace','Ici, sur le site : tes chiffres, ton planning, ton canal VIP et toutes les commandes. Dans Telegram : la mini-app Prono Manager.')}
+      ${pBlk('Ton groupe privé','Un groupe Telegram avec Zak et le bot, rien que pour toi. C\'est là que tu poses tes questions.')}
+    </div>`},
+  {t:'Comment tu gagnes', h:()=>`<h1 style="font-size:24px">Comment tu gagnes</h1>
+    <p class="c-muted" style="margin:6px 0 18px">Ta communauté, c'est ta valeur.</p>
+    <div class="blocks">
+      ${pBlk('Ton lien Celsius','Il est ajouté automatiquement sous chacun de tes pronos. Si tu n\'en as pas encore, demande-le à Zak dans ton groupe privé.')}
+      ${pBlk('Un joueur qui dépose = un gain','Quand un abonné s\'inscrit sur Celsius avec ton lien et fait son premier dépôt, ça te rapporte. Ton tarif est fixé avec Zak.')}
+      ${pBlk('Le canal VIP','Un canal privé où tes abonnés accèdent après leur dépôt. Le bot y poste 2 pronos par jour. C\'est ce qui transforme tes abonnés en joueurs.')}
+    </div>`},
+  {t:'Ta journée type', h:()=>`<h1 style="font-size:24px">Ta journée type</h1>
+    <p class="c-muted" style="margin:6px 0 18px">Ce que le bot publie dans ton canal quand l'auto-post est activé. Les textes changent chaque jour et ne sont jamais les mêmes que ceux des autres pronostiqueurs.</p>
+    <div class="card" style="padding:6px 18px">${PRONO_GRILLE.map((x,i)=>`<div class="row" style="gap:14px;padding:10px 0;align-items:baseline;${i?'border-top:1px solid var(--border)':''}"><b class="c-gold" style="min-width:48px;font-variant-numeric:tabular-nums">${x[0]}</b><div><div style="font-weight:600;font-size:14px">${esc(x[1])}</div><div class="c-muted" style="font-size:13px">${esc(x[2])}</div></div></div>`).join('')}</div>
+    <p class="note">Tu peux couper un message ou changer son heure dans la mini-app : Canal, puis Planning du jour.</p>`},
+  {t:'Mise en place', h:()=>`<h1 style="font-size:24px">Mise en place</h1>
+    <p class="c-muted" style="margin:6px 0 10px">Environ 10 minutes. Fais-les dans l'ordre.</p>
+    <div class="card" style="padding:4px 18px">
+      ${pEtape(1,'Active Prono Manager',`Ouvre <a href="${PRONO_BOT}?start=${encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">@pronomanager_bot</a> et envoie-lui ce message :<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><code style="padding:7px 11px;border-radius:8px;background:rgba(255,255,255,0.06);font-size:13px">/start ${esc(S.session.key)}</code><button class="btn btn-ghost btn-sm" onclick="copyText('/start '+S.session.key,this)">Copier</button></div>`)}
+      ${pEtape(2,'Attends la validation','Zak reçoit ta demande et la valide. Il crée ton groupe privé avec toi et le bot.')}
+      ${pEtape(3,'Choisis ta langue et ton sport','Le bot te pose les questions. Tout le système suit ta niche : foot, tennis, NBA, rugby, MMA ou sport général.')}
+      ${pEtape(4,'Crée ton canal Telegram','Nouveau canal, mets-le en public. Puis dans Prono Manager, touche « Ajouter le bot à mon canal » et choisis-le : le bot le relie tout seul.')}
+      ${pEtape(5,'Envoie ton lien Celsius','Le bot te le demande juste après. Colle-le : il apparaîtra sous chaque prono. Pas encore de lien ? Tape /skip et demande-le à Zak.')}
+      ${pEtape(6,'Active l\'auto-post','Bouton AUTO dans le menu du bot, ou Réglages dans la mini-app. À partir de là, ton canal vit tout seul.')}
+    </div>`},
+  {t:'Les règles', h:()=>`<h1 style="font-size:24px">Les règles</h1>
+    <p class="c-muted" style="margin:6px 0 18px">Ce qui protège ta communauté, et ton canal.</p>
+    <div class="blocks">
+      ${pBlk('Jamais de faux résultats','Un prono raté reste raté. Les bilans viennent des vrais scores. Une communauté qui découvre un mensonge ne revient pas.')}
+      ${pBlk('Jamais de gain promis','On parle de confiance et d\'analyse, jamais d\'argent facile ni de « gain assuré ».')}
+      ${pBlk('18 ans et plus','Le jeu est réservé aux majeurs. Rappelle-le, et ne cible jamais de mineurs.')}
+      ${pBlk('Sur TikTok et Instagram','Pas de mots de pari (cote, prono, pick, safe) dans les vidéos, sinon le compte saute. Le lien vers ton canal se met seulement en bio.')}
+    </div>`},
+  {t:'Formation', h:()=>`<h1 style="font-size:24px">Ta formation</h1>
+    <p class="c-muted" style="margin:6px 0 18px">Elle arrive bientôt. Tu seras prévenu sur Telegram dès qu'elle est en ligne.</p>
+    <div class="grid g2">${(PLANS.find(p=>p.id==='pronostiqueur')||{items:[]}).items.map(i=>`<div class="list-item" style="margin-top:0"><div><div class="li-t" style="font-size:13px">${esc(i[0])}</div></div></div>`).join('')}</div>`},
+  {t:'Terminé', h:()=>`<div style="text-align:center;padding:20px 0"><div class="eyebrow">Démarrage terminé</div><h1 style="font-size:26px;margin:10px 0">À toi de jouer, ${esc(S.session.name)}.</h1><p class="c-muted">Ton espace t'attend : chiffres, planning, VIP et commandes. Tu peux revoir ce démarrage à tout moment.</p></div>`}
+];
+PAGES.demarrage = () => {
+  const n=PRONO_TUNNEL.length, i=Math.max(0,Math.min(S.ptunnel||0,n-1)), st=PRONO_TUNNEL[i];
+  return `<div class="wrap narrow">
+    <div class="tunnel-head"><span>${esc(st.t)}</span><span>Étape ${i+1} / ${n}</span></div>
+    <div class="stepper">${PRONO_TUNNEL.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+    <div style="margin-top:22px">${st.h()}</div>
+    <div class="nav-btns">${i>0?'<button class="btn btn-ghost" onclick="S.ptunnel='+(i-1)+';render()">Retour</button>':'<span></span>'}
+    ${i<n-1?'<button class="btn btn-gold" onclick="S.ptunnel='+(i+1)+';render()">Suivant</button>':'<button class="btn btn-gold" onclick="finirTunnelProno()">Aller à mon espace</button>'}</div></div>`;
+};
+function finirTunnelProno(){store.set('doneP_'+S.session.key,true);S.ptunnel=0;go('espace')}
+
 
 /* ---------- Admin : pronostiqueurs ---------- */
 PAGES['admin-pronostiqueurs'] = () => {
