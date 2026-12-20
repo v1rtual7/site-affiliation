@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src 'self' https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src 'self' https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about: https://inner-circle-bot-production.up.railway.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affiliation</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,38 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .filigrane.on{display:block}
 .verrou{position:fixed;inset:0;z-index:9999;background:#0A0A0F;color:#E2E8F0;display:grid;place-items:center;text-align:center;padding:24px;font-family:Inter,sans-serif}
 .verrou b{display:block;font-size:20px;margin-bottom:8px}
+
+/* ---------- Mon Monde ---------- */
+#mm-hote{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#04050f;display:none}
+#mm-hote.vu{display:block}
+#mm-hote iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#04050f}
+#mm-hote .mm-outils{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:6px;opacity:.55;transition:opacity .2s}
+#mm-hote .mm-outils:hover,#mm-hote .mm-outils:focus-within{opacity:1}
+@media (max-width:700px){#mm-hote .mm-outils{bottom:auto;top:58px;right:8px}#mm-hote .mm-outils button{padding:5px 9px;font-size:10px}}
+#mm-hote .mm-outils button{font:500 11px Sora,system-ui,sans-serif;letter-spacing:.04em;color:#cfd6ff;background:rgba(10,12,30,.72);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 11px;cursor:pointer;backdrop-filter:blur(6px)}
+#mm-hote .mm-outils button:hover{border-color:rgba(124,140,255,.6)}
+#mm-hote .mm-outils button:focus-visible{outline:2px solid #7c8cff;outline-offset:2px}
+.mm-porte{position:fixed;left:0;right:0;bottom:0;z-index:40;background:radial-gradient(ellipse at 50% 38%,#0c1030 0%,#04050f 62%);display:flex;align-items:center;justify-content:center;padding:28px 20px;overflow:auto}
+.mm-porte .mm-ciel{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 78% 14%,#fff6,transparent),radial-gradient(1.5px 1.5px at 64% 72%,#9fb0ff99,transparent),radial-gradient(1px 1px at 28% 81%,#fff5,transparent),radial-gradient(1px 1px at 91% 58%,#fff7,transparent),radial-gradient(1px 1px at 44% 9%,#fff5,transparent),radial-gradient(1.5px 1.5px at 6% 63%,#c7b8ff88,transparent)}
+.mm-carte{position:relative;max-width:460px;width:100%;text-align:center;color:#cfd6ff}
+.mm-sigle{font-family:Michroma,Sora,system-ui,sans-serif;letter-spacing:.32em;font-size:12px;color:#8a93c9;margin-bottom:26px}
+.mm-carte h1{font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:24px;color:#eef1ff;margin:0 0 10px;letter-spacing:-.01em}
+.mm-carte p{font-size:14px;line-height:1.6;color:#8a93c9;margin:0 auto 22px;max-width:380px}
+.mm-code{font-family:Michroma,ui-monospace,monospace;font-size:34px;letter-spacing:.14em;color:#eef1ff;padding:18px 0;margin:0 0 8px;border-top:1px solid rgba(124,140,255,.25);border-bottom:1px solid rgba(124,140,255,.25);text-shadow:0 0 24px rgba(124,140,255,.55)}
+.mm-pc{font-size:12px;color:#6b739f;margin-bottom:24px}
+.mm-btn{font:600 14px Sora,system-ui,sans-serif;color:#05061a;background:#c9d1ff;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;box-shadow:0 0 0 1px rgba(201,209,255,.4),0 10px 30px -10px rgba(124,140,255,.7)}
+.mm-btn:hover{background:#e3e7ff}.mm-btn:focus-visible{outline:2px solid #7c8cff;outline-offset:3px}
+.mm-btn.fantome{background:transparent;color:#aab3e6;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.mm-attente{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#6b739f;margin-top:6px}
+.mm-attente i{width:7px;height:7px;border-radius:50%;background:#7c8cff;box-shadow:0 0 12px #7c8cff;animation:mmPouls 1.6s ease-in-out infinite}
+@keyframes mmPouls{50%{opacity:.25}}
+.mm-etapes{text-align:left;margin:0 auto 20px;max-width:360px;padding:0;list-style:none;counter-reset:e}
+.mm-etapes li{counter-increment:e;position:relative;padding:0 0 12px 34px;font-size:13px;color:#aab3e6;line-height:1.55}
+.mm-etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid rgba(124,140,255,.4);color:#c9d1ff;font:600 11px/22px Sora,sans-serif;text-align:center}
+.mm-erreur{color:#ffb4a8;font-size:13px;min-height:18px;margin-top:12px}
+.mm-point{width:9px;height:9px;border-radius:50%;background:#64748b;flex:none;margin-top:5px}
+.mm-point.on{background:#4ade80;box-shadow:0 0 10px #4ade8099}
+@media (prefers-reduced-motion:reduce){.mm-attente i{animation:none}}
 </style>
 </head>
 <body>
@@ -687,14 +719,14 @@ const ROUTES = {
   'admin-cles':{role:'admin',label:'Clés'},
   'admin-tableaux':{role:'admin',label:'Tableaux'},
   'admin-medias':{role:'admin',label:'Médias'},
-  'admin-qg':{role:'admin',label:'QG'}
+  'admin-monde':{role:'admin',label:'Mon Monde'}
 };
 const NAV = {
   public:['accueil','candidater'],
   demarcheur:['dashboard','identite','formation','scripts','coach','parrainage','outils','aide'],
   pronostiqueur:['espace','demarrage'],
   agence:['espace'],
-  admin:['admin','admin-affilies','admin-demarcheurs','admin-pronostiqueurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias','admin-qg']
+  admin:['admin','admin-monde','admin-affilies','admin-demarcheurs','admin-pronostiqueurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias']
 };
 function role(){return S.session?S.session.role:null}
 function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(store.get('done_'+S.session.key,false)?'dashboard':'bienvenue'):r==='pronostiqueur'?(store.get('doneP_'+S.session.key,false)?'espace':'demarrage'):r==='agence'?'espace':'accueil'}
@@ -717,7 +749,7 @@ function render(){
     if(!IDENT) chargerIdentite();
     else if(identiteManque()){ r='identite'; history.replaceState(null,'','#identite'); }
   }
-  if(r!=='admin-qg') S.world=null;
+  S.world=null;
   renderNav(r);
   if(r==='accueil'&&$('l3')){S._keepScroll=false;return}
   l3Arret();
@@ -725,6 +757,7 @@ function render(){
   const fn = PAGES[r] || PAGES.accueil;
   app.innerHTML = fn();
   if(AFTER[r]) AFTER[r]();
+  mmVisibilite(r);
   chargerFormation();
   if(!S._keepScroll) window.scrollTo(0,0);
   S._keepScroll=false;
@@ -760,7 +793,7 @@ async function login(){
   go(apres&&ROUTES[apres]&&allowed(ROUTES[apres].role)?apres:home());
   syncAll();
 }
-function logout(){PRONO=null;logoutContenu();IDENT=null;IDENTS=null;S.idSel=null;adminDataCharge=false;MEDIAS=[];TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
+function logout(){mmFermer();PRONO=null;logoutContenu();IDENT=null;IDENTS=null;S.idSel=null;adminDataCharge=false;MEDIAS=[];TABLEAUX=[];TAB=null;store.set('tableaux',[]);S.session=null;store.sset('session',null);keyStore={created:{},revoked:[]};store.sset('keys',null);rebuildKeys();AFFILIATES_ALL=[];AFFILIATES_DEC=[];attributions={};paid={};cpaRates={};myCpaRates={};S.chats={dem:[],qg:[]};go('accueil')}
 
 /* ================= COMPUTED ================= */
 function demKeys(){return Object.keys(KEYS).filter(k=>KEYS[k].role==='demarcheur')}
@@ -1446,8 +1479,8 @@ PAGES['admin'] = () => {
       <div class="tbl-wrap"><table><thead><tr><th>Affilié</th><th class="r">FTD</th><th class="r">Income</th></tr></thead><tbody>${top.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td class="r">${a.ftd}</td><td class="r c-green">${eur(a.credited)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><div class="section-t" style="margin-top:0">Top démarcheurs</div>
       ${topDem.length?topDem.map((d,i)=>`<div class="qg-card" style="margin-top:${i?8:0}px"><div class="mono" style="background:${d.lv.color}18;color:${d.lv.color};font-size:14px">${d.lv.icon}</div><div class="body"><div class="t" style="font-size:13px">${esc(KEYS[d.k]?KEYS[d.k].name:d.k)}</div><div class="li-d">${d.ftd} FTD · ${esc(d.lv.name)} · ${eur(d.gains)}</div></div></div>`).join(''):'<div class="empty">Aucun démarcheur.</div>'}
-      <div class="section-t">À faire<a class="btn btn-ghost btn-sm" href="#admin-qg">QG</a></div>
-      ${todo.length?todo.map(x=>`<div class="qg-card"><span class="badge ${x.prio==='Urgent'?'b-red':x.prio==='Haut'?'b-gold':'b-indigo'}">${esc(x.prio||'')}</span><div class="body"><div class="t" style="font-size:13px">${esc(x.text)}</div></div></div>`).join(''):'<div class="empty">Tout est fait.</div>'}</div>
+      <div class="section-t">Mon Monde<a class="btn btn-ghost btn-sm" href="#admin-monde">Ouvrir</a></div>
+      <a class="qg-card mm-resume" href="#admin-monde" style="text-decoration:none"><span class="mm-point ${MM.statut&&MM.statut.pcEnLigne?'on':''}"></span><div class="body"><div class="t" style="font-size:13px">${!MM.statut?'Connexion…':!MM.statut.lie?'PC pas encore relié':MM.statut.pcEnLigne?'Ton PC est en ligne':'Ton PC est éteint'}</div><div class="li-d">${MM.statut&&MM.statut.lie?'Agents, validations et tableaux de bord de ton monde':'Relie ton PC pour ouvrir ton monde d’ici'}</div></div></a></div>
   </div></div>`;
 };
 
@@ -1759,6 +1792,93 @@ function espacePronostiqueur(){
     ${corps}</div>`;
 }
 PAGES.espace = () => role()==='agence' ? espaceEtapes() : espacePronostiqueur();
+
+/* ---------- Mon Monde (remplace le QG) ----------
+   Le PC de Zak se relie au bot ; ici on montre le code à accepter, puis on ouvre le monde dans un cadre
+   servi par le bot (ticket de 12 h obtenu avec la clé admin). Le cadre reste ouvert quand on change d'onglet. */
+const MM = {statut:null, ticket:null, minuteur:null, erreur:''};
+let mmHote=null;
+function mmHaut(){const n=document.querySelector('nav');return n?Math.round(n.getBoundingClientRect().bottom):60}
+async function mmStatut(){
+  try{const r=await fetch(API+'/monde/statut',{method:'POST',headers:adminHeaders(),cache:'no-store'});MM.statut=r.ok?await r.json():null;}catch(e){MM.statut=null}
+  return MM.statut;
+}
+async function mmTicket(){
+  const r=await fetch(API+'/monde/ticket',{method:'POST',headers:adminHeaders(),cache:'no-store'});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.erreur||'Accès refusé');
+  return j.ticket;
+}
+function mmFermer(){MM.ticket=null;MM.statut=null;MM.demandeAccueil=false;clearTimeout(MM.minuteur);if(mmHote){mmHote.remove();mmHote=null}}
+async function mmOuvrirCadre(){
+  if(mmHote&&MM.ticket) return;
+  const t=await mmTicket(); MM.ticket=t;
+  if(mmHote) mmHote.remove();
+  mmHote=document.createElement('div'); mmHote.id='mm-hote';
+  const f=document.createElement('iframe');
+  f.title='Mon Monde'; f.setAttribute('referrerpolicy','no-referrer'); f.setAttribute('allow','fullscreen; clipboard-write');
+  f.src=API+'/monde/app#t='+t;
+  const o=document.createElement('div'); o.className='mm-outils';
+  o.innerHTML='<button type="button" data-a="plein">Plein écran</button><button type="button" data-a="recharger">Recharger</button><button type="button" data-a="delier">Délier ce PC</button>';
+  o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='plein'){(mmHote.requestFullscreen?mmHote.requestFullscreen():Promise.reject()).catch(()=>toast('Plein écran indisponible ici'))}
+    if(a==='recharger'){MM.ticket=null;mmHote.remove();mmHote=null;mmAfficher()}
+    if(a==='delier'){if(!confirm('Délier ton PC ? Mon Monde ne sera plus ouvrable depuis le site tant que tu n’auras pas accepté un nouveau code.'))return;
+      fetch(API+'/monde/delier',{method:'POST',headers:adminHeaders()}).then(()=>{mmFermer();mmAfficher()})}
+  });
+  mmHote.append(f,o); document.body.appendChild(mmHote);
+  mmVisibilite(current()||home());
+}
+window.addEventListener('message',e=>{if(e.origin!==API||!e.data||e.data.monde!=='expire')return;if(mmHote){mmHote.remove();mmHote=null}MM.ticket=null;if(current()==='admin-monde')mmAfficher()});
+function mmVisibilite(r){
+  const ici=r==='admin-monde'&&role()==='admin';
+  const remplace=!!(MM.statut&&MM.statut.demande&&MM.statut.demande.remplace);
+  if(mmHote){mmHote.style.top=mmHaut()+'px';mmHote.classList.toggle('vu',ici&&!!MM.ticket&&!remplace)}
+  if(ici&&!document.getElementById('mm-polices')){const l=document.createElement('link');l.id='mm-polices';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@400;500;600&display=swap';document.head.appendChild(l)}
+  document.body.style.overflow=ici?'hidden':'';
+  if(!ici) clearTimeout(MM.minuteur);
+}
+addEventListener('resize',()=>{if(mmHote)mmHote.style.top=mmHaut()+'px';document.querySelectorAll('.mm-porte').forEach(p=>p.style.top=mmHaut()+'px')});
+function mmPorte(html){return `<div class="mm-porte" style="top:${mmHaut()}px"><div class="mm-ciel"></div><div class="mm-carte"><div class="mm-sigle">MON MONDE</div>${html}<div class="mm-erreur" id="mm-err" role="alert">${esc(MM.erreur||'')}</div></div></div>`}
+PAGES['admin-monde'] = () => {
+  const st=MM.statut;
+  if(!st) return mmPorte(`<h1>Connexion à ton monde</h1><div class="mm-attente"><i></i>Vérification de ton PC…</div>`);
+  if(st.demande&&(!st.lie||st.demande.remplace)) return mmPorte(`<h1>${st.lie?'Un autre PC veut se relier':'Un PC demande à se relier'}</h1>
+    <p>Vérifie que c’est bien le code affiché dans la fenêtre noire de Mon Monde sur ton PC.${st.lie?' Il remplacera le PC relié aujourd’hui.':''}</p>
+    <div class="mm-code">${esc(st.demande.code)}</div><div class="mm-pc">${esc(st.demande.nom)} · ${new Date(st.demande.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+    <button class="mm-btn" onclick="mmLier('${esc(st.demande.code)}')">Relier ce PC</button>${st.lie?' <button class="mm-btn fantome" onclick="MM.statut.demande=null;mmAfficher(true)">Ignorer</button>':''}`);
+  if(!st.lie) return mmPorte(`<h1>Relie ton PC</h1><p>Ton monde tourne sur ton PC. Relie-le une seule fois, ensuite il s’ouvre ici, même depuis ton téléphone.</p>
+    <ol class="mm-etapes"><li>Sur ton PC, lance Mon Monde (LANCER-MON-MONDE.bat).</li><li>Un code apparaît dans la fenêtre noire et ici, tout seul.</li><li>Vérifie qu’ils sont identiques, puis accepte.</li></ol>
+    <div class="mm-attente"><i></i>En attente de ton PC…</div>`);
+  if(!st.interface) return mmPorte(`<h1>Ton PC est relié</h1><div class="mm-attente"><i></i>Il envoie ton monde…</div>`);
+  if(!MM.ticket) return mmPorte(`<h1>Ouverture de ton monde</h1><div class="mm-attente"><i></i>Un instant…</div>`);
+  return '';
+};
+async function mmLier(code){
+  MM.erreur='';
+  const r=await fetch(API+'/monde/lier',{method:'POST',headers:adminHeaders(),body:JSON.stringify({code})}).catch(()=>null);
+  const j=r?await r.json().catch(()=>({})):{};
+  if(!r||!r.ok){MM.erreur=j.erreur||'Impossible de relier le PC';}
+  else {MM.statut=null;toast('PC relié');}
+  mmAfficher();
+}
+async function mmAfficher(garder){
+  if(current()!=='admin-monde') return;
+  clearTimeout(MM.minuteur);
+  if(!garder) await mmStatut();
+  if(current()!=='admin-monde') return;
+  const st=MM.statut;
+  if(st&&st.lie&&st.interface&&!(st.demande&&st.demande.remplace)){
+    try{await mmOuvrirCadre();MM.erreur=''}catch(e){MM.erreur=e.message}
+  }
+  S._keepScroll=true; $('app').innerHTML=PAGES['admin-monde'](); mmVisibilite('admin-monde');
+  // tant que le cadre n'est pas ouvert, on revérifie : le code du PC apparaît tout seul
+  if(!MM.ticket) MM.minuteur=setTimeout(()=>mmAfficher(),4000);
+  else MM.minuteur=setTimeout(()=>mmAfficher(),30000);
+}
+AFTER['admin-monde'] = () => mmAfficher(!!(MM.statut&&MM.ticket));
+AFTER.admin = (function(av){return function(){ if(av) av(); if(!MM.statut&&!MM.demandeAccueil){ MM.demandeAccueil=true; mmStatut().then(()=>{ if(current()==='admin'&&MM.statut){S._keepScroll=true;render()} }); } };})(AFTER.admin);
+
 
 /* ---------- Pronostiqueur : tunnel d'accueil ----------
    Chaque étape = un objet { t: titre, h: () => contenu }. Pour ajouter une étape, l'insérer dans PRONO_TUNNEL. */
