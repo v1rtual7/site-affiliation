@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src 'self' https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affiliation</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -272,6 +272,9 @@ select.inp option{background:#16161F}
 .l3.fige #l3c{visibility:hidden}
 .l3-img i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .7s ease}
 .l3-img i.on{opacity:1}
+.l3-film{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;display:none;background:#07070b}
+.l3.film .l3-film{display:block}
+.l3.film #l3c,.l3.film .l3-img{display:none}
 body.l3on .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,15,.95)}
 .l3.sans3d .l3s{min-height:72vh}
 .l3.sans3d .l3s.h{min-height:calc(100vh - 60px)}
@@ -790,6 +793,7 @@ PAGES.accueil = () => {
 <div class="l3-fond"></div>
 <canvas id="l3c" aria-hidden="true"></canvas>
 <div class="l3-img" id="l3i" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<video class="l3-film" id="l3v" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <div class="l3-vig"></div>
 <section class="l3s h">
   <div class="l3t vis">
@@ -905,12 +909,51 @@ PAGES.accueil = () => {
 </div>`;
 };
 /* ----- Accueil 3D : chargement de la scène, avancement au défilement, nettoyage en quittant la page ----- */
-let L3=null, l3Ecoute=null;
+let L3=null, l3Ecoute=null, FILMJEU=null;
+const FILM={"u0":0.45,"pas":60,"ips":30,"paysage":{"f":["film-paysage-1.bin","film-paysage-2.bin","film-paysage-3.bin"],"n":289,"affiche":"film-paysage.jpg"},"portrait":{"f":["film-portrait-1.bin","film-portrait-2.bin"],"n":289,"affiche":"film-portrait.jpg"},"v":"fdd1dee4"};
+function filmArret(){
+  const E=FILMJEU; if(!E) return; FILMJEU=null;
+  cancelAnimationFrame(E.raf); window.removeEventListener('resize',E.surTaille);
+  try{E.v.pause(); E.v.removeAttribute('src'); E.v.removeAttribute('poster'); E.v.load()}catch(e){}
+  if(E.url) URL.revokeObjectURL(E.url);
+}
+function filmDepart(racine){
+  const v=$('l3v'); if(!v||FILMJEU) return;
+  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sorte=()=>window.innerWidth/window.innerHeight<0.85?'portrait':'paysage';
+  const E=FILMJEU={v,raf:0,url:null,sorte:null,uL:null,img:-1,pret:false,n:0,dernier:0};
+  const echec=()=>{ if(FILMJEU!==E) return; filmArret(); racine.classList.remove('film','pret'); racine.classList.add('sans3d') };
+  const charger=()=>{
+    const k=sorte(); if(k===E.sorte) return; E.sorte=k; E.pret=false; E.img=-1; const F=FILM[k]; E.n=F.n;
+    v.poster=F.affiche+'?v='+FILM.v;
+    Promise.all(F.f.map(x=>fetch(x+'?v='+FILM.v).then(r=>{ if(!r.ok) throw 0; return r.blob() }))).then(parts=>{
+      if(FILMJEU!==E||E.sorte!==k) return;
+      if(E.url) URL.revokeObjectURL(E.url);
+      E.url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+      v.addEventListener('loadeddata',()=>{ if(FILMJEU!==E||E.sorte!==k) return; const p=v.play(); const suite=()=>{ try{v.pause()}catch(e){} E.pret=true }; if(p&&p.then) p.then(suite,suite); else suite() },{once:true});
+      v.addEventListener('error',echec,{once:true});
+      v.src=E.url; v.load();
+    }).catch(echec);
+  };
+  E.surTaille=()=>charger(); window.addEventListener('resize',E.surTaille,{passive:true});
+  racine.classList.remove('sans3d','fige'); racine.classList.add('film','pret'); charger();
+  const tic=t=>{
+    if(FILMJEU!==E) return; E.raf=requestAnimationFrame(tic);
+    const dt=Math.min(0.1,(t-E.dernier)/1000); E.dernier=t;
+    if(!E.pret||document.hidden) return;
+    let u=S.l3u||0; if(calme) u=Math.min(4,Math.floor(u))+0.5;                    // animations réduites : une vue par chapitre
+    if(E.uL===null) E.uL=u; const d=u-E.uL; E.uL=Math.abs(d)<0.0015?u:E.uL+d*(1-Math.exp(-9*dt));
+    const i=Math.max(0,Math.min(E.n-1,Math.round((E.uL-FILM.u0)*FILM.pas)));
+    if(i!==E.img&&!v.seeking){ E.img=i; try{v.currentTime=(i+0.5)/FILM.ips}catch(e){} }
+  };
+  E.raf=requestAnimationFrame(tic);
+}
 function l3Arret(){
   S.l3jeton=null;
   if(l3Ecoute){window.removeEventListener('scroll',l3Ecoute.surDefil);window.removeEventListener('resize',l3Ecoute.surTaille);l3Ecoute=null}
   document.body.classList.remove('l3on');
   if(L3){try{L3.detruire()}catch(e){} L3=null; window.__l3=null}
+  filmArret();
 }
 AFTER.accueil = () => {
   const racine=$('l3'), cv=$('l3c'); if(!racine||!cv) return;
@@ -934,19 +977,24 @@ AFTER.accueil = () => {
   l3Ecoute={surDefil,surTaille}; window.addEventListener('scroll',surDefil,{passive:true}); window.addEventListener('resize',surTaille,{passive:true});
   S.l3k=-1; document.body.classList.add('l3on'); mesurer(); maj(); setTimeout(surTaille,1200);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(l3Ecoute) surTaille() });
-  let ok=false; try{const c=document.createElement('canvas'); ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
-  if(!ok){racine.classList.add('sans3d');return}
+  // Quelle machine ? Avec une carte graphique : la 3D en direct. Sans (ou si elle ne suit pas) : le film, même qualité, aucun calcul.
+  const q=location.search, essai=/[?&]essai3d/.test(q);
+  let ok=false, logiciel=false;
+  try{ const c=document.createElement('canvas'), g=c.getContext('webgl2')||c.getContext('webgl'); ok=!!g;
+    if(g){ const d=g.getExtension('WEBGL_debug_renderer_info'); logiciel=/basic render|swiftshader|llvmpipe|software|softpipe/i.test(d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):''); const pc=g.getExtension('WEBGL_lose_context'); if(pc) pc.loseContext() } }catch(e){}
+  const direct=essai||/[?&]direct/.test(q);
+  if(/[?&]film/.test(q)||(!direct&&(!ok||logiciel))){ filmDepart(racine); return }
+  if(!ok){ racine.classList.add('sans3d'); return }
   const jeton={}; S.l3jeton=jeton;
-  const essai=/[?&]essai3d/.test(location.search);
-  import('./accueil3d.js?v=20b0bbea1f').then(m=>{
+  const polices=document.fonts&&document.fonts.load ? Promise.race([Promise.all(['400 25px Inter','600 27px Inter','700 46px Inter','800 132px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>0) : Promise.resolve();
+  Promise.all([import('./accueil3d.js?v=ec609d03f3'),polices]).then(([m])=>{
     if(S.l3jeton!==jeton||!document.body.contains(cv)) return;
-    const leger=/[?&]leger/.test(location.search)||(!essai&&(window.innerWidth<820||(navigator.hardwareConcurrency||8)<4||(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)));
-    const nq=(location.search.match(/[?&]niveau=([0-3])/)||[])[1];
-    L3=m.monter(cv,{leger,essai,niveau:nq!=null?+nq:undefined,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,fige:/[?&]images/.test(location.search),direct:/[?&]direct/.test(location.search),u:()=>S.l3u,pret:()=>racine.classList.add('pret'),
-      vue:(i,url)=>{ const x=$('l3i'); if(!x) return; x.children[i].style.backgroundImage='url('+url+')'; racine.classList.add('fige') },
-      echec:()=>{ racine.classList.remove('fige','pret'); racine.classList.add('sans3d') }});
+    const nq=(q.match(/[?&]niveau=([0-3])/)||[])[1];
+    L3=m.monter(cv,{essai,echelle:+((q.match(/[?&]echelle=([0-9.]+)/)||[])[1]||0)||undefined,niveau:nq!=null?+nq:undefined,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,u:()=>S.l3u,pret:()=>racine.classList.add('pret'),
+      peine:()=>{ if(direct||S.l3jeton!==jeton) return; try{L3.detruire()}catch(e){} L3=null; S.l3jeton=null; filmDepart(racine) },
+      echec:()=>{ if(S.l3jeton!==jeton) return; L3=null; S.l3jeton=null; filmDepart(racine) }});
     if(essai){racine.classList.add('pret');window.__l3=L3}
-  }).catch(()=>racine.classList.add('sans3d'));
+  }).catch(()=>filmDepart(racine));
 };
 PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
   <div class="page-h"><div><div class="eyebrow">Informations</div><h1>Confidentialité</h1><p>Ce que nous faisons de tes données, simplement.</p></div></div>
