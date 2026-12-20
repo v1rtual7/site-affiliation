@@ -1349,6 +1349,93 @@ async function toggleKey(k){
 /* ---------- Pronostiqueur / Agence ---------- */
 PAGES.espace = function() {
   var s = S.session || {};
+  var h = '<div class="page-header"><h2>Dashboard</h2><p class="sub">' + (s.name || '') + '</p></div>';
+
+  // Main stats grid (loaded async)
+  h += '<div id="main-stats" class="stats-grid">';
+  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Chargement...</div><div class="stat-val">...</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">...</div><div class="stat-val">...</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">...</div><div class="stat-val">...</div></div>';
+  h += '</div>';
+
+  // Canal Telegram
+  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udce2 Canal Telegram</h3>';
+  h += '<div id="canal-detail" style="margin-top:12px"><p class="c-muted">Chargement des stats...</p></div></div>';
+
+  // Activit\u00e9 & Performance
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcca Performance</h3>';
+  h += '<div id="perf-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Planning du jour
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcc5 Planning du jour</h3>';
+  h += '<div id="grille-view" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Actions rapides
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\ude80 Actions</h3>';
+  h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">';
+  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
+  h += '</div>';
+  h += '<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
+  var cmds = ['/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/simulation','/analyse'];
+  for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
+  h += '</div></div>';
+
+  return h;
+};
+AFTER.espace = function() {
+  var s = S.session || {};
+  var key = s.key || '';
+  // Fetch real user stats from the API
+  fetch(API + '/prono-data/user-stats?key=' + encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d) {
+    if (!d.ok) return;
+    // Main stats grid
+    var ms = document.getElementById('main-stats');
+    if (ms) ms.innerHTML = '<div class="stat-card"><div class="stat-label">Abonn\u00e9s</div><div class="stat-val">' + (d.canal.members || 0) + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Pronos post\u00e9s</div><div class="stat-val">' + (d.stats.totalPosts || 0) + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Taux r\u00e9ussite</div><div class="stat-val">' + (d.stats.taux || 0) + '%</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + (d.autoMode ? '\ud83d\udfe2 Auto' : '\ud83d\udd34 Manuel') + '</div></div>';
+
+    // Canal detail
+    var cd = document.getElementById('canal-detail');
+    if (cd) cd.innerHTML = '<div style="display:flex;align-items:center;gap:16px">' +
+      '<div style="width:48px;height:48px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px">\ud83d\udce2</div>' +
+      '<div><strong>' + (d.canal.title || 'Non configur\u00e9') + '</strong><br><span class="c-muted">' + (d.canal.members || 0) + ' abonn\u00e9s \u2022 ' + (d.sport || '?') + ' \u2022 ' + (d.langue || '?') + '</span></div></div>' +
+      '<div class="stats-grid" style="margin-top:16px">' +
+      '<div class="stat-card"><div class="stat-label">Templates perso</div><div class="stat-val">' + (d.templates || 0) + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Messages custom</div><div class="stat-val">' + (d.customMessages || 0) + '</div></div></div>';
+
+    // Performance
+    var pf = document.getElementById('perf-stats');
+    if (pf) {
+      var taux = d.stats.taux || 0;
+      var barColor = taux >= 60 ? 'var(--ok)' : taux >= 40 ? 'var(--warn)' : 'var(--err)';
+      pf.innerHTML = '<div class="stats-grid">' +
+        '<div class="stat-card"><div class="stat-label">Gagn\u00e9s</div><div class="stat-val" style="color:var(--ok)">' + (d.stats.wins || 0) + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Perdus</div><div class="stat-val" style="color:var(--err)">' + ((d.stats.totalPosts||0) - (d.stats.wins||0)) + '</div></div></div>' +
+        '<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Taux de r\u00e9ussite</span><strong>' + taux + '%</strong></div>' +
+        '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden"><div style="height:100%;width:' + taux + '%;background:' + barColor + ';border-radius:4px;transition:width 0.5s"></div></div></div>';
+    }
+
+    // Grille du jour
+    var gv = document.getElementById('grille-view');
+    if (gv && d.grille) {
+      var gh = '<div style="display:flex;flex-direction:column;gap:4px">';
+      for (var gi = 0; gi < d.grille.length; gi++) {
+        var gs = d.grille[gi];
+        gh += '<div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(255,255,255,' + (gs.active?'0.03':'0.01') + ');border-radius:8px;opacity:' + (gs.active?'1':'0.4') + '">' +
+          '<span style="font-size:12px;min-width:40px;color:var(--accent)">' + gs.h + '</span>' +
+          '<span>' + gs.label + '</span>' +
+          '</div>';
+      }
+      gh += '</div>';
+      gv.innerHTML = gh;
+    }
+  }).catch(function(e) {
+    var ms = document.getElementById('main-stats');
+    if (ms) ms.innerHTML = '<div class="stat-card" style="grid-column:1/-1"><div class="stat-label">Bot</div><div class="stat-val c-muted" style="font-size:14px">Configure ton canal via le bot pour voir tes stats</div></div>';
+  });
+};
   var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">' + (s.name || '') + '</p></div>';
 
   // Stats cards
@@ -1389,44 +1476,7 @@ PAGES.espace = function() {
 
   return h;
 };
-AFTER.espace = function() {
-  // Load canal stats
-  fetch(API + '/prono-data/status').then(function(r){return r.json();}).then(function(d) {
-    var el = document.getElementById('canal-stats');
-    if (!el) return;
-    el.innerHTML = '<div class="stats-grid">' +
-      '<div class="stat-card"><div class="stat-label">Pronostiqueurs actifs</div><div class="stat-val">' + (d.users || 0) + '</div></div>' +
-      (d.lastRadar ? '<div class="stat-card"><div class="stat-label">Derniers matchs</div><div class="stat-val" style="font-size:12px">' + d.lastRadar.substring(0,16).replace('T',' ') + '</div></div>' : '') +
-      '</div>';
-  }).catch(function() { var el = document.getElementById('canal-stats'); if (el) el.innerHTML = '<p class="c-muted">Pas de donn\u00e9es</p>'; });
 
-  // Load bot activity
-  var botEl = document.getElementById('bot-stats');
-  if (botEl) {
-    fetch(API + '/api/prono/status').then(function(r){return r.json();}).then(function(d) {
-      botEl.innerHTML = '<div class="stats-grid">' +
-        '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + (d.autoUsers > 0 ? '\ud83d\udfe2 Auto' : '\ud83d\udd34 Manuel') + '</div></div>' +
-        '<div class="stat-card"><div class="stat-label">Utilisateurs auto</div><div class="stat-val">' + (d.autoUsers || 0) + '</div></div>' +
-        '</div>';
-    }).catch(function() { botEl.innerHTML = '<p class="c-muted">Bot hors ligne</p>'; });
-  }
-
-  // Templates info
-  var tplEl = document.getElementById('templates-info');
-  if (tplEl) {
-    tplEl.innerHTML = '<p>Ajoute tes templates perso depuis le bot :</p>' +
-      '<code style="display:block;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-top:8px;font-size:13px">/template safe Mon texte avec {equipe1} vs {equipe2} @ {cote}</code>' +
-      '<p class="c-muted" style="margin-top:8px">Variables : {equipe1} {equipe2} {cote} {competition} {heure} {pari}</p>';
-  }
-
-  // Custom messages info
-  var msgEl = document.getElementById('custom-msgs');
-  if (msgEl) {
-    msgEl.innerHTML = '<p>Ajoute des messages auto personnalis\u00e9s :</p>' +
-      '<code style="display:block;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-top:8px;font-size:13px">/ajoutermsg 09:00 Salut la team, les pronos arrivent !</code>' +
-      '<p class="c-muted" style="margin-top:8px">Le message sera envoy\u00e9 dans ton canal tous les jours \u00e0 cette heure.</p>';
-  }
-};
 
 
 /* ---------- Admin : QG (carte des mondes) ---------- */
