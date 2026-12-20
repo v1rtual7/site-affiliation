@@ -264,18 +264,21 @@ select.inp option{background:#16161F}
 .l3-fond{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(129,140,248,0.13),transparent 70%),radial-gradient(ellipse 40% 40% at 80% 30%,rgba(251,191,36,0.08),transparent 70%)}
 #l3c{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
 .l3.pret #l3c{opacity:1}
-.l3.sans3d #l3c{display:none}
+.l3-vig{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 78% 74% at 50% 46%,transparent 42%,rgba(0,0,0,.5) 100%)}
+.l3.pret .l3-vig{opacity:1}
+.l3.sans3d #l3c,.l3.sans3d .l3-vig{display:none}
+body.l3on .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,15,.95)}
 .l3.sans3d .l3s{min-height:72vh}
 .l3.sans3d .l3s.h{min-height:calc(100vh - 60px)}
 .l3s{position:relative;z-index:1;min-height:125vh;display:flex;align-items:center;padding:0 max(24px,7vw);pointer-events:none}
 .l3s.h{min-height:calc(100vh - 60px)}
-.l3t{max-width:500px;pointer-events:auto;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.l3t{max-width:500px;pointer-events:auto;opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;will-change:opacity,transform}
 .l3t.vis{opacity:1;transform:none}
 .l3t.dr{margin-left:auto}
-.l3t h1{font-size:clamp(38px,5.6vw,70px);line-height:1.02;font-weight:700;margin:22px 0 18px;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.l3t h1{font-size:clamp(38px,5.6vw,70px);line-height:1.02;font-weight:700;margin:22px 0 18px;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .l3t h1 em,.l3t h2 em{font-style:normal;background:linear-gradient(135deg,var(--gold),#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.l3t h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03;font-weight:700;margin:12px 0 14px;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(0,0,0,.55)}
-.l3t p{font-size:clamp(15px,1.45vw,18px);color:rgba(226,232,240,.8);margin-bottom:24px;text-shadow:0 1px 20px rgba(0,0,0,.7)}
+.l3t h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03;font-weight:700;margin:12px 0 14px;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.l3t p{font-size:clamp(15px,1.45vw,18px);color:rgba(226,232,240,.8);margin-bottom:24px;text-shadow:0 1px 8px rgba(0,0,0,.75)}
 .l3-n{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
 .l3-prix{display:flex;align-items:baseline;gap:4px 10px;margin-bottom:18px;flex-wrap:wrap}
 .l3-prix b,.l3-prix s{white-space:nowrap}
@@ -781,6 +784,7 @@ PAGES.accueil = () => {
   return `<div class="l3" id="l3">
 <div class="l3-fond"></div>
 <canvas id="l3c" aria-hidden="true"></canvas>
+<div class="l3-vig"></div>
 <section class="l3s h">
   <div class="l3t vis">
     <span class="chip"><i></i>Recrutement ouvert</span>
@@ -898,30 +902,39 @@ PAGES.accueil = () => {
 let L3=null, l3Ecoute=null;
 function l3Arret(){
   S.l3jeton=null;
-  if(l3Ecoute){window.removeEventListener('scroll',l3Ecoute);window.removeEventListener('resize',l3Ecoute);l3Ecoute=null}
+  if(l3Ecoute){window.removeEventListener('scroll',l3Ecoute.surDefil);window.removeEventListener('resize',l3Ecoute.surTaille);l3Ecoute=null}
+  document.body.classList.remove('l3on');
   if(L3){try{L3.detruire()}catch(e){} L3=null; window.__l3=null}
 }
 AFTER.accueil = () => {
   const racine=$('l3'), cv=$('l3c'); if(!racine||!cv) return;
-  const secs=[...racine.querySelectorAll('.l3s')];
+  const secs=[...racine.querySelectorAll('.l3s')], textes=secs.map(x=>x.querySelector('.l3t')), vus=secs.map((x,i)=>i===0);
+  let pos=[], attente=0;
+  const mesurer=()=>{pos=secs.map(x=>({top:x.getBoundingClientRect().top+window.scrollY,h:x.offsetHeight}))};
   const maj=()=>{
-    const c=window.scrollY+window.innerHeight/2; let u=0;
-    secs.forEach((sec,i)=>{
-      const top=sec.getBoundingClientRect().top+window.scrollY, h=sec.offsetHeight, t=sec.querySelector('.l3t');
-      if(c>=top&&c<top+h) u=i+(c-top)/h; else if(i===secs.length-1&&c>=top+h) u=secs.length+(c-top-h)/window.innerHeight;
-      if(t) t.classList.toggle('vis', i===0 ? c<top+h*0.92 : Math.abs(c-(top+h/2))<h*0.4);
+    attente=0; if(!pos.length) mesurer();
+    const vh=window.innerHeight, c=window.scrollY+vh/2; let u=0;
+    pos.forEach((p,i)=>{
+      if(c>=p.top&&c<p.top+p.h) u=i+(c-p.top)/p.h; else if(i===pos.length-1&&c>=p.top+p.h) u=pos.length+(c-p.top-p.h)/vh;
+      const v=i===0 ? c<p.top+p.h*0.92 : Math.abs(c-(p.top+p.h/2))<p.h*0.4;
+      if(v!==vus[i]){vus[i]=v; if(textes[i]) textes[i].classList.toggle('vis',v)}
     });
     S.l3u=u;
   };
-  l3Ecoute=maj; window.addEventListener('scroll',maj,{passive:true}); window.addEventListener('resize',maj); maj();
+  const surDefil=()=>{ if(!attente) attente=requestAnimationFrame(maj) };
+  const surTaille=()=>{ mesurer(); surDefil() };
+  l3Ecoute={surDefil,surTaille}; window.addEventListener('scroll',surDefil,{passive:true}); window.addEventListener('resize',surTaille,{passive:true});
+  document.body.classList.add('l3on'); mesurer(); maj(); setTimeout(surTaille,1200);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(l3Ecoute) surTaille() });
   let ok=false; try{const c=document.createElement('canvas'); ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
   if(!ok){racine.classList.add('sans3d');return}
   const jeton={}; S.l3jeton=jeton;
   const essai=/[?&]essai3d/.test(location.search);
-  import('./accueil3d.js?v=3ababeb4f8').then(m=>{
+  import('./accueil3d.js?v=9ad983b0cc').then(m=>{
     if(S.l3jeton!==jeton||!document.body.contains(cv)) return;
-    const leger=/[?&]leger/.test(location.search)||(!essai&&(window.innerWidth<820||(navigator.hardwareConcurrency||8)<4));
-    L3=m.monter(cv,{leger,essai,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,u:()=>S.l3u,pret:()=>racine.classList.add('pret')});
+    const leger=/[?&]leger/.test(location.search)||(!essai&&(window.innerWidth<820||(navigator.hardwareConcurrency||8)<4||(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)));
+    const nq=(location.search.match(/[?&]niveau=([0-3])/)||[])[1];
+    L3=m.monter(cv,{leger,essai,niveau:nq!=null?+nq:undefined,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,u:()=>S.l3u,pret:()=>racine.classList.add('pret')});
     if(essai){racine.classList.add('pret');window.__l3=L3}
   }).catch(()=>racine.classList.add('sans3d'));
 };
