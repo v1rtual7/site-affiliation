@@ -1429,7 +1429,10 @@ AFTER.espace = function() {
       gh += '</div>';
       gv.innerHTML = gh;
     }
-  }).catch(function(e) {
+  
+    if (document.getElementById('vip-status')) document.getElementById('vip-status').textContent = d.vipChannelId ? '\u2705' : '\u274c';
+    if (document.getElementById('vip-auto-status')) document.getElementById('vip-auto-status').textContent = d.vipAutoMode ? '\u2705' : '\u274c';
+}).catch(function(e) {
     var ms = document.getElementById('main-stats');
     if (ms) ms.innerHTML = '<div class="stat-card" style="grid-column:1/-1"><div class="stat-label">Bot</div><div class="stat-val c-muted" style="font-size:14px">Configure ton canal via le bot pour voir tes stats</div></div>';
   });
@@ -1470,13 +1473,38 @@ AFTER.espace = function() {
   h += '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
   var cmds = ['/poster','/plan','/horaires','/heure','/template','/mestemplates','/ajoutermsg','/mesmessages','/simulation','/analyse'];
   for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
+
+  // === GUIDE COMPLET ===
+  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcd6 Guide complet</h3><div style="margin-top:12px">';
+  var steps = [
+    ['1','#FF6B9D','Lie ton canal Telegram','Cr\u00e9e un canal, ajoute @pronomanager_bot comme admin, tape <code>/canal_ici</code>'],
+    ['2','#FF6B9D','Active l\u2019auto-post','Les pronos se postent tout seuls aux heures que tu choisis'],
+    ['3','#FF6B9D','Personnalise tes templates','Modifie le style avec <code>/template</code> ou g\u00e9n\u00e8re-en par l\u2019IA avec <code>/generer</code>'],
+    ['4','#4F8EFF','Lance ton canal VIP','Canal priv\u00e9 + 2 pronos IA/jour. Tape <code>/vip_ici</code> dans le canal VIP'],
+    ['5','#00D4AA','Bot VIP pour tes abonn\u00e9s','D\u00e9p\u00f4t 20\u20ac + bonus via Celsius \u2192 v\u00e9rif \u2192 acc\u00e8s auto']
+  ];
+  for (var si = 0; si < steps.length; si++) {
+    var st = steps[si];
+    h += '<div style="display:flex;gap:14px;padding:14px 0;' + (si < steps.length-1 ? 'border-bottom:1px solid rgba(255,255,255,0.05)' : '') + '">';
+    h += '<div style="width:30px;height:30px;border-radius:50%;background:' + st[1] + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;color:#fff">' + st[0] + '</div>';
+    h += '<div><b style="color:#fff">' + st[2] + '</b><br><span style="font-size:13px;color:#7B8DB8">' + st[3] + '</span></div></div>';
+  }
   h += '</div></div>';
 
+  // === VIP SECTION ===
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udc51 Mon VIP</h3>';
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">';
+  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">CANAL VIP</div></div>';
+  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-auto-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">AUTO-POST VIP</div></div>';
+  h += '</div>';
+  h += '<p style="font-size:13px;color:#7B8DB8;line-height:1.6;margin-top:8px">L\u2019IA analyse les matchs du jour et s\u00e9lectionne les 2 meilleurs pronos pour ton canal VIP.</p>';
+  h += '</div>';
 
 
+  h += '</div></div>';
 
-
-/* ------
+  return h;
+};
 function demanderBotVIP() {
   var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
   if (!botName) return;
@@ -1491,7 +1519,12 @@ function demanderBotVIP() {
     else alert('\u274c Erreur : ' + (d.erreur || 'Réessaie plus tard'));
   }).catch(function() { alert('\u274c Erreur réseau'); });
 }
----- Admin : QG (carte des mondes) ---------- */
+
+
+
+
+
+/* ---------- Admin : QG (carte des mondes) ---------- */
 const WORLDS = [
   {id:'bot',   name:'Station Relais', sub:'Bot Telegram',            hue:'#38BDF8', x:18, y:30},
   {id:'dem',   name:'Caserne',        sub:'Démarcheurs & clés',      hue:'#818CF8', x:44, y:18},
