@@ -546,7 +546,7 @@ const PLANS = [
   {id:'demarcheur',k:'Le plus demandé',name:'Démarcheur',pop:true,d:'Tu contactes des profils ciblés sur les réseaux sociaux avec des méthodes éprouvées. Commission sur chaque conversion.',
    items:[['Formation prospection complète','149€'],['Scripts de DM haute conversion','49€'],['Templates messages testés','39€'],['Méthodes de ciblage avancées','59€'],['Plateforme formation IA 24/7','79€'],['Guides stratégie réseaux sociaux','39€'],['Tableau de bord performances','29€'],['Accès groupe privé Telegram','29€/mois'],['Support communauté 7j/7','19€/mois']],
    total:'+490€',price:'24,99€',old:'349,99€'},
-  {id:'pronostiqueur',k:'Idéal pour démarrer',name:'Pronostiqueur',d:'Tu analyses les matchs, tu publies des pronos de qualité et tu monétises via les codes bookmakers. Formation complète incluse.',
+  {id:'pronostiqueur',k:'Idéal pour démarrer',name:'Pronostiqueur',d:'Tu animes ton canal de pronos, le bot publie pour toi. Tu touches 30 € par joueur qui fait son premier dépôt, plus 10 % de RevShare. Formation complète incluse.',
    items:[['Formation analyse sportive complète','199€'],['Méthode d’analyse exclusive','79€'],['Stratégie monétisation codes bookmakers','69€'],['Accès données stats avancées','49€/mois'],['Templates publications pronos','39€'],['Plateforme formation IA 24/7','79€'],['Tableau de bord performances','29€'],['Canal privé experts + accompagnement','29€/mois'],['Support prioritaire 7j/7','19€/mois']],
    total:'+590€',price:'24,99€',old:'349,99€'},
   {id:'agence',k:'Programme avancé',name:'Lancer ton agence',d:'Tu répliques le système complet. Tu apprends à recruter, former et gérer ta propre équipe. Le programme le plus complet.',
@@ -1653,7 +1653,7 @@ const espaceEtapes = () => {
   const plan=PLANS.find(p=>p.id===r);
   const etapes = r==='agence'
     ? [['Ton accès est actif','Tu fais partie d\'Affiliation en tant qu\'agence.'],['On cale ton lancement','L\'équipe te contacte sur Telegram pour démarrer ton agence.'],['Tu recrutes et tu encaisses','Tes démarcheurs signent des influenceurs, tu touches sur chaque joueur.']]
-    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général — tout le système suit ta niche.'],['Crée ton canal Telegram','Ajoute le bot Prono Manager comme admin, il postera automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes screenshots, le bot poste les bilans.'],['Gagne de l\'argent','Chaque joueur inscrit via Celsius grâce à ta communauté te rapporte.']];
+    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général — tout le système suit ta niche.'],['Crée ton canal Telegram','Ajoute le bot Prono Manager comme admin, il postera automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes screenshots, le bot poste les bilans.'],['Gagne de l\'argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']];
   return `<div class="wrap narrow" style="max-width:820px">
   <div class="page-h"><div><div class="eyebrow">Espace ${esc(lab.toLowerCase())}</div><h1>Salut ${esc(S.session.name)}</h1><p>Voici où tu en es, et la suite.</p></div></div>
   <div class="card">${etapes.map((e,i)=>`<div class="row" style="gap:14px;padding:12px 0;align-items:flex-start;${i?'border-top:1px solid var(--border)':''}"><span class="badge ${i===0?'b-on':'b-gold'}" style="min-width:26px;text-align:center">${i===0?'✓':i+1}</span><div><div style="font-weight:600;font-size:14px">${esc(e[0])}</div><div class="c-muted" style="font-size:13px;margin-top:2px">${esc(e[1])}</div></div></div>`).join('')}</div>
@@ -1710,9 +1710,11 @@ function espacePronostiqueur(){
     <p class="c-muted" style="font-size:14px;margin:0 0 14px">${d.injoignable?'Le serveur ne répond pas. Réessaie dans un instant.':'Ouvre @pronomanager_bot sur Telegram et envoie-lui exactement ce message. Tes chiffres apparaîtront ici dès que c’est fait.'}</p>
     ${d.injoignable?'':`<div class="row" style="gap:8px;margin:0 0 14px;flex-wrap:wrap"><code style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.06);font-size:14px">/start ${esc(S.session.key)}</code><button class="btn btn-ghost btn-sm" onclick="copyText('/start '+S.session.key,this)">Copier</button></div>`}
     <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="${PRONO_BOT}${d.injoignable?'':'?start='+encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">Ouvrir Prono Manager</a><button class="btn btn-ghost btn-sm" onclick="chargerProno(true)">${d.injoignable?'Réessayer':'J’ai relié le bot'}</button></div></div>
+    <div class="section-t">Ta rémunération</div>${REMU_PRONO()}
     <div class="section-t">Ton parcours</div>
-    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Dans Prono Manager, touche « Ajouter le bot à mon canal » : il le relie tout seul et poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','Chaque joueur inscrit via Celsius grâce à ta communauté te rapporte.']])}
+    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Dans Prono Manager, touche « Ajouter le bot à mon canal » : il le relie tout seul et poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']])}
   </div>`;
+  if(d.vipDemande&&d.vipDemande.statut!=='refusee'&&!S.vipDemande) S.vipDemande=d.vipDemande.nom||'ton bot';
   const st=d.stats||{}, canal=d.canal||{}, g=d.grille||[], actifs=g.filter(x=>x.active!==false).length;
   const k=(l,v,cls)=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;
   const guide=[['Lier ton canal','Dans Prono Manager, touche « Ajouter le bot à mon canal » et choisis ton canal : le bot le détecte tout seul.',!!d.channelId],['Activer l’auto-post','Le bot publie tes pronos aux heures du planning.',!!d.autoMode],['Lancer ton canal VIP','Un canal privé qui reçoit 2 pronos par jour.',!!d.vipChannelId],['Demander ton bot VIP','Il gère l’accès de tes abonnés : dépôt de 20 € + bonus, accès automatique.',!!S.vipDemande]];
@@ -1722,7 +1724,8 @@ function espacePronostiqueur(){
     <div class="grid g2" style="margin-top:28px;align-items:start">
       <div><div class="section-t" style="margin-top:0">Planning du jour<span class="c-dim" style="font-size:12px;font-weight:400">${actifs} créneau${actifs>1?'x':''} actif${actifs>1?'s':''}</span></div>${planningHTML(g)}</div>
       <div><div class="section-t" style="margin-top:0">Mise en route<span class="c-dim" style="font-size:12px;font-weight:400">${guide.filter(x=>x[2]).length} / ${guide.length}</span></div>${etapesListe(guide)}</div>
-    </div>`;
+    </div>
+    <div class="section-t">Ta rémunération</div>${REMU_PRONO()}`;
   if(t==='canal') corps=`
     <div class="grid g4">${k('Canal',d.channelId?esc(canal.title||'Lié'):'<span class="c-dim">Pas encore lié</span>')}${k('Abonnés',canal.members||0)}${k('Posts par jour',actifs)}${k('Auto-post',etatOn(d.autoMode))}</div>
     <div class="section-t">Planning</div>${planningHTML(g)}
@@ -1759,6 +1762,14 @@ PAGES.espace = () => role()==='agence' ? espaceEtapes() : espacePronostiqueur();
 
 /* ---------- Pronostiqueur : tunnel d'accueil ----------
    Chaque étape = un objet { t: titre, h: () => contenu }. Pour ajouter une étape, l'insérer dans PRONO_TUNNEL. */
+
+const REMU_PRONO=()=>`<div class="card" style="border-color:rgba(251,191,36,0.25);background:rgba(251,191,36,0.05)">
+  <div class="row" style="gap:22px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px">
+    <div><div class="c-muted" style="font-size:12px">Par joueur qui dépose</div><div style="font-size:30px;font-weight:700" class="c-gold">30&nbsp;€</div></div>
+    <div><div class="c-muted" style="font-size:12px">RevShare</div><div style="font-size:30px;font-weight:700" class="c-gold">10&nbsp;%</div></div>
+  </div>
+  <p class="c-muted" style="font-size:13px;margin:0;line-height:1.6">Un abonné s'inscrit sur Celsius avec ton lien et fait son premier dépôt (20&nbsp;€ minimum) : tu touches <b>30&nbsp;€</b>. Ensuite, tu touches <b>10&nbsp;%</b> des revenus nets que tes joueurs génèrent. Ton lien est ajouté tout seul sous chaque prono, et chaque inscription et chaque dépôt sont suivis automatiquement : tu n'as rien à déclarer.</p>
+</div>`;
 const PRONO_GRILLE=[
   ['07:00','Motivation','Un message pour lancer la journée.'],
   ['07:30','Safe du jour','Ton prono le plus sûr, avec ton lien Celsius.'],
@@ -1787,8 +1798,9 @@ const PRONO_TUNNEL=[
   {t:'Comment tu gagnes', h:()=>`<h1 style="font-size:24px">Comment tu gagnes</h1>
     <p class="c-muted" style="margin:6px 0 18px">Ta communauté, c'est ta valeur.</p>
     <div class="blocks">
+      ${REMU_PRONO()}
+      ${pBlk('Exemple','10 abonnés qui déposent dans le mois = 300&nbsp;€. Et chaque mois ensuite, 10&nbsp;% de ce que ces joueurs rapportent, tant qu\'ils jouent.')}
       ${pBlk('Ton lien Celsius','Il est ajouté automatiquement sous chacun de tes pronos. Si tu n\'en as pas encore, demande-le à Zak dans ton groupe privé.')}
-      ${pBlk('Un joueur qui dépose = un gain','Quand un abonné s\'inscrit sur Celsius avec ton lien et fait son premier dépôt, ça te rapporte. Ton tarif est fixé avec Zak.')}
       ${pBlk('Le canal VIP','Un canal privé où tes abonnés accèdent après leur dépôt. Le bot y poste 2 pronos par jour. C\'est ce qui transforme tes abonnés en joueurs.')}
     </div>`},
   {t:'Ta journée type', h:()=>`<h1 style="font-size:24px">Ta journée type</h1>
