@@ -938,7 +938,7 @@ AFTER.accueil = () => {
   if(!ok){racine.classList.add('sans3d');return}
   const jeton={}; S.l3jeton=jeton;
   const essai=/[?&]essai3d/.test(location.search);
-  import('./accueil3d.js?v=a1e4946000').then(m=>{
+  import('./accueil3d.js?v=20b0bbea1f').then(m=>{
     if(S.l3jeton!==jeton||!document.body.contains(cv)) return;
     const leger=/[?&]leger/.test(location.search)||(!essai&&(window.innerWidth<820||(navigator.hardwareConcurrency||8)<4||(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)));
     const nq=(location.search.match(/[?&]niveau=([0-3])/)||[])[1];
