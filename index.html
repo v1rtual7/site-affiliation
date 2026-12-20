@@ -25,7 +25,6 @@
   --r-s:6px; --r-m:10px; --r-l:14px;
   --display:'Bricolage Grotesque','Hanken Grotesk',system-ui,sans-serif;
   --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --side:236px;
   /* anciens noms, gardés pour les blocs de logique repris tels quels */
   --card:var(--panel); --card2:var(--raised); --border:var(--line); --dim:var(--faint);
   --gold:var(--accent); --green:var(--accent); --cyan:var(--accent); --indigo:var(--muted); --red:var(--danger);
@@ -49,51 +48,36 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .verrou{position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--text);display:grid;place-items:center;text-align:center;padding:24px;font-family:var(--body)}
 .verrou b{display:block;font-family:var(--display);font-size:22px;margin-bottom:8px}
 
-/* ---------- Structure : barre du haut (public) et colonne de navigation (espaces) ---------- */
+/* ---------- Structure : tout se navigue en haut (marque et compte, puis les onglets de l'espace) ---------- */
 .shell{min-height:100vh}
-.side{display:none}
 .top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-.top-in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:20px}
+.top-in{max-width:1120px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
 .brand-mark{width:22px;height:22px;border-radius:5px;background:var(--accent);position:relative;flex-shrink:0}
 .brand-mark::after{content:"";position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:2px;background:var(--bg)}
-.top-links{display:flex;gap:4px;margin-left:auto;align-items:center}
-.top-link{padding:8px 12px;border-radius:var(--r-s);font-size:13.5px;font-weight:500;color:var(--muted)}
+.brand-role{font-family:var(--body);font-size:12.5px;font-weight:500;color:var(--faint);letter-spacing:0;margin-left:2px}
+.top-links{display:flex;gap:8px;margin-left:auto;align-items:center}
+.top-link{padding:8px 10px;border-radius:var(--r-s);font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
 .top-link:hover{color:var(--text)}
-.top-title{font-weight:600;font-size:14px;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.burger{display:none;width:36px;height:36px;border-radius:var(--r-s);border:1px solid var(--line);background:none;place-items:center}
-.burger svg{width:18px;height:18px}
-.shell.app .top{display:none}
-.shell.app .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--side);border-right:1px solid var(--line);background:var(--bg);z-index:60;padding:18px 12px 12px;overflow-y:auto}
-.shell.app .main{margin-left:var(--side)}
-.side .brand{padding:4px 10px 18px}
-.side-role{font-family:var(--body);font-size:12px;font-weight:500;color:var(--faint);letter-spacing:0;margin-left:2px}
-.nav-g{margin-bottom:14px}
-.nav-gt{font-size:12px;color:var(--faint);padding:6px 10px 4px;font-weight:500}
-.nav-a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-s);font-size:13.5px;font-weight:500;color:var(--muted);position:relative}
-.nav-a svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.nav-a:hover{color:var(--text);background:var(--panel)}
-.nav-a.on{color:var(--text);background:var(--raised)}
-.nav-a.on svg{color:var(--accent)}
-.nav-n{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--raised);border:1px solid var(--line);padding:0 7px;border-radius:999px;line-height:18px;font-variant-numeric:tabular-nums}
-.nav-a.on .nav-n{background:var(--bg)}
-.side-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.me{display:flex;align-items:center;gap:10px;padding:8px 10px}
-.me-av{width:30px;height:30px;border-radius:50%;background:var(--raised);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:12px;flex-shrink:0}
-.me-n{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me-r{font-size:12px;color:var(--faint)}
-.scrim{display:none}
+.top-title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{font-size:13px;color:var(--muted);white-space:nowrap;margin-right:4px}
+.who b{color:var(--text);font-weight:600}
+.tabs{display:none}
+.shell.app .tabs{display:block;border-top:1px solid var(--line)}
+.tabs-in{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab-a{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0}
+.tab-a:hover{color:var(--text)}
+.tab-a.on{color:var(--text);border-bottom-color:var(--accent)}
+.tab-sep{width:1px;background:var(--line);margin:13px 8px;flex-shrink:0}
+.nav-n{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--raised);border:1px solid var(--line);padding:0 6px;border-radius:999px;line-height:17px;font-variant-numeric:tabular-nums}
+.shell.wide .top-in,.shell.wide .tabs-in{max-width:1560px}
 @media(max-width:920px){
-  .shell.app .top{display:block}
-  .shell.app .top .top-links{display:none}
-  .shell.app .burger{display:grid}
-  .shell.app .main{margin-left:0}
-  .shell.app .side{transform:translateX(-100%);transition:transform .2s ease;width:min(280px,84vw);box-shadow:none}
-  .shell.app.open .side{transform:none}
-  .shell.app.open .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55)}
   .top-in{padding:0 16px;height:54px;gap:12px}
+  .tabs-in{padding:0 4px}
+  .who,.shell.app .top-link{display:none}
 }
-@media(max-width:560px){.top-link{display:none}.top-links{gap:6px}.brand{font-size:16px}}
+@media(max-width:560px){.shell:not(.app) .top-link{display:none}.top-links{gap:6px}.brand{font-size:16px}}
 
 /* ---------- Pages ---------- */
 .wrap{max-width:1120px;margin:0 auto;padding:36px 32px 96px}
@@ -530,17 +514,15 @@ select.tb-in{cursor:pointer}
 </script>
 
 <div class="shell" id="shell">
-  <aside class="side" id="side" aria-label="Menu"></aside>
-  <div class="scrim" onclick="fermerMenu()"></div>
-  <div class="main">
-    <header class="top"><div class="top-in">
-      <button class="burger" id="top-burger" aria-label="Ouvrir le menu" onclick="ouvrirMenu()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <a class="brand" href="#accueil" id="brand"><span class="brand-mark"></span>Affiliation</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#accueil" id="brand"><span class="brand-mark"></span>Affiliation<span class="brand-role" id="brand-role"></span></a>
       <span class="top-title" id="top-title"></span>
-      <nav class="top-links" id="top-links" aria-label="Navigation"></nav>
-    </div></header>
-    <main id="app"></main>
-  </div>
+      <nav class="top-links" id="top-links" aria-label="Compte"></nav>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Navigation"></nav>
+  </header>
+  <main id="app"></main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -684,30 +666,6 @@ function seg(items,actif,fn){
 }
 function initiales(n){return String(n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()}
 
-const ICO = {
-  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.8 3.5 2.8 3.5 5.7"/>',
-  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
-  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
-  wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h1.5"/>',
-  id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M15 10h3.5M15 13.5h3.5"/>',
-  inbox:'<path d="M3 13l2.5-7.5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
-  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l3 3M13.5 9.5l2 2"/>',
-  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9.5 4v16"/>',
-  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5-5 3.5 3.5L16 13l4.5 4.5"/>',
-  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
-  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/>',
-  message:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
-  coach:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11l2.5 2.5 4.5-4.5"/>',
-  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
-  share:'<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.2 10.8l7-3.6M8.2 13.2l7 3.6"/>',
-  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 17h.01"/>',
-  chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
-  logout:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H9"/>',
-  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'
-};
-const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||''}</svg>`;
-
 /* ================= ÉTAT ================= */
 let S = {
   session: store.sget('session', null), // {key,name,role}
@@ -750,27 +708,27 @@ const ROUTES = {
   connexion:{role:null,label:'Connexion'},
   confidentialite:{role:null,label:'Confidentialité'},
   bienvenue:{role:'demarcheur',label:'Parcours d’accueil'},
-  dashboard:{role:'demarcheur',label:'Tableau de bord',ic:'home'},
-  scripts:{role:'demarcheur',label:'Messages prêts',ic:'message'},
-  outils:{role:'demarcheur',label:'Simulateur',ic:'calc'},
-  parrainage:{role:'demarcheur',label:'Parrainage',ic:'share'},
-  formation:{role:'demarcheur',label:'Formation',ic:'book'},
-  coach:{role:'demarcheur',label:'Coach',ic:'coach'},
+  dashboard:{role:'demarcheur',label:'Tableau de bord'},
+  scripts:{role:'demarcheur',label:'Messages prêts'},
+  outils:{role:'demarcheur',label:'Simulateur'},
+  parrainage:{role:'demarcheur',label:'Parrainage'},
+  formation:{role:'demarcheur',label:'Formation'},
+  coach:{role:'demarcheur',label:'Coach'},
   assistant:{role:'demarcheur',label:'Assistant'},
-  aide:{role:'demarcheur',label:'Aide',ic:'help'},
-  identite:{role:'demarcheur',label:'Mon identité',ic:'id'},
-  espace:{role:'pa',label:'Mon espace',ic:'home'},
-  'admin':{role:'admin',label:'Vue d’ensemble',ic:'home'},
-  'admin-affilies':{role:'admin',label:'Affiliés',ic:'chart'},
-  'admin-demarcheurs':{role:'admin',label:'Démarcheurs',ic:'users'},
-  'admin-pronostiqueurs':{role:'admin',label:'Pronostiqueurs',ic:'target'},
-  'admin-paiements':{role:'admin',label:'Paiements',ic:'wallet'},
-  'admin-candidatures':{role:'admin',label:'Candidatures',ic:'inbox'},
-  'admin-cles':{role:'admin',label:'Clés d’accès',ic:'key'},
-  'admin-identites':{role:'admin',label:'Identités',ic:'id'},
-  'admin-tableaux':{role:'admin',label:'Tableaux',ic:'table'},
-  'admin-medias':{role:'admin',label:'Médias',ic:'image'},
-  'admin-qg':{role:'admin',label:'QG',ic:'grid'}
+  aide:{role:'demarcheur',label:'Aide'},
+  identite:{role:'demarcheur',label:'Mon identité'},
+  espace:{role:'pa',label:'Mon espace'},
+  'admin':{role:'admin',label:'Vue d’ensemble'},
+  'admin-affilies':{role:'admin',label:'Affiliés'},
+  'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
+  'admin-pronostiqueurs':{role:'admin',label:'Pronostiqueurs'},
+  'admin-paiements':{role:'admin',label:'Paiements'},
+  'admin-candidatures':{role:'admin',label:'Candidatures'},
+  'admin-cles':{role:'admin',label:'Clés d’accès'},
+  'admin-identites':{role:'admin',label:'Identités'},
+  'admin-tableaux':{role:'admin',label:'Tableaux'},
+  'admin-medias':{role:'admin',label:'Médias'},
+  'admin-qg':{role:'admin',label:'QG'}
 };
 const PUBLIQUES = ['accueil','candidater','connexion','confidentialite'];
 const NAV = {
@@ -784,9 +742,6 @@ function home(){const r=role();return r==='admin'?'admin':r==='demarcheur'?(stor
 function allowed(need){const r=role();if(!need||r==='admin')return true;if(need==='pa')return r==='pronostiqueur'||r==='agence';return r===need}
 function current(){const h=(location.hash||'').replace('#','');return ROUTES[h]?h:''}
 function go(r){if(location.hash==='#'+r)render();else location.hash=r}
-function fermerMenu(){$('shell').classList.remove('open')}
-function ouvrirMenu(){$('shell').classList.toggle('open')}
-
 function render(){
   const hv=(location.hash||'').match(/^#voir-([A-Za-z0-9]{24})$/);
   if(hv){ rendreTableauPublic(hv[1]); return; }
@@ -807,6 +762,7 @@ function render(){
   const app=$('app');
   const fn = PAGES[r] || PAGES.accueil;
   app.innerHTML = fn();
+  $('shell').classList.toggle('wide',!!app.querySelector('.wrap-large'));
   if(AFTER[r]) AFTER[r]();
   chargerFormation();
   document.title = (r==='accueil' ? '' : ROUTES[r].label+' · ')+'Affiliation';
@@ -815,24 +771,40 @@ function render(){
 }
 function renderNav(r){
   const rl = role(), pub = !rl || PUBLIQUES.includes(r);
-  const shell=$('shell'); shell.classList.toggle('app',!pub); fermerMenu();
+  $('shell').classList.toggle('app',!pub); $('shell').classList.remove('wide');
   $('brand').setAttribute('href','#'+(pub?'accueil':home()));
+  $('top-title').textContent='';
   if(pub){
-    $('top-burger').style.display='none'; $('top-title').textContent='';
+    $('brand-role').textContent=''; $('tabs').innerHTML='';
     $('top-links').innerHTML = (r==='accueil'?'<a class="top-link" href="#accueil" onclick="event.preventDefault();document.getElementById(\'parcours\').scrollIntoView()">Parcours</a>':'<a class="top-link" href="#accueil">Accueil</a>')
       + (rl ? `<a class="btn btn-ghost btn-sm" href="#${home()}">Mon espace</a>` : '<a class="btn btn-ghost btn-sm" href="#connexion">Espace membre</a>')
       + (r==='candidater'?'':'<a class="btn btn-primary btn-sm" href="#candidater">Candidater</a>');
-    $('side').innerHTML=''; return;
+    return;
   }
-  $('top-burger').style.display=''; $('top-links').innerHTML=''; $('top-title').textContent=ROUTES[r].label;
+  $('brand-role').textContent=ROLE_LABEL[rl];
+  $('top-links').innerHTML = `<span class="who">Connecté : <b>${esc(S.session.name)}</b></span><a class="top-link" href="#accueil">Site public</a><button class="btn btn-ghost btn-sm" onclick="logout()">Se déconnecter</button>`;
   const nbCand = rl==='admin' ? candidatures.length : 0;
-  $('side').innerHTML = `<a class="brand" href="#${home()}"><span class="brand-mark"></span>Affiliation<span class="side-role">${esc(ROLE_LABEL[rl])}</span></a>
-  <nav aria-label="Navigation">${(NAV[rl]||[]).map(([t,ids])=>`<div class="nav-g">${t?`<div class="nav-gt">${t}</div>`:''}${ids.map(id=>`<a class="nav-a${id===r||(r==='bienvenue'&&id==='formation')||(r==='assistant'&&id==='coach')?' on':''}" href="#${id}" onclick="S.world=null;TAB=null"${id===r?' aria-current="page"':''}>${ico(ROUTES[id].ic)}${esc(ROUTES[id].label)}${id==='admin-candidatures'&&nbCand?`<span class="nav-n">${nbCand}</span>`:''}</a>`).join('')}</div>`).join('')}</nav>
-  <div class="side-foot">
-    <div class="me"><div class="me-av">${esc(initiales(S.session.name))}</div><div style="min-width:0"><div class="me-n">${esc(S.session.name)}</div><div class="me-r">${esc(ROLE_LABEL[rl])}</div></div></div>
-    <a class="nav-a" href="#accueil">${ico('home')}Voir le site public</a>
-    <button class="nav-a" style="width:100%;border:0;background:none" onclick="logout()">${ico('logout')}Se déconnecter</button>
-  </div>`;
+  // Pronostiqueur relié au bot : ses quatre rubriques sont les onglets du haut
+  if(rl==='pronostiqueur' && r==='espace' && PRONO && PRONO.ok){
+    const t=S.espTab||'apercu';
+    $('tabs').innerHTML = '<div class="tabs-in" id="tabs-in">'+ESP_TABS.map(([v,l])=>`<a class="tab-a${v===t?' on':''}" href="#espace" onclick="event.preventDefault();espTab('${v}')"${v===t?' aria-current="page"':''}>${l}</a>`).join('')+'</div>';
+    glisserOnglets($('tabs-in')); return;
+  }
+  // Les onglets de l'espace, en haut ; un trait fin sépare les groupes
+  $('tabs').innerHTML = '<div class="tabs-in" id="tabs-in">'+(NAV[rl]||[]).map(([t,ids],g)=>(g?'<span class="tab-sep" aria-hidden="true"></span>':'')+ids.map(id=>`<a class="tab-a${id===r||(r==='bienvenue'&&id==='formation')||(r==='assistant'&&id==='coach')?' on':''}" href="#${id}" onclick="S.world=null;TAB=null"${id===r?' aria-current="page"':''}>${esc(ROUTES[id].label)}${id==='admin-candidatures'&&nbCand?`<span class="nav-n">${nbCand}</span>`:''}</a>`).join('')).join('')+'</div>';
+  // L'onglet actif reste visible quand la rangée défile (petits écrans)
+  const box=$('tabs-in'), on=box.querySelector('.on');
+  if(on) box.scrollLeft=Math.max(0,on.offsetLeft-(box.clientWidth-on.offsetWidth)/2);
+  glisserOnglets(box);
+}
+// La rangée d'onglets se fait aussi glisser à la souris quand elle dépasse
+function glisserOnglets(el){
+  let bas=false,x0=0,s0=0,bouge=false;
+  el.addEventListener('mousedown',e=>{bas=true;bouge=false;x0=e.pageX;s0=el.scrollLeft});
+  el.addEventListener('mousemove',e=>{if(!bas)return;const dx=e.pageX-x0;if(Math.abs(dx)>4)bouge=true;if(bouge)el.scrollLeft=s0-dx});
+  el.addEventListener('mouseleave',()=>{bas=false});
+  el.addEventListener('mouseup',()=>{bas=false});
+  el.addEventListener('click',e=>{if(bouge){e.preventDefault();e.stopPropagation();bouge=false}},true);
 }
 window.addEventListener('hashchange',render);
 
@@ -1416,7 +1388,8 @@ function chargerProno(force){
   })();
   return pronoEnCours;
 }
-function espTab(t){S.espTab=t;S._keepScroll=true;render()}
+const ESP_TABS=[['apercu','Aperçu'],['canal','Canal'],['vip','VIP'],['outils','Outils']];
+function espTab(t){S.espTab=t;S._keepScroll=false;render()}
 function cmdsHTML(l){return `<div class="cmds">${l.map(c=>`<button class="cmd" title="Copier" onclick="copyText(this.textContent)">${esc(c)}</button>`).join('')}</div>`}
 const ouiNon = (v,oui,non) => v ? `<span class="dot on"></span>${oui||'Actif'}` : `<span class="dot"></span>${non||'Arrêté'}`;
 async function demanderBotVIP(){
@@ -1491,7 +1464,6 @@ function espacePronostiqueur(){
     <div class="section-t">Toutes les commandes<span class="more">Clique pour copier</span></div>
     ${cmdsHTML(['/start','/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/mesmessages','/mestemplates','/monvip','/vip_now','/analyse'])}`;
   return `<div class="wrap">${tete}
-    <div style="margin-bottom:24px">${seg([['apercu','Aperçu'],['canal','Canal'],['vip','VIP'],['outils','Outils']],t,'espTab')}</div>
     ${corps}</div>`;
 }
 function espaceAgence(){
@@ -2351,7 +2323,7 @@ async function fenPartage(){
 }
 // ---- Vue publique (lien partagé) ----
 async function rendreTableauPublic(token){
-  $('shell').classList.remove('app','open'); $('side').innerHTML=''; $('top-burger').style.display='none';
+  $('shell').classList.remove('app'); $('shell').classList.add('wide'); $('tabs').innerHTML=''; $('brand-role').textContent='';
   $('top-links').innerHTML=''; $('top-title').textContent='Tableau partagé'; $('brand').setAttribute('href','#accueil');
   const app=$('app'); app.innerHTML='<div class="wrap"><div class="empty">Chargement du tableau…</div></div>';
   try{
@@ -2602,7 +2574,7 @@ if(S.session){
   if(S.session.role==='demarcheur'){const sk=recordStreak(S.session.key);if(sk.count===7)toast('7 jours d’affilée : badge Flamme débloqué');if(sk.count===30)toast('30 jours d’affilée : badge Machine débloqué')}
   checkKeyRemote(S.session.key).then(info=>{if(info&&(info.revoked||info.invalid)){toast(info.revoked?'Ta clé a été désactivée':'Session expirée, reconnecte-toi');logout()}});
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const f=document.querySelector('.fen');if(f)f.remove();else fermerMenu()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const f=document.querySelector('.fen');if(f)f.remove()}});
 
 </script>
 </body>
