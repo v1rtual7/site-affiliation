@@ -1,45 +1,43 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Affiliation</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0A0A0F;--bg2:#0E0E15;--card:rgba(255,255,255,0.025);--card2:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.07);--text:#E2E8F0;--muted:rgba(226,232,240,0.55);--dim:rgba(226,232,240,0.35);--gold:#FBBF24;--indigo:#818CF8;--cyan:#22D3EE;--green:#34D399;--red:#F87171}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.num{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-input,textarea,select{font-family:inherit}
-/* Bouclier : pas de sélection, pas de glisser, pas d'impression */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
-img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
-@media print{body *{display:none!important}body::after{content:"Contenu protégé : impression désactivée.";display:block;padding:40px;font:16px sans-serif;color:#000}}
-.filigrane{position:fixed;inset:0;pointer-events:none;z-index:60;background-repeat:repeat;opacity:.07;display:none}
-.filigrane.on{display:block}
-.verrou{position:fixed;inset:0;z-index:9999;background:#0A0A0F;color:#E2E8F0;display:grid;place-items:center;text-align:center;padding:24px;font-family:Inter,sans-serif}
-.verrou b{display:block;font-size:20px;margin-bottom:8px}
-</style>
-</head>
-<body>
-<script>
-/* ================= BOUCLIER ANTI-COPIE =================
-   Rien ne bloque à 100 % un navigateur, mais tout ce qui est réservé (formation,
-   messages, coach) vient du bot APRÈS vérification de la clé, et disparaît dès
-   qu'on tente d'inspecter la page. */
-(function(){
-  // Anti-iframe : seulement sur le vrai site (l'artifact claude.ai, lui, s'affiche toujours dans un cadre)
-  if(/(^|\.)winaffiliation\.xyz$/.test(location.hostname)&&window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=''}return}
-  const champ=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[data-libre]');
-  const stop=e=>{e.preventDefault();e.stopPropagation();return false};
+AFTER.espace = function() {
+  var s = (typeof S !== 'undefined' ? S : window).session || {};
+  var key = s.key || '';
+  fetch((typeof API !== 'undefined' ? API : 'https://inner-circle-bot-production.up.railway.app') + '/prono-data/user-stats?key=' + encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d) {
+    if (!d || !d.ok) return;
+    // Apercu
+    var $=function(id){return document.getElementById(id);};
+    if ($('ep-canal')) $('ep-canal').textContent = d.channelId ? '\u2705' : '\u274c';
+    if ($('ep-auto')) $('ep-auto').textContent = d.autoMode ? '\u2705' : '\u274c';
+    if ($('ep-vip')) $('ep-vip').textContent = d.vipChannelId ? '\u2705' : '\u274c';
+    // Canal
+    if ($('ec-canal')) $('ec-canal').textContent = d.channelId ? '\u2705 ' + (d.canal && d.canal.title ? d.canal.title : 'Li\u00e9') : '\u274c';
+    if ($('ec-auto')) $('ec-auto').textContent = d.autoMode ? '\u2705' : '\u274c';
+    if ($('ec-posts')) $('ec-posts').textContent = d.grilleCount || '~8';
+    if ($('ec-tpl')) $('ec-tpl').textContent = d.templatesCount || '0';
+    // VIP
+    if ($('ev-canal')) $('ev-canal').textContent = d.vipChannelId ? '\u2705' : '\u274c';
+    if ($('ev-auto')) $('ev-auto').textContent = d.vipAutoMode ? '\u2705' : '\u274c';
+    // Planning
+    if (d.grille && d.grille.length) {
+      var ic = {motivation:'\u2600\ufe0f',safe:'\ud83d\udfe2',combi:'\ud83d\udd35',fun:'\ud83d\udfe1',teaser:'\ud83c\udfac',interaction:'\ud83d\udcac',reaction:'\u26a1',conseil:'\ud83d\udca1',recap:'\ud83c\udf19',resultat:'\ud83d\udcca',rappel:'\ud83d\udd14'};
+      var ph = '';
+      for (var i = 0; i < d.grille.length; i++) {
+        var g = d.grille[i];
+        ph += '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:4px"><span style="font-size:16px">' + (ic[g.type]||'\ud83d\udcdd') + '</span><span style="flex:1;font-size:13px;font-weight:500">' + g.type + '</span><span style="font-size:12px;color:#666">' + g.h + '</span></div>';
+      }
+      if ($('ep-planning')) $('ep-planning').innerHTML = ph;
+      if ($('ec-planning')) $('ec-planning').innerHTML = ph;
+    }
+    // Perf
+    if (d.stats && $('ep-perf')) {
+      var pct = d.stats.taux || 0;
+      $('ep-perf').innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="font-size:13px">Taux de r\u00e9ussite</span><span style="font-weight:700;color:' + (pct >= 60 ? 'var(--ok)' : '#FF6B9D') + '">' + pct + '%</span></div><div style="background:rgba(255,255,255,0.06);border-radius:6px;height:8px;overflow:hidden"><div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#FF6B9D,#00D4AA);border-radius:6px"></div></div><div style="margin-top:10px;font-size:13px;color:#666">' + (d.stats.totalPosts||0) + ' posts \u2022 ' + (d.stats.wins||0) + ' gagn\u00e9s</div>';
+    }
+    // Templates
+    if ($('eo-tpl')) $('eo-tpl').innerHTML = '<p class="c-muted">' + (d.templatesCount || 0) + ' template(s) \u2022 ' + (d.customMsgCount || 0) + ' message(s) perso</p>';
+    // Messages
+    if ($('ec-msgs')) $('ec-msgs').innerHTML = '<p class="c-muted">' + (d.customMsgCount || 0) + ' message(s) personnalis\u00e9(s)</p>';
+  }).catch(function(){});
+}
   window.bouclierEvents=function(doc){
     doc.addEventListener('contextmenu',e=>{if(!champ(e.target))stop(e)},true);
     doc.addEventListener('selectstart',e=>{if(!champ(e.target))stop(e)},true);
@@ -1348,184 +1346,101 @@ async function toggleKey(k){
 
 /* ---------- Pronostiqueur / Agence ---------- */
 PAGES.espace = function() {
-  var s = S.session || {};
-  var h = '<div class="page-header"><h2>Dashboard</h2><p class="sub">' + (s.name || '') + '</p></div>';
-
-  // Main stats grid (loaded async)
-  h += '<div id="main-stats" class="stats-grid">';
-  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">Chargement...</div><div class="stat-val">...</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">...</div><div class="stat-val">...</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">...</div><div class="stat-val">...</div></div>';
-  h += '</div>';
-
-  // Canal Telegram
-  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udce2 Canal Telegram</h3>';
-  h += '<div id="canal-detail" style="margin-top:12px"><p class="c-muted">Chargement des stats...</p></div></div>';
-
-  // Activit\u00e9 & Performance
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcca Performance</h3>';
-  h += '<div id="perf-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Planning du jour
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcc5 Planning du jour</h3>';
-  h += '<div id="grille-view" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Actions rapides
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\ude80 Actions</h3>';
-  h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">';
-  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
-  h += '</div>';
-  h += '<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
-  var cmds = ['/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/simulation','/analyse'];
-  for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
-  h += '</div></div>';
-
-AFTER.espace = function() {
-  var s = S.session || {};
-  var key = s.key || '';
-  // Fetch real user stats from the API
-  fetch(API + '/prono-data/user-stats?key=' + encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d) {
-    if (!d.ok) return;
-    // Main stats grid
-    var ms = document.getElementById('main-stats');
-    if (ms) ms.innerHTML = '<div class="stat-card"><div class="stat-label">Abonn\u00e9s</div><div class="stat-val">' + (d.canal.members || 0) + '</div></div>' +
-      '<div class="stat-card"><div class="stat-label">Pronos post\u00e9s</div><div class="stat-val">' + (d.stats.totalPosts || 0) + '</div></div>' +
-      '<div class="stat-card"><div class="stat-label">Taux r\u00e9ussite</div><div class="stat-val">' + (d.stats.taux || 0) + '%</div></div>' +
-      '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + (d.autoMode ? '\ud83d\udfe2 Auto' : '\ud83d\udd34 Manuel') + '</div></div>';
-
-    // Canal detail
-    var cd = document.getElementById('canal-detail');
-    if (cd) cd.innerHTML = '<div style="display:flex;align-items:center;gap:16px">' +
-      '<div style="width:48px;height:48px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px">\ud83d\udce2</div>' +
-      '<div><strong>' + (d.canal.title || 'Non configur\u00e9') + '</strong><br><span class="c-muted">' + (d.canal.members || 0) + ' abonn\u00e9s \u2022 ' + (d.sport || '?') + ' \u2022 ' + (d.langue || '?') + '</span></div></div>' +
-      '<div class="stats-grid" style="margin-top:16px">' +
-      '<div class="stat-card"><div class="stat-label">Templates perso</div><div class="stat-val">' + (d.templates || 0) + '</div></div>' +
-      '<div class="stat-card"><div class="stat-label">Messages custom</div><div class="stat-val">' + (d.customMessages || 0) + '</div></div></div>';
-
-    // Performance
-    var pf = document.getElementById('perf-stats');
-    if (pf) {
-      var taux = d.stats.taux || 0;
-      var barColor = taux >= 60 ? 'var(--ok)' : taux >= 40 ? 'var(--warn)' : 'var(--err)';
-      pf.innerHTML = '<div class="stats-grid">' +
-        '<div class="stat-card"><div class="stat-label">Gagn\u00e9s</div><div class="stat-val" style="color:var(--ok)">' + (d.stats.wins || 0) + '</div></div>' +
-        '<div class="stat-card"><div class="stat-label">Perdus</div><div class="stat-val" style="color:var(--err)">' + ((d.stats.totalPosts||0) - (d.stats.wins||0)) + '</div></div></div>' +
-        '<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Taux de r\u00e9ussite</span><strong>' + taux + '%</strong></div>' +
-        '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden"><div style="height:100%;width:' + taux + '%;background:' + barColor + ';border-radius:4px;transition:width 0.5s"></div></div></div>';
-    }
-
-    // Grille du jour
-    var gv = document.getElementById('grille-view');
-    if (gv && d.grille) {
-      var gh = '<div style="display:flex;flex-direction:column;gap:4px">';
-      for (var gi = 0; gi < d.grille.length; gi++) {
-        var gs = d.grille[gi];
-        gh += '<div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(255,255,255,' + (gs.active?'0.03':'0.01') + ');border-radius:8px;opacity:' + (gs.active?'1':'0.4') + '">' +
-          '<span style="font-size:12px;min-width:40px;color:var(--accent)">' + gs.h + '</span>' +
-          '<span>' + gs.label + '</span>' +
-          '</div>';
-      }
-      gh += '</div>';
-      gv.innerHTML = gh;
-    }
+  var s = (typeof S !== 'undefined' ? S : window).session || {};
+  var h = '';
   
-    if (document.getElementById('vip-status')) document.getElementById('vip-status').textContent = d.vipChannelId ? '\u2705' : '\u274c';
-    if (document.getElementById('vip-auto-status')) document.getElementById('vip-auto-status').textContent = d.vipAutoMode ? '\u2705' : '\u274c';
-}).catch(function(e) {
-    var ms = document.getElementById('main-stats');
-    if (ms) ms.innerHTML = '<div class="stat-card" style="grid-column:1/-1"><div class="stat-label">Bot</div><div class="stat-val c-muted" style="font-size:14px">Configure ton canal via le bot pour voir tes stats</div></div>';
-  });
-};
-  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">' + (s.name || '') + '</p></div>';
-
-  // Stats cards
-  h += '<div class="stats-grid">';
-  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:13px">' + (s.key || '') + '</div></div>';
+  // Header
+  h += '<div class="page-header"><h2>\ud83c\udfc6 Prono Manager</h2><p class="sub">' + (s.name || '') + '</p></div>';
+  
+  // Tab navigation
+  h += '<div style="display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;padding:4px 0">';
+  h += '<button class="esp-tab on" onclick="espTab(\'apercu\')" id="et-apercu" style="flex:1;padding:10px 8px;border-radius:10px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;white-space:nowrap">Aper\u00e7u</button>';
+  h += '<button class="esp-tab" onclick="espTab(\'canal\')" id="et-canal" style="flex:1;padding:10px 8px;border-radius:10px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.05);color:#888;white-space:nowrap">Canal</button>';
+  h += '<button class="esp-tab" onclick="espTab(\'vip\')" id="et-vip" style="flex:1;padding:10px 8px;border-radius:10px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.05);color:#888;white-space:nowrap">VIP</button>';
+  h += '<button class="esp-tab" onclick="espTab(\'outils\')" id="et-outils" style="flex:1;padding:10px 8px;border-radius:10px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.05);color:#888;white-space:nowrap">Outils</button>';
   h += '</div>';
-
-  // Canal Telegram stats (loaded async)
-  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcca Stats Canal Telegram</h3>';
-  h += '<div id="canal-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Activit\u00e9 du bot
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83e\udd16 Activit\u00e9 Bot</h3>';
-  h += '<div id="bot-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Templates perso
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83c\udfa8 Mes templates</h3>';
-  h += '<div id="templates-info" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Messages auto custom
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcac Messages automatiques</h3>';
-  h += '<div id="custom-msgs" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
-
-  // Prono Manager Bot link
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\ude80 Prono Manager</h3>';
-  h += '<p class="sub">G\u00e8re tout depuis le bot Telegram.</p>';
-  h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">';
-  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
+  
+  // === APERCU TAB ===
+  h += '<div id="esp-apercu">';
+  h += '<div class="stats-grid" style="margin-bottom:16px">';
+  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" id="ep-statut" style="color:var(--ok)">Actif</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Canal</div><div class="stat-val" id="ep-canal">\u2014</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Auto-post</div><div class="stat-val" id="ep-auto">\u2014</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">VIP</div><div class="stat-val" id="ep-vip">\u2014</div></div>';
+  h += '</div>';
+  h += '<div class="card"><h3>\ud83d\udcc5 Planning du jour</h3><div id="ep-planning" style="margin-top:10px"><p class="c-muted">Chargement...</p></div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udcca Performance</h3><div id="ep-perf" style="margin-top:10px"><p class="c-muted">Chargement...</p></div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\ude80 Guide</h3><div style="margin-top:10px">';
+  h += '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:26px;height:26px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0">1</div><div style="font-size:13px"><b>Lie ton canal</b> \u2014 ajoute le bot + /canal_ici</div></div>';
+  h += '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:26px;height:26px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0">2</div><div style="font-size:13px"><b>Active l\u2019auto-post</b> \u2014 pronos automatiques</div></div>';
+  h += '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:26px;height:26px;border-radius:50%;background:#4F8EFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0">3</div><div style="font-size:13px"><b>Lance ton VIP</b> \u2014 canal priv\u00e9 + 2 pronos IA/jour</div></div>';
+  h += '<div style="display:flex;gap:12px;padding:12px 0"><div style="width:26px;height:26px;border-radius:50%;background:#00D4AA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0">4</div><div style="font-size:13px"><b>Bot VIP</b> \u2014 d\u00e9p\u00f4t 20\u20ac + bonus, acc\u00e8s auto</div></div>';
   h += '</div></div>';
-
-  // Commandes rapides
-  h += '<div class="card" style="margin-top:16px"><h3>\u2699\ufe0f Commandes rapides</h3>';
-  h += '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
-  var cmds = ['/poster','/plan','/horaires','/heure','/template','/mestemplates','/ajoutermsg','/mesmessages','/simulation','/analyse'];
-  for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
-
-  // === GUIDE COMPLET ===
-  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcd6 Guide complet</h3><div style="margin-top:12px">';
-  var steps = [
-    ['1','#FF6B9D','Lie ton canal Telegram','Cr\u00e9e un canal, ajoute @pronomanager_bot comme admin, tape <code>/canal_ici</code>'],
-    ['2','#FF6B9D','Active l\u2019auto-post','Les pronos se postent tout seuls aux heures que tu choisis'],
-    ['3','#FF6B9D','Personnalise tes templates','Modifie le style avec <code>/template</code> ou g\u00e9n\u00e8re-en par l\u2019IA avec <code>/generer</code>'],
-    ['4','#4F8EFF','Lance ton canal VIP','Canal priv\u00e9 + 2 pronos IA/jour. Tape <code>/vip_ici</code> dans le canal VIP'],
-    ['5','#00D4AA','Bot VIP pour tes abonn\u00e9s','D\u00e9p\u00f4t 20\u20ac + bonus via Celsius \u2192 v\u00e9rif \u2192 acc\u00e8s auto']
-  ];
-  for (var si = 0; si < steps.length; si++) {
-    var st = steps[si];
-    h += '<div style="display:flex;gap:14px;padding:14px 0;' + (si < steps.length-1 ? 'border-bottom:1px solid rgba(255,255,255,0.05)' : '') + '">';
-    h += '<div style="width:30px;height:30px;border-radius:50%;background:' + st[1] + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;color:#fff">' + st[0] + '</div>';
-    h += '<div><b style="color:#fff">' + st[2] + '</b><br><span style="font-size:13px;color:#7B8DB8">' + st[3] + '</span></div></div>';
-  }
+  h += '</div>';
+  
+  // === CANAL TAB ===
+  h += '<div id="esp-canal" style="display:none">';
+  h += '<div class="stats-grid" style="margin-bottom:16px">';
+  h += '<div class="stat-card"><div class="stat-label">Canal</div><div class="stat-val" id="ec-canal">\u2014</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Posts/jour</div><div class="stat-val" id="ec-posts">~8</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Auto-post</div><div class="stat-val" id="ec-auto">\u2014</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Templates</div><div class="stat-val" id="ec-tpl">0</div></div>';
+  h += '</div>';
+  h += '<div class="card"><h3>\u23f0 Planning</h3><div id="ec-planning" style="margin-top:10px"><p class="c-muted">Chargement...</p></div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udce8 Messages perso</h3><div id="ec-msgs" style="margin-top:10px"><p class="c-muted">Aucun message perso</p></div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udccb Commandes canal</h3><div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px">';
+  var cmdsCanal = ['/canal_ici','/poster','/horaires','/heure safe 09:00','/ajoutermsg 12:00 ...','/mesmessages'];
+  for (var i = 0; i < cmdsCanal.length; i++) h += '<code style="padding:6px 8px;background:rgba(255,255,255,0.04);border-radius:6px;font-size:11px">' + cmdsCanal[i] + '</code>';
   h += '</div></div>';
-
-  // === VIP SECTION ===
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udc51 Mon VIP</h3>';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">CANAL VIP</div></div>';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-auto-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">AUTO-POST VIP</div></div>';
   h += '</div>';
-  h += '<p style="font-size:13px;color:#7B8DB8;line-height:1.6;margin-top:8px">L\u2019IA analyse les matchs du jour et s\u00e9lectionne les 2 meilleurs pronos pour ton canal VIP.</p>';
+  
+  // === VIP TAB ===
+  h += '<div id="esp-vip" style="display:none">';
+  h += '<div class="stats-grid" style="margin-bottom:16px">';
+  h += '<div class="stat-card"><div class="stat-label">Canal VIP</div><div class="stat-val" id="ev-canal">\u2014</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Auto-post VIP</div><div class="stat-val" id="ev-auto">\u2014</div></div>';
   h += '</div>';
-
-
-
-
-  // Guide
-  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcd6 Guide</h3><div style="margin-top:12px">';
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">1</div><div><b>Lie ton canal</b><br><span style="font-size:13px;color:#888">Ajoute le bot comme admin, tape /canal_ici</span></div></div>';
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">2</div><div><b>Active l\u2019auto-post</b><br><span style="font-size:13px;color:#888">Pronos post\u00e9s automatiquement</span></div></div>';
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">3</div><div><b>Personnalise</b><br><span style="font-size:13px;color:#888">Templates perso et /generer</span></div></div>';
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#4F8EFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">4</div><div><b>Lance ton VIP</b><br><span style="font-size:13px;color:#888">Canal priv\u00e9 + /vip_ici + 2 pronos IA/jour</span></div></div>';
-  h += '<div style="display:flex;gap:14px;padding:14px 0"><div style="width:28px;height:28px;border-radius:50%;background:#00D4AA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">5</div><div><b>Bot VIP</b><br><span style="font-size:13px;color:#888">D\u00e9p\u00f4t 20\u20ac + bonus, v\u00e9rification, acc\u00e8s auto</span></div></div>';
+  h += '<div class="card"><h3>\ud83e\udde0 IA Pronos VIP</h3><p class="c-muted" style="margin-top:8px">L\u2019IA analyse les matchs du jour et s\u00e9lectionne les 2 meilleurs pronos pour ton canal VIP. Elle \u00e9value la ligue, l\u2019horaire et les confrontations.</p></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udccb Setup VIP</h3><div style="margin-top:10px">';
+  h += '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0">1</div><div style="font-size:13px">Cr\u00e9e un canal Telegram <b>priv\u00e9</b></div></div>';
+  h += '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0">2</div><div style="font-size:13px">Ajoute le bot comme <b>admin</b></div></div>';
+  h += '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0">3</div><div style="font-size:13px">Tape <code>/vip_ici</code> dans le canal</div></div>';
+  h += '<div style="display:flex;gap:12px;padding:10px 0"><div style="width:24px;height:24px;border-radius:50%;background:#8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#fff;flex-shrink:0">4</div><div style="font-size:13px">Tape <code>/vip_on</code> pour activer</div></div>';
   h += '</div></div>';
-
-  // VIP
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udc51 Mon VIP</h3>';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-st">\u2014</div><div style="font-size:11px;color:#666;margin-top:4px">CANAL VIP</div></div>';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-ap">\u2014</div><div style="font-size:11px;color:#666;margin-top:4px">AUTO-POST</div></div>';
-  h += '</div>';
-  h += '<p style="font-size:13px;color:#888;line-height:1.6">L\u2019IA analyse les matchs et s\u00e9lectionne 2 pronos VIP/jour.</p>';
-  h += '<button onclick="demanderBotVIP()" class="btn-primary" style="margin-top:12px;background:#8b5cf6">\ud83e\udd16 Demander un bot VIP</button>';
-  h += '</div>';
-
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83e\udd16 Bot VIP</h3><p class="c-muted" style="margin:8px 0 14px">Bot personnalis\u00e9 pour g\u00e9rer l\u2019acc\u00e8s VIP de tes abonn\u00e9s.</p>';
+  h += '<button onclick="demanderBotVIP()" class="btn-primary" style="background:#8b5cf6">Demander un bot VIP</button></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udccb Commandes VIP</h3><div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px">';
+  var cmdsVip = ['/monvip','/vip_ici','/vip_on','/vip_off','/vip_heure 14:00','/vip_now'];
+  for (var j = 0; j < cmdsVip.length; j++) h += '<code style="padding:6px 8px;background:rgba(255,255,255,0.04);border-radius:6px;font-size:11px">' + cmdsVip[j] + '</code>';
   h += '</div></div>';
+  h += '</div>';
+  
+  // === OUTILS TAB ===
+  h += '<div id="esp-outils" style="display:none">';
+  h += '<div class="card"><h3>\u270f\ufe0f Templates</h3><div id="eo-tpl" style="margin-top:10px"><p class="c-muted">Chargement...</p></div>';
+  h += '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px">';
+  var cmdsTpl = ['/template safe ...','/generer safe','/mestemplates'];
+  for (var k = 0; k < cmdsTpl.length; k++) h += '<code style="padding:6px 8px;background:rgba(255,255,255,0.04);border-radius:6px;font-size:11px">' + cmdsTpl[k] + '</code>';
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udd17 Liens</h3>';
+  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:10px;text-decoration:none">Ouvrir Prono Manager</a></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>\ud83d\udccb Toutes les commandes</h3><div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px">';
+  var cmdsAll = ['/start','/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/mesmessages','/mestemplates','/monvip','/vip_now','/analyse'];
+  for (var l = 0; l < cmdsAll.length; l++) h += '<code style="padding:6px 8px;background:rgba(255,255,255,0.04);border-radius:6px;font-size:11px">' + cmdsAll[l] + '</code>';
+  h += '</div></div>';
+  h += '</div>';
 
   return h;
-};
+}
+function espTab(name) {
+  var tabs = ['apercu','canal','vip','outils'];
+  for (var i = 0; i < tabs.length; i++) {
+    var el = document.getElementById('esp-' + tabs[i]);
+    var btn = document.getElementById('et-' + tabs[i]);
+    if (el) el.style.display = tabs[i] === name ? 'block' : 'none';
+    if (btn) { btn.style.background = tabs[i] === name ? 'var(--accent,#FF6B9D)' : 'rgba(255,255,255,0.05)'; btn.style.color = tabs[i] === name ? '#fff' : '#888'; }
+  }
+}
 function demanderBotVIP() {
   var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
   if (!botName) return;
