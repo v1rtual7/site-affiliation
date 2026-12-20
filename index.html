@@ -1375,70 +1375,11 @@ PAGES.espace = function() {
   h += '<div class="card" style="margin-top:16px"><h3>\ud83d\ude80 Actions</h3>';
   h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">';
   h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
-  h += '<button onclick="demanderBotVIP()" class="btn-primary" style="background:#8b5cf6">\ud83e\udd16 Demander un bot VIP</button>';
   h += '</div>';
   h += '<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
-  var cmds = ['/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/monvip','/vip_now'];
+  var cmds = ['/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/simulation','/analyse'];
   for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
   h += '</div></div>';
-
-  // === GUIDE COMPLET ===
-  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcd6 Guide complet</h3>';
-  h += '<div style="margin-top:12px">';
-  
-  // Step 1
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)">';
-  h += '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#FF6B9D,#FF4575);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">1</div>';
-  h += '<div><b style="color:#fff">Lie ton canal Telegram</b><br><span style="font-size:13px;color:#7B8DB8">Cr\u00e9e un canal, ajoute le bot @pronomanager_bot comme admin, puis tape <code>/canal_ici</code> dans le canal.</span></div></div>';
-  
-  // Step 2
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)">';
-  h += '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#FF6B9D,#FF4575);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">2</div>';
-  h += '<div><b style="color:#fff">Active l\u2019auto-post</b><br><span style="font-size:13px;color:#7B8DB8">Dans la mini-app ou avec les commandes, active la publication automatique. Les pronos se postent tout seuls.</span></div></div>';
-  
-  // Step 3
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)">';
-  h += '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#FF6B9D,#FF4575);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">3</div>';
-  h += '<div><b style="color:#fff">Personnalise tes templates</b><br><span style="font-size:13px;color:#7B8DB8">Modifie le style des pronos avec tes propres templates, ou g\u00e9n\u00e8re-en par l\u2019IA avec <code>/generer</code>.</span></div></div>';
-  
-  // Step 4
-  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)">';
-  h += '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4F8EFF,#3B7AFF);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">4</div>';
-  h += '<div><b style="color:#fff">Lance ton canal VIP</b><br><span style="font-size:13px;color:#7B8DB8">Cr\u00e9e un canal priv\u00e9, ajoute le bot, tape <code>/vip_ici</code>. Active l\u2019auto-post VIP pour recevoir 2 pronos analys\u00e9s par l\u2019IA chaque jour.</span></div></div>';
-  
-  // Step 5
-  h += '<div style="display:flex;gap:14px;padding:14px 0">';
-  h += '<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#00D4AA,#00B894);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">5</div>';
-  h += '<div><b style="color:#fff">Bot VIP pour tes abonn\u00e9s</b><br><span style="font-size:13px;color:#7B8DB8">Demande un bot VIP personnalis\u00e9. Tes abonn\u00e9s d\u00e9posent 20\u20ac + bonus via ton lien Celsius, envoient la preuve, tu v\u00e9rifies, et ils re\u00e7oivent l\u2019acc\u00e8s VIP automatiquement.</span></div></div>';
-  
-  h += '</div></div>';
-
-  // === VIP SECTION ===
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udc51 Mon VIP</h3>';
-  h += '<div id="vip-section" style="margin-top:12px">';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">CANAL VIP</div></div>';
-  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-auto-status">\u2014</div><div style="font-size:11px;color:#5A6E96;margin-top:4px">AUTO-POST VIP</div></div>';
-  h += '</div>';
-  h += '<p style="font-size:13px;color:#7B8DB8;line-height:1.6">L\u2019IA analyse les matchs du jour et s\u00e9lectionne les 2 meilleurs pronos pour ton canal VIP. Elle \u00e9value la ligue, l\u2019horaire et les confrontations pour maximiser le taux de r\u00e9ussite.</p>';
-  h += '</div></div>';
-
-  return h;
-};
-function demanderBotVIP() {
-  var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
-  if (!botName) return;
-  var key = sessionStorage.getItem('ic_key') || localStorage.getItem('ic_key');
-  if (!key) { alert('Connecte-toi d\'abord avec ta clé.'); return; }
-  fetch(API + '/prono-data/vip-request', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ key: key, botName: botName })
-  }).then(function(r) { return r.json(); }).then(function(d) {
-    if (d.ok) alert('\u2705 Demande envoyée ! On te contacte bientôt pour configurer ton bot VIP.');
-    else alert('\u274c Erreur : ' + (d.erreur || 'Réessaie plus tard'));
-  }).catch(function() { alert('\u274c Erreur réseau'); });
-}
 
 AFTER.espace = function() {
   var s = S.session || {};
@@ -1488,11 +1429,7 @@ AFTER.espace = function() {
       gh += '</div>';
       gv.innerHTML = gh;
     }
-  
-    // VIP status
-    if (document.getElementById('vip-status')) document.getElementById('vip-status').textContent = d.vipChannelId ? '\u2705' : '\u274c';
-    if (document.getElementById('vip-auto-status')) document.getElementById('vip-auto-status').textContent = d.vipAutoMode ? '\u2705' : '\u274c';
-}).catch(function(e) {
+  }).catch(function(e) {
     var ms = document.getElementById('main-stats');
     if (ms) ms.innerHTML = '<div class="stat-card" style="grid-column:1/-1"><div class="stat-label">Bot</div><div class="stat-val c-muted" style="font-size:14px">Configure ton canal via le bot pour voir tes stats</div></div>';
   });
@@ -1537,6 +1474,22 @@ AFTER.espace = function() {
 
   return h;
 };
+function demanderBotVIP() {
+  var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
+  if (!botName) return;
+  var key = sessionStorage.getItem('ic_key') || localStorage.getItem('ic_key');
+  if (!key) { alert('Connecte-toi d\'abord avec ta clé.'); return; }
+  fetch(API + '/prono-data/vip-request', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key: key, botName: botName })
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.ok) alert('\u2705 Demande envoyée ! On te contacte bientôt pour configurer ton bot VIP.');
+    else alert('\u274c Erreur : ' + (d.erreur || 'Réessaie plus tard'));
+  }).catch(function() { alert('\u274c Erreur réseau'); });
+}
+
+
 
 
 
