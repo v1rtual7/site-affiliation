@@ -2079,6 +2079,53 @@ PAGES['admin-identites'] = () => {
 AFTER['admin-identites'] = () => {
   const z=$('idp-zone'); if(!z) return;
   z.ondragover=e=>{e.preventDefault();z.classList.add('on')}; z.ondragleave=()=>z.classList.remove('on');
+
+// === DASHBOARD PRONOSTIQUEUR ===
+PAGES['espace'] = function() {
+  var s = S.session || {};
+  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">Bienvenue ' + (s.name || 'pronostiqueur') + ' !</p></div>';
+  h += '<div class="stats-grid">';
+  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:14px">' + (s.key || '?') + '</div></div>';
+  h += '</div>';
+  h += '<div class="card" style="margin-top:24px">';
+  h += '<h3>\ud83e\udd16 Prono Manager Bot</h3>';
+  h += '<p class="sub">Le bot g\u00e8re automatiquement ton canal Telegram : pronos, messages, r\u00e9sultats.</p>';
+  h += '<div style="display:flex;gap:12px;margin-top:16px">';
+  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:16px">';
+  h += '<h3>\ud83d\udcda Comment \u00e7a marche</h3>';
+  h += '<div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">';
+  var steps = [    ['1. Ouvre le bot','Clique sur le bouton ci-dessus pour ouvrir @pronomanager_bot sur Telegram'],    ['2. Entre ta cl\u00e9','Tape /start ' + (s.key || 'IC-PRO-XXXXXX') + ' dans le bot'],    ['3. Choisis ta langue et ton sport','Le bot te guide \u00e9tape par \u00e9tape'],    ['4. Connecte ton canal','Cr\u00e9e un canal Telegram et ajoute le bot comme admin'],    ['5. Active le mode auto','Le bot poste automatiquement tes pronos aux bonnes heures'],    ['6. Personnalise tes horaires','Tape /horaires dans le bot pour voir et changer tes heures de posting']  ];
+  for (var i = 0; i < steps.length; i++) {
+    h += '<div style="padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid var(--accent)">';
+    h += '<strong>' + steps[i][0] + '</strong><br><span class="c-muted">' + steps[i][1] + '</span></div>';
+  }
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:16px">';
+  h += '<h3>\u2699\ufe0f Commandes du bot</h3>';
+  h += '<div style="margin-top:12px;font-family:monospace;font-size:13px;line-height:2">';
+  var cmds = ['/start - Ouvrir le bot','/poster - Poster un prono maintenant','/plan - Voir le planning du jour','/horaires - Voir/changer tes heures','/heure safe 09:00 - Changer une heure','/simulation - Tester une journ\u00e9e compl\u00e8te','/analyse - Analyser ton canal','/aide - Toutes les commandes'];
+  for (var j = 0; j < cmds.length; j++) h += cmds[j] + '<br>';
+  h += '</div></div>';
+  h += '<div id="prono-live" style="margin-top:16px"></div>';
+  return h;
+};
+AFTER['espace'] = function() {
+  var s = S.session || {};
+  var el = document.getElementById('prono-live');
+  if (!el) return;
+  el.innerHTML = '<div class="card"><p class="c-muted">Chargement des donn\u00e9es...</p></div>';
+  fetch(API + '/prono-data/status').then(function(r){return r.json();}).then(function(d) {
+    var card = '<div class="card"><h3>\ud83d\udcca Statistiques</h3>';
+    card += '<div class="stats-grid" style="margin-top:12px">';
+    card += '<div class="stat-card"><div class="stat-label">Pronostiqueurs actifs</div><div class="stat-val">' + (d.users || 0) + '</div></div>';
+    if (d.lastRadar) card += '<div class="stat-card"><div class="stat-label">Derniers matchs</div><div class="stat-val" style="font-size:12px">' + d.lastRadar.substring(0,10) + '</div></div>';
+    card += '</div></div>';
+    el.innerHTML = card;
+  }).catch(function() { el.innerHTML = ''; });
+};
   z.ondrop=e=>{e.preventDefault();z.classList.remove('on');ajouterPdp(e.dataTransfer.files)};
 };
 document.addEventListener('paste',e=>{
