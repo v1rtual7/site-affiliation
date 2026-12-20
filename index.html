@@ -920,7 +920,7 @@ AFTER.accueil = () => {
   const essai=/[?&]essai3d/.test(location.search);
   import('./accueil3d.js').then(m=>{
     if(S.l3jeton!==jeton||!document.body.contains(cv)) return;
-    const leger=window.innerWidth<820||(navigator.hardwareConcurrency||8)<4||/[?&]leger/.test(location.search);
+    const leger=/[?&]leger/.test(location.search)||(!essai&&(window.innerWidth<820||(navigator.hardwareConcurrency||8)<4));
     L3=m.monter(cv,{leger,essai,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,u:()=>S.l3u,pret:()=>racine.classList.add('pret')});
     if(essai){racine.classList.add('pret');window.__l3=L3}
   }).catch(()=>racine.classList.add('sans3d'));
