@@ -1472,8 +1472,11 @@ AFTER.espace = function() {
   for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
   h += '</div></div>';
 
-  return h;
-};
+
+
+
+
+/* ------
 function demanderBotVIP() {
   var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
   if (!botName) return;
@@ -1488,12 +1491,7 @@ function demanderBotVIP() {
     else alert('\u274c Erreur : ' + (d.erreur || 'Réessaie plus tard'));
   }).catch(function() { alert('\u274c Erreur réseau'); });
 }
-
-
-
-
-
-/* ---------- Admin : QG (carte des mondes) ---------- */
+---- Admin : QG (carte des mondes) ---------- */
 const WORLDS = [
   {id:'bot',   name:'Station Relais', sub:'Bot Telegram',            hue:'#38BDF8', x:18, y:30},
   {id:'dem',   name:'Caserne',        sub:'Démarcheurs & clés',      hue:'#818CF8', x:44, y:18},
