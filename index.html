@@ -1349,20 +1349,85 @@ async function toggleKey(k){
 /* ---------- Pronostiqueur / Agence ---------- */
 PAGES.espace = function() {
   var s = S.session || {};
-  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">Bienvenue ' + (s.name || '') + ' !</p></div>';
-  h += '<div class="stats-grid"><div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:14px">' + (s.key || '') + '</div></div></div>';
-  h += '<div class="card" style="margin-top:24px"><h3>\ud83e\udd16 Prono Manager Bot</h3>';
-  h += '<p class="sub">Le bot g\u00e8re automatiquement ton canal Telegram : pronos, messages, r\u00e9sultats.</p>';
-  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary" style="display:inline-block;margin-top:16px">Ouvrir le bot</a></div>';
-  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcda D\u00e9marrage rapide</h3><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">';
-  var steps = [['1. Ouvre le bot','@pronomanager_bot sur Telegram'],['2. Entre ta cl\u00e9','/start ' + (s.key || 'IC-PRO-XXX')],['3. Configure','Langue, sport et canal Telegram'],['4. Mode auto','Le bot poste tes pronos automatiquement'],['5. Horaires','/horaires pour personnaliser tes heures']];
-  for (var i = 0; i < steps.length; i++) h += '<div style="padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid var(--accent)"><strong>' + steps[i][0] + '</strong><br><span class="c-muted">' + steps[i][1] + '</span></div>';
+  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">' + (s.name || '') + '</p></div>';
+
+  // Stats cards
+  h += '<div class="stats-grid">';
+  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:13px">' + (s.key || '') + '</div></div>';
+  h += '</div>';
+
+  // Canal Telegram stats (loaded async)
+  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcca Stats Canal Telegram</h3>';
+  h += '<div id="canal-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Activit\u00e9 du bot
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83e\udd16 Activit\u00e9 Bot</h3>';
+  h += '<div id="bot-stats" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Templates perso
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83c\udfa8 Mes templates</h3>';
+  h += '<div id="templates-info" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Messages auto custom
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udcac Messages automatiques</h3>';
+  h += '<div id="custom-msgs" style="margin-top:12px"><p class="c-muted">Chargement...</p></div></div>';
+
+  // Prono Manager Bot link
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\ude80 Prono Manager</h3>';
+  h += '<p class="sub">G\u00e8re tout depuis le bot Telegram.</p>';
+  h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">';
+  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
   h += '</div></div>';
-  h += '<div class="card" style="margin-top:16px"><h3>\u2699\ufe0f Commandes du bot</h3>';
-  h += '<div style="margin-top:12px;font-family:monospace;font-size:13px;line-height:2">/start - Ouvrir le bot<br>/poster - Poster un prono<br>/plan - Planning du jour<br>/horaires - Voir tes heures<br>/heure safe 09:00 - Changer une heure<br>/simulation - Tester une journ\u00e9e<br>/analyse - Analyser ton canal<br>/aide - Toutes les commandes</div></div>';
+
+  // Commandes rapides
+  h += '<div class="card" style="margin-top:16px"><h3>\u2699\ufe0f Commandes rapides</h3>';
+  h += '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">';
+  var cmds = ['/poster','/plan','/horaires','/heure','/template','/mestemplates','/ajoutermsg','/mesmessages','/simulation','/analyse'];
+  for (var i = 0; i < cmds.length; i++) h += '<code style="padding:6px 10px;background:rgba(255,255,255,0.05);border-radius:6px">' + cmds[i] + '</code>';
+  h += '</div></div>';
+
   return h;
 };
+AFTER.espace = function() {
+  // Load canal stats
+  fetch(API + '/prono-data/status').then(function(r){return r.json();}).then(function(d) {
+    var el = document.getElementById('canal-stats');
+    if (!el) return;
+    el.innerHTML = '<div class="stats-grid">' +
+      '<div class="stat-card"><div class="stat-label">Pronostiqueurs actifs</div><div class="stat-val">' + (d.users || 0) + '</div></div>' +
+      (d.lastRadar ? '<div class="stat-card"><div class="stat-label">Derniers matchs</div><div class="stat-val" style="font-size:12px">' + d.lastRadar.substring(0,16).replace('T',' ') + '</div></div>' : '') +
+      '</div>';
+  }).catch(function() { var el = document.getElementById('canal-stats'); if (el) el.innerHTML = '<p class="c-muted">Pas de donn\u00e9es</p>'; });
+
+  // Load bot activity
+  var botEl = document.getElementById('bot-stats');
+  if (botEl) {
+    fetch(API + '/api/prono/status').then(function(r){return r.json();}).then(function(d) {
+      botEl.innerHTML = '<div class="stats-grid">' +
+        '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + (d.autoUsers > 0 ? '\ud83d\udfe2 Auto' : '\ud83d\udd34 Manuel') + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Utilisateurs auto</div><div class="stat-val">' + (d.autoUsers || 0) + '</div></div>' +
+        '</div>';
+    }).catch(function() { botEl.innerHTML = '<p class="c-muted">Bot hors ligne</p>'; });
+  }
+
+  // Templates info
+  var tplEl = document.getElementById('templates-info');
+  if (tplEl) {
+    tplEl.innerHTML = '<p>Ajoute tes templates perso depuis le bot :</p>' +
+      '<code style="display:block;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-top:8px;font-size:13px">/template safe Mon texte avec {equipe1} vs {equipe2} @ {cote}</code>' +
+      '<p class="c-muted" style="margin-top:8px">Variables : {equipe1} {equipe2} {cote} {competition} {heure} {pari}</p>';
+  }
+
+  // Custom messages info
+  var msgEl = document.getElementById('custom-msgs');
+  if (msgEl) {
+    msgEl.innerHTML = '<p>Ajoute des messages auto personnalis\u00e9s :</p>' +
+      '<code style="display:block;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-top:8px;font-size:13px">/ajoutermsg 09:00 Salut la team, les pronos arrivent !</code>' +
+      '<p class="c-muted" style="margin-top:8px">Le message sera envoy\u00e9 dans ton canal tous les jours \u00e0 cette heure.</p>';
+  }
+};
+
 
 /* ---------- Admin : QG (carte des mondes) ---------- */
 const WORLDS = [
