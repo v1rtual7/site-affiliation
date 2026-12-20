@@ -1383,6 +1383,21 @@ PAGES.espace = function() {
 
   return h;
 };
+function demanderBotVIP() {
+  var botName = prompt('Quel nom pour ton bot VIP ? (ex: EagleVIP)');
+  if (!botName) return;
+  var key = sessionStorage.getItem('ic_key') || localStorage.getItem('ic_key');
+  if (!key) { alert('Connecte-toi d\'abord avec ta clé.'); return; }
+  fetch(API + '/prono-data/vip-request', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key: key, botName: botName })
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.ok) alert('\u2705 Demande envoyée ! On te contacte bientôt pour configurer ton bot VIP.');
+    else alert('\u274c Erreur : ' + (d.erreur || 'Réessaie plus tard'));
+  }).catch(function() { alert('\u274c Erreur réseau'); });
+}
+
 AFTER.espace = function() {
   var s = S.session || {};
   var key = s.key || '';
