@@ -1501,6 +1501,27 @@ AFTER.espace = function() {
   h += '</div>';
 
 
+
+
+  // Guide
+  h += '<div class="card" style="margin-top:20px"><h3>\ud83d\udcd6 Guide</h3><div style="margin-top:12px">';
+  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">1</div><div><b>Lie ton canal</b><br><span style="font-size:13px;color:#888">Ajoute le bot comme admin, tape /canal_ici</span></div></div>';
+  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">2</div><div><b>Active l\u2019auto-post</b><br><span style="font-size:13px;color:#888">Pronos post\u00e9s automatiquement</span></div></div>';
+  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#FF6B9D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">3</div><div><b>Personnalise</b><br><span style="font-size:13px;color:#888">Templates perso et /generer</span></div></div>';
+  h += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="width:28px;height:28px;border-radius:50%;background:#4F8EFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">4</div><div><b>Lance ton VIP</b><br><span style="font-size:13px;color:#888">Canal priv\u00e9 + /vip_ici + 2 pronos IA/jour</span></div></div>';
+  h += '<div style="display:flex;gap:14px;padding:14px 0"><div style="width:28px;height:28px;border-radius:50%;background:#00D4AA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#fff">5</div><div><b>Bot VIP</b><br><span style="font-size:13px;color:#888">D\u00e9p\u00f4t 20\u20ac + bonus, v\u00e9rification, acc\u00e8s auto</span></div></div>';
+  h += '</div></div>';
+
+  // VIP
+  h += '<div class="card" style="margin-top:16px"><h3>\ud83d\udc51 Mon VIP</h3>';
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">';
+  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-st">\u2014</div><div style="font-size:11px;color:#666;margin-top:4px">CANAL VIP</div></div>';
+  h += '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:700" id="vip-ap">\u2014</div><div style="font-size:11px;color:#666;margin-top:4px">AUTO-POST</div></div>';
+  h += '</div>';
+  h += '<p style="font-size:13px;color:#888;line-height:1.6">L\u2019IA analyse les matchs et s\u00e9lectionne 2 pronos VIP/jour.</p>';
+  h += '<button onclick="demanderBotVIP()" class="btn-primary" style="margin-top:12px;background:#8b5cf6">\ud83e\udd16 Demander un bot VIP</button>';
+  h += '</div>';
+
   h += '</div></div>';
 
   return h;
