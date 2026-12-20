@@ -1347,21 +1347,33 @@ async function toggleKey(k){
 }
 
 /* ---------- Pronostiqueur / Agence ---------- */
-PAGES.espace = () => {
-  const r=role(), lab=ROLE_LABEL[r];
-  const plan=PLANS.find(p=>p.id===r);
-  const etapes = r==='agence'
-    ? [['Ton accès est actif','Tu fais partie d\'Affiliation en tant qu\'agence.'],['On cale ton lancement','L\'équipe te contacte sur Telegram pour démarrer ton agence.'],['Tu recrutes et tu encaisses','Tes démarcheurs signent des influenceurs, tu touches sur chaque joueur.']]
-    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Tu reçois ton lien','L\'équipe t\'envoie ton lien Celsius sur Telegram.'],['Tu partages, tu es payé','Chaque joueur de ta communauté qui dépose te rapporte, chaque mois.']];
-  return `<div class="wrap narrow" style="max-width:820px">
-  <div class="page-h"><div><div class="eyebrow">Espace ${esc(lab.toLowerCase())}</div><h1>Salut ${esc(S.session.name)}</h1><p>Voici où tu en es, et la suite.</p></div></div>
-  <div class="card">${etapes.map((e,i)=>`<div class="row" style="gap:14px;padding:12px 0;align-items:flex-start;${i?'border-top:1px solid var(--border)':''}"><span class="badge ${i===0?'b-on':'b-gold'}" style="min-width:26px;text-align:center">${i===0?'✓':i+1}</span><div><div style="font-weight:600;font-size:14px">${esc(e[0])}</div><div class="c-muted" style="font-size:13px;margin-top:2px">${esc(e[1])}</div></div></div>`).join('')}</div>
-  <div class="card" style="margin-top:14px;border-color:rgba(251,191,36,0.25);background:rgba(251,191,36,0.05)"><div class="eyebrow">À faire maintenant</div><h3 style="margin:6px 0 4px">Écris à l'équipe sur Telegram</h3><p class="c-muted" style="font-size:14px;margin:0 0 14px">Dis-nous que ton accès est actif : on t'envoie la suite.</p><a class="btn btn-gold btn-sm" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Écrire à @ZakPartner</a></div>
-  <div class="section-t">Ta formation (bientôt en ligne)</div>
-  <div class="grid g2">${plan.items.map(i=>`<div class="list-item" style="margin-top:0"><div><div class="li-t" style="font-size:13px">${esc(i[0])}</div></div></div>`).join('')}</div>
-  <p class="note">Tu seras prévenu sur Telegram dès qu'elle est disponible.</p>
-  </div>`;
-};
+PAGES.espace = function() {
+  var s = S.session || {};
+  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">Bienvenue ' + (s.name || '') + ' !</p></div>';
+  h += '<div class="stats-grid">';
+  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
+  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:14px">' + (s.key || '') + '</div></div>';
+  h += '</div>';
+  h += '<div class="card" style="margin-top:24px">';
+  h += '<h3>\ud83e\udd16 Prono Manager Bot</h3>';
+  h += '<p class="sub">Le bot g\u00e8re automatiquement ton canal Telegram : pronos du jour, messages d\'engagement, r\u00e9sultats.</p>';
+  h += '<div style="display:flex;gap:12px;margin-top:16px">';
+  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:16px">';
+  h += '<h3>\ud83d\udcda Comment \u00e7a marche</h3>';
+  h += '<div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">';
+  var steps = [['1. Ouvre le bot','Clique sur le bouton ci-dessus pour ouvrir @pronomanager_bot'],['2. Entre ta cl\u00e9','Tape /start ' + (s.key || 'IC-PRO-XXXXXX') + ' dans le bot'],['3. Configure','Choisis ta langue, ton sport et connecte ton canal Telegram'],['4. Active le mode auto','Le bot poste automatiquement tes pronos aux bonnes heures'],['5. Personnalise','Tape /horaires pour voir et changer tes heures de posting']];
+  for (var i = 0; i < steps.length; i++) h += '<div style="padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid var(--accent)"><strong>' + steps[i][0] + '</strong><br><span class="c-muted">' + steps[i][1] + '</span></div>';
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:16px">';
+  h += '<h3>\u2699\ufe0f Commandes du bot</h3>';
+  h += '<div style="margin-top:12px;font-family:monospace;font-size:13px;line-height:2">';
+  h += '/start - Ouvrir le bot<br>/poster - Poster un prono<br>/plan - Planning du jour<br>/horaires - Voir tes heures<br>/heure safe 09:00 - Changer une heure<br>/simulation - Tester une journ\u00e9e<br>/analyse - Analyser ton canal<br>/aide - Toutes les commandes';
+  h += '</div></div>';
+  h += '<div id="prono-live" style="margin-top:16px"></div>';
+  return h;
+};;
 
 /* ---------- Admin : QG (carte des mondes) ---------- */
 const WORLDS = [
@@ -2073,40 +2085,7 @@ PAGES['admin-identites'] = () => {
   <div class="section-t">Liste des pseudos (${I.pseudos.length})</div>
   <div class="card"><p class="c-muted" style="font-size:13px;margin:0 0 10px">Un pseudo par ligne. Les pseudos déjà pris restent à leur démarcheur même si tu les retires de la liste.</p>
   <textarea class="inp" id="idps-txt" data-libre rows="10" style="font-family:inherit;resize:vertical">${esc(I.pseudos.join('\n'))}</textarea>
-  <div class="row" style="gap:8px;margin-top:10px"><button class="btn btn-gold btn-sm" onclick="sauverPseudos()">Enregistrer la liste</button></div></div>
-  </div>`;
-};
-AFTER['admin-identites'] = () => {
-  const z=$('idp-zone'); if(!z) return;
-  z.ondragover=e=>{e.preventDefault();z.classList.add('on')}; z.ondragleave=()=>z.classList.remove('on');
-
-// === DASHBOARD PRONOSTIQUEUR ===
-PAGES['espace'] = function() {
-  var s = S.session || {};
-  var h = '<div class="page-header"><h2>Mon espace</h2><p class="sub">Bienvenue ' + (s.name || 'pronostiqueur') + ' !</p></div>';
-  h += '<div class="stats-grid">';
-  h += '<div class="stat-card"><div class="stat-label">Statut</div><div class="stat-val" style="color:var(--ok)">Actif</div></div>';
-  h += '<div class="stat-card"><div class="stat-label">Cl\u00e9</div><div class="stat-val" style="font-size:14px">' + (s.key || '?') + '</div></div>';
-  h += '</div>';
-  h += '<div class="card" style="margin-top:24px">';
-  h += '<h3>\ud83e\udd16 Prono Manager Bot</h3>';
-  h += '<p class="sub">Le bot g\u00e8re automatiquement ton canal Telegram : pronos, messages, r\u00e9sultats.</p>';
-  h += '<div style="display:flex;gap:12px;margin-top:16px">';
-  h += '<a href="https://t.me/pronomanager_bot" target="_blank" class="btn-primary">Ouvrir le bot</a>';
-  h += '</div></div>';
-  h += '<div class="card" style="margin-top:16px">';
-  h += '<h3>\ud83d\udcda Comment \u00e7a marche</h3>';
-  h += '<div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">';
-  var steps = [    ['1. Ouvre le bot','Clique sur le bouton ci-dessus pour ouvrir @pronomanager_bot sur Telegram'],    ['2. Entre ta cl\u00e9','Tape /start ' + (s.key || 'IC-PRO-XXXXXX') + ' dans le bot'],    ['3. Choisis ta langue et ton sport','Le bot te guide \u00e9tape par \u00e9tape'],    ['4. Connecte ton canal','Cr\u00e9e un canal Telegram et ajoute le bot comme admin'],    ['5. Active le mode auto','Le bot poste automatiquement tes pronos aux bonnes heures'],    ['6. Personnalise tes horaires','Tape /horaires dans le bot pour voir et changer tes heures de posting']  ];
-  for (var i = 0; i < steps.length; i++) {
-    h += '<div style="padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid var(--accent)">';
-    h += '<strong>' + steps[i][0] + '</strong><br><span class="c-muted">' + steps[i][1] + '</span></div>';
-  }
-  h += '</div></div>';
-  h += '<div class="card" style="margin-top:16px">';
-  h += '<h3>\u2699\ufe0f Commandes du bot</h3>';
-  h += '<div style="margin-top:12px;font-family:monospace;font-size:13px;line-height:2">';
-  var cmds = ['/start - Ouvrir le bot','/poster - Poster un prono maintenant','/plan - Voir le planning du jour','/horaires - Voir/changer tes heures','/heure safe 09:00 - Changer une heure','/simulation - Tester une journ\u00e9e compl\u00e8te','/analyse - Analyser ton canal','/aide - Toutes les commandes'];
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn btn-gold btn-sm" onclcanal','/aide - Toutes les commandes'];
   for (var j = 0; j < cmds.length; j++) h += cmds[j] + '<br>';
   h += '</div></div>';
   h += '<div id="prono-live" style="margin-top:16px"></div>';
