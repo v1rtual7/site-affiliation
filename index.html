@@ -61,6 +61,30 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 @media (prefers-reduced-motion:reduce){.mm-attente i{animation:none}}
 
 /* ---------- Studio (onglet Vidéos) ---------- */
+.st-pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.st-acc-t{font-size:13px;font-weight:600;margin:4px 0 8px}
+.st-accs{display:grid;gap:8px;margin-bottom:16px}
+.st-acc{all:unset;cursor:pointer;display:block;padding:11px 13px;border:1px solid var(--border);border-radius:10px;font-size:13px;line-height:1.5;color:var(--muted);background:rgba(255,255,255,.02)}
+.st-acc b{display:block;font-size:11px;color:var(--text,#fff);margin-bottom:2px;font-weight:600}
+.st-acc:hover{border-color:rgba(255,255,255,.25)}
+.st-acc.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);color:#fff}
+.st-acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.st-script-g{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:560px){.st-script-g{grid-template-columns:1fr}.st-script-g>div:first-child{max-width:170px;margin:0 auto}}
+.st-ap{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:radial-gradient(120% 70% at 50% 40%,color-mix(in srgb,var(--c) 30%,#0b0b0e) 0%,#08080a 70%);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.st-ap-logo{position:absolute;top:9%;width:26%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.st-ap-logo img{width:100%;height:100%;object-fit:cover}
+.st-ap-n{font:italic 900 64px/1 'Barlow Condensed','Space Grotesk',sans-serif;letter-spacing:-1px}
+.st-ap-r{font:700 7px/1 Inter,sans-serif;letter-spacing:.18em;color:#fff;padding:5px 7px;transform:skewX(-12deg);margin-top:6px;text-transform:uppercase}
+.st-ap-e{position:absolute;top:30%;font:italic 900 18px/1 'Barlow Condensed','Space Grotesk',sans-serif;color:#e8e8ee}
+.st-ap-t{font:italic 900 24px/1.02 'Barlow Condensed','Space Grotesk',sans-serif;color:#fff;text-transform:uppercase;padding:0 4px}
+.st-ap-m{position:absolute;bottom:8%;font:600 7px/1.2 Inter,sans-serif;color:rgba(255,255,255,.75);letter-spacing:.06em}
+.st-blocs{font-size:13px;line-height:1.55;max-height:520px;overflow:auto;padding-right:4px}
+.st-bloc-t{font-size:11px;font-weight:600;color:var(--gold);margin:12px 0 4px}
+.st-bloc-t:first-child{margin-top:0}
+.st-ligne{padding:3px 0;color:#e9e9ee}
+.st-kw{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px}
+.st-kw i{font-style:normal;font-size:10px;font-weight:700;color:#111;padding:1px 5px;border-radius:3px}
 .st-grille{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.st-grille{grid-template-columns:1fr}}
 .st-bandeau{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.55;margin-bottom:16px}
@@ -1833,10 +1857,10 @@ PAGES.espace = () => role()==='agence' ? espaceEtapes() : espacePronostiqueur();
    gardées chiffrées côté serveur et jamais réaffichées. */
 const STUDIO={etat:null,charge:false,matchs:null,script:null,voix:null,erreur:'',occupe:'',logoApercu:null};
 try{STUDIO.logoApercu=sessionStorage.getItem('st_logo_'+((S.session||{}).key||''))}catch(e){}
-const NOMS_PALETTES={auto:'Une différente à chaque vidéo','mes-couleurs':'Mes couleurs',rouge:'Rouge',or:'Or',vert:'Vert',bleu:'Bleu',violet:'Violet',rose:'Rose',cyan:'Cyan',orange:'Orange'};
-const COUL_PALETTES={rouge:'#EC1C24',or:'#F5B301',vert:'#22C55E',bleu:'#3B82F6',violet:'#8B5CF6',rose:'#EC4899',cyan:'#06B6D4',orange:'#F97316'};
+const NOMS_PALETTES={auto:'Couleur du format','mes-couleurs':'Mes couleurs',rouge:'Rouge',violet:'Violet',orange:'Orange',turquoise:'Turquoise',citron:'Citron vert',or:'Or',vert:'Vert',rose:'Rose',bleu:'Bleu',cyan:'Cyan'};
+const COUL_PALETTES={rouge:'#EC1C24',violet:'#A85CFF',orange:'#FF8020',turquoise:'#18D6BE',citron:'#C4EC34',or:'#FFBC1C',vert:'#26E276',rose:'#FF3E6C',bleu:'#288CFF',cyan:'#00C8DC'};
 const NOMS_TONS={auto:'Mon style (attribué)',pose:'Posé',energique:'Énergique',analytique:'Analytique',humour:'Humour'};
-const NOMS_SCENES={accroche:'Accroche',duel:'Duel',point:'Point',vraifaux:'Vrai ou faux',pour:'Pour',contre:'Contre',avis:'Mon avis',fin:'Fin'};
+const NOMS_SCENES={hook:'Accroche',V:'Verdict',F:'Fin'};
 const NOMS_STATUTS={attente:'En attente',voix:'Voix en cours',montage:'Montage en cours',prete:'Prête',erreur:'Erreur'};
 async function studioAppel(chemin,corps){
   const r=await fetch(API+chemin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({cle:S.session.key},corps||{}))});
@@ -1862,12 +1886,16 @@ async function studioAction(nom,fn){
   try{await fn()}catch(e){STUDIO.erreur=e.message+(e.interdits&&e.interdits.length?'':'');toast(e.message)}
   STUDIO.occupe=''; studioRendre();
 }
-function studioEcrire(regen){
+function studioEcrire(regen,extra){
   const sel=$('st-match'); const m=STUDIO.matchs&&STUDIO.matchs.find(x=>x.id===(sel&&sel.value)); const f=($('st-format')||{}).value||'';
-  const match=m||(STUDIO.script&&regen?STUDIO.script.match:null);
+  const match=(extra&&STUDIO.script)?STUDIO.script.match:(m||(STUDIO.script&&regen?STUDIO.script.match:null));
   if(!match){toast('Choisis un match');return}
-  studioAction(regen?'regen':'script',async()=>{const j=await studioAppel('/studio/script',{match,format:f&&f!=='auto'?f:undefined,regenerer:!!regen});STUDIO.script=j.script});
+  const avis=($('st-avis')||{}).value||'auto', conf=+(($('st-conf')||{}).value||0);
+  const corps=Object.assign({match,format:f&&f!=='auto'?f:undefined,regenerer:!!regen,avis:avis!=='auto'?avis:undefined,confiance:avis!=='auto'&&conf?conf:undefined},extra||{});
+  if(extra&&STUDIO.script&&corps.format===undefined) corps.format=STUDIO.script.format;
+  studioAction(regen?'regen':(extra?'accroche':'script'),async()=>{const j=await studioAppel('/studio/script',corps);STUDIO.script=j.script});
 }
+function studioAccroche(i){ if(!STUDIO.script||STUDIO.script.accroche===i) return; studioEcrire(false,{accroche:i,avis:(STUDIO.script.choix||{}).avis!=='auto'?(STUDIO.script.choix||{}).avis:undefined,confiance:(STUDIO.script.choix||{}).confiance||undefined}) }
 function studioFabriquer(){ studioAction('fabriquer',async()=>{STUDIO.etat=Object.assign(STUDIO.etat,await studioAppel('/studio/fabriquer'));toast('Vidéo lancée : tu la recevras aussi sur Telegram');setTimeout(chargerStudio,4000)}) }
 function studioConnecter(){
   const c=($('st-cle')||{}).value||''; if(c.trim().length<20){toast('Colle ta clé API ElevenLabs');return}
@@ -1880,7 +1908,7 @@ function studioDeconnecter(){
 function studioLireReglages(){
   const v=(id)=>($(id)||{}).value, c=(id)=>!!($(id)||{}).checked;
   return {nomAffiche:v('st-nom'),pseudo:v('st-pseudo'),question:v('st-question'),bio:v('st-bio'),couleur1:v('st-c1'),couleur2:v('st-c2'),couleurMotsCles:v('st-c3'),
-    fond:v('st-fond'),palette:v('st-palette'),ton:v('st-ton'),duree:v('st-duree'),rythme:v('st-rythme'),sousTitres:v('st-soustitres'),sons:c('st-sons'),clips:c('st-clips'),
+    fond:v('st-fond'),palette:v('st-palette'),duree:v('st-duree'),rythme:v('st-rythme'),sousTitres:v('st-soustitres'),sons:c('st-sons'),clips:c('st-clips'),
     voixId:v('st-voix')||undefined,vitesse:v('st-vitesse'),formats:[...document.querySelectorAll('.st-fmt:checked')].map(x=>x.value)};
 }
 function studioSauver(){
@@ -1900,22 +1928,31 @@ function studioLogo(input){
   img.onerror=()=>toast('Image illisible'); img.src=u;
 }
 function studioSupprimerLogo(){ studioAction('logo',async()=>{STUDIO.etat=await studioAppel('/studio/logo',{supprimer:true});STUDIO.logoApercu=null;try{sessionStorage.removeItem('st_logo_'+S.session.key)}catch(e){}}) }
+function studioCouleur(sc){ return sc.palette==='mes-couleurs'?((STUDIO.etat.reglages||{}).couleur1||'#EC1C24'):(COUL_PALETTES[sc.palette]||'#888') }
+function studioApercu(sc){
+  /* aperçu de l'ouverture de la vidéo : ce qui claque dès la 1re image */
+  const c=studioCouleur(sc), ink=(()=>{const x=parseInt(c.slice(1),16);return ((x>>16)*.299+((x>>8)&255)*.587+(x&255)*.114)>150?'#111':'#fff'})(), h=sc.hook||{}, logo=STUDIO.logoApercu?`<img src="${STUDIO.logoApercu}" alt="">`:'';
+  const gros=h.mode==='tampon'?`<div class="st-ap-n" style="color:${c};text-shadow:0 0 28px ${c}88">${esc(h.gros||'')}</div><div class="st-ap-r" style="background:${c};color:${ink}">${esc(h.label||'')}</div><div class="st-ap-e">${esc(h.equipe||'')}</div>`
+    :`<div class="st-ap-t" style="text-shadow:0 0 22px ${c}aa">${esc(h.gros||'')}</div>`;
+  return `<div class="st-ap" style="--c:${c}"><div class="st-ap-logo">${logo}</div>${gros}<div class="st-ap-m">${esc(sc.meta||'')}</div></div>`;
+}
 function studioScriptHTML(sc){
-  const lignes=sc.scenes.map(x=>{
-    let ec='';
-    if(x.type==='accroche') ec=`${esc(x.gros||'')} · ${esc(x.petit||'')}`;
-    if(x.type==='point') ec=(x.chiffre?esc(x.chiffre)+' · ':'')+esc(x.titre||'');
-    if(x.type==='vraifaux') ec=esc(x.reponse||'');
-    if(x.type==='pour'||x.type==='contre') ec=esc((x.points||[]).join(' · '));
-    if(x.type==='avis') ec=`${esc(x.avis)} · confiance ${x.confiance}/5`;
-    if(x.type==='fin') ec=esc([x.pseudo,'lien en bio'].filter(Boolean).join(' · '));
-    const duel=x.type==='duel'&&sc.stats?`<div class="st-duel">${x.lignes.map(l=>`<span>${l.dom}</span><span>${esc(l.label)}</span><span>${l.ext}</span>`).join('')}</div>`:'';
-    return `<div class="st-scene"><div class="ty">${esc(NOMS_SCENES[x.type]||x.type)}</div><div>${esc(x.voix||'')}${ec?`<span class="ec">À l’écran : ${ec}</span>`:''}${duel}</div></div>`;
-  }).join('');
-  const pal=sc.palette==='mes-couleurs'?(STUDIO.etat.reglages.couleur1):COUL_PALETTES[sc.palette]||'#888';
-  return `<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="st-puce">${esc(sc.nomFormat)}</span><span class="st-puce"><i style="background:${pal}"></i>${esc(NOMS_PALETTES[sc.palette]||sc.palette)}</span><span class="st-puce">${esc(NOMS_TONS[sc.ton]||sc.ton)}</span><span class="st-puce">≈ ${sc.caracteres} crédits</span>${sc.stats?'':'<span class="st-puce" style="color:#fcd98a">Pas de chiffres trouvés pour ce match</span>'}</div>
+  if(sc.v!==2) return `<div class="st-bandeau info"><div>Le Studio a été mis à jour. Réécris le script de ce match pour profiter du nouveau montage.</div></div>`;
+  const c=studioCouleur(sc), oc=STUDIO.occupe, ink=(()=>{const x=parseInt(c.slice(1),16);return ((x>>16)*.299+((x>>8)&255)*.587+(x&255)*.114)>150?'#111':'#fff'})();
+  const titres={};
+  for(const [k,v] of Object.entries(sc.cartes||{})) titres[k]=v.entete||v.titre||k;
+  let prec='', blocs='';
+  for(const l of sc.lignes){
+    if(l.c!==prec){ blocs+=`<div class="st-bloc-t">${esc(NOMS_SCENES[l.c]||titres[l.c]||l.c)}</div>`; prec=l.c; }
+    blocs+=`<div class="st-ligne">${esc(l.voix)}${(l.kw||[]).length?`<span class="st-kw">${l.kw.map(k=>`<i style="background:${c};color:${ink}">${esc(k.replace(/[.,:;!?]+$/,''))}</i>`).join('')}</span>`:''}</div>`;
+  }
+  const acc=(sc.accroches||[]).map(a=>`<button type="button" class="st-acc${a.i===sc.accroche?' on':''}" style="--c:${c}" ${oc?'disabled':''} onclick="studioAccroche(${a.i})"><b>Accroche ${a.i+1}</b>${esc(a.resume)}</button>`).join('');
+  return `<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="st-puce"><i style="background:${c}"></i>${esc(sc.nomFormat)}</span><span class="st-puce">≈ ${sc.caracteres} crédits ElevenLabs</span>${sc.avis&&sc.avis.equipe?`<span class="st-puce">Avis : ${esc(sc.avis.equipe)} · ${sc.avis.confiance}/5</span>`:'<span class="st-puce">Avis : match nul</span>'}${sc.stats?'':'<span class="st-puce" style="color:#fcd98a">Peu de chiffres trouvés pour ce match</span>'}</div>
+    ${sc.avis&&sc.avis.contredit?`<div class="st-bandeau alerte"><div>Les chiffres penchent plutôt pour l’autre équipe. Le script garde ton avis, mais le dit honnêtement dans la vidéo.</div></div>`:''}
     ${sc.ok?'':`<div class="st-bandeau ko"><div>Mot interdit sur TikTok : <b>${esc(sc.interdits.join(', '))}</b>. Change-le dans tes réglages, puis régénère.</div></div>`}
-    <div>${lignes}</div>`;
+    <div class="st-acc-t">Choisis ton accroche <span class="c-dim">(les 3 premières secondes, ce qui fait rester)</span></div>
+    <div class="st-accs">${acc}</div>
+    <div class="st-script-g"><div>${studioApercu(sc)}<div class="c-dim" style="font-size:11px;text-align:center;margin-top:6px">Première image de la vidéo</div></div><div class="st-blocs">${blocs}</div></div>`;
 }
 function studioHTML(){
   if(!STUDIO.etat){ if(!STUDIO.charge) setTimeout(chargerStudio,0); return STUDIO.erreur?`<div class="st-bandeau ko"><div>${esc(STUDIO.erreur)}</div></div>`:`<div class="card" style="text-align:center;color:var(--muted)">Chargement du Studio…</div>` }
@@ -1929,21 +1966,23 @@ function studioHTML(){
   ].join('');
   const matchs=STUDIO.matchs;
   const creer=`<div class="card">
-    <h3 style="margin:0 0 4px">Créer une vidéo</h3><p class="c-muted" style="font-size:13px;margin:0 0 14px">Choisis un match du jour : le script s’écrit avec les vrais chiffres des deux équipes, dans ton style.</p>
+    <h3 style="margin:0 0 4px">Créer une vidéo</h3><p class="c-muted" style="font-size:13px;margin:0 0 14px">Choisis un match du jour : le script s’écrit avec les vrais chiffres des deux équipes (forme, buts, classement). Chaque vidéo a son format, sa couleur et ses phrases, et deux pronostiqueurs sur le même match ne reçoivent jamais le même script.</p>
     <div class="st-champs">
       <div class="field plein"><label for="st-match">Match</label>${matchs===null?'<div class="c-muted" style="font-size:13px">Chargement des matchs…</div>':matchs.length?sel('st-match',STUDIO.script?(matchs.find(m=>m.dom===STUDIO.script.match.dom&&m.ext===STUDIO.script.match.ext)||{}).id:'',matchs.map(m=>[m.id,`${m.heure} · ${m.dom} – ${m.ext}${m.comp?' ('+m.comp+')':''}`])):'<div class="c-muted" style="font-size:13px">Aucun match à venir aujourd’hui dans ton sport.</div>'}</div>
-      <div class="field"><label for="st-format">Format</label>${sel('st-format','auto',[['auto','Au choix du Studio']].concat(E.formats.filter(f=>R.formats.includes(f.id)).map(f=>[f.id,f.nom])))}</div>
-      <div class="field" style="align-self:end"><button class="btn btn-gold" style="width:100%" ${oc||!matchs||!matchs.length?'disabled':''} onclick="studioEcrire(false)">${oc==='script'?'Écriture…':'Écrire le script'}</button></div>
+      <div class="field"><label for="st-format">Format</label>${sel('st-format','auto',[['auto','Un format différent à chaque vidéo']].concat(E.formats.filter(f=>R.formats.includes(f.id)).map(f=>[f.id,f.nom])))}</div>
+      <div class="field"><label for="st-avis">Ton avis sur le match</label>${sel('st-avis',(STUDIO.script&&STUDIO.script.choix&&STUDIO.script.choix.avis)||'auto',[['auto','Laisser parler les chiffres'],['dom','Victoire de l’équipe à domicile'],['nul','Match nul'],['ext','Victoire de l’équipe à l’extérieur']])}</div>
+      <div class="field"><label for="st-conf">Ta confiance</label>${sel('st-conf',String((STUDIO.script&&STUDIO.script.choix&&STUDIO.script.choix.confiance)||3),[['1','1 sur 5'],['2','2 sur 5'],['3','3 sur 5'],['4','4 sur 5'],['5','5 sur 5']])}</div>
+      <div class="field plein"><button class="btn btn-gold" style="width:100%" ${oc||!matchs||!matchs.length?'disabled':''} onclick="studioEcrire(false)">${oc==='script'?'Écriture…':'Écrire le script'}</button></div>
     </div>
     ${STUDIO.script?`<div class="section-t" style="margin-top:22px">Script<span class="c-dim" style="font-size:12px;font-weight:400">${esc(STUDIO.script.match.dom)} – ${esc(STUDIO.script.match.ext)}</span></div>
       ${studioScriptHTML(STUDIO.script)}
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn btn-ghost" ${oc?'disabled':''} onclick="studioEcrire(true)">${oc==='regen'?'…':'Régénérer le script'}</button>
+        <button class="btn btn-ghost" ${oc?'disabled':''} onclick="studioEcrire(true)">${oc==='regen'?'…':'Autre version'}</button>
         <button class="btn btn-gold" ${oc||!E.montage||!STUDIO.script.ok?'disabled':''} onclick="studioFabriquer()" title="${E.montage?'':'Le montage ouvre bientôt'}">${oc==='fabriquer'?'Lancement…':'Fabriquer la vidéo'}</button>
         <span class="c-dim" style="font-size:12px;align-self:center">${E.faitesAujourdhui} / ${E.parJour} vidéo${E.parJour>1?'s':''} aujourd’hui</span>
       </div>`:''}
   </div>`;
-  const jobs=`<div class="card"><h3 style="margin:0 0 6px">Mes vidéos</h3>${E.jobs.length?E.jobs.map(j=>`<div class="st-job"><div><div style="font-weight:600">${esc(j.match.dom)} – ${esc(j.match.ext)}</div><div class="c-muted" style="font-size:12px">${esc(j.format)} · ${new Date(j.cree).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${j.erreur?' · '+esc(j.erreur):''}</div></div>${j.video?`<a class="btn btn-gold btn-sm" href="${API}/studio/video/${j.id}.mp4?cle=${encodeURIComponent(S.session.key)}" download>Télécharger</a>`:`<span class="badge ${j.statut==='erreur'?'b-red':'b-indigo'}">${esc(NOMS_STATUTS[j.statut]||j.statut)}</span>`}</div>`).join(''):'<p class="c-muted" style="font-size:13px;margin:0">Tes vidéos apparaîtront ici. Tu les reçois aussi en privé sur Telegram.</p>'}</div>`;
+  const jobs=`<div class="card"><h3 style="margin:0 0 6px">Mes vidéos</h3>${E.jobs.length?E.jobs.map(j=>`<div class="st-job"><div><div style="font-weight:600">${esc(j.match.dom)} – ${esc(j.match.ext)}</div><div class="c-muted" style="font-size:12px"><i class="st-pt" style="background:${COUL_PALETTES[j.palette]||'#888'}"></i>${esc(j.format)} · ${new Date(j.cree).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${j.duree?' · '+j.duree+' s':''}${j.erreur?' · '+esc(j.erreur):''}</div>${j.accroche?`<div class="c-dim" style="font-size:12px;margin-top:2px">« ${esc(j.accroche.length>90?j.accroche.slice(0,88)+'…':j.accroche)} »</div>`:''}</div>${j.video?`<a class="btn btn-gold btn-sm" href="${API}/studio/video/${j.id}.mp4?cle=${encodeURIComponent(S.session.key)}" download>Télécharger</a>`:`<span class="badge ${j.statut==='erreur'?'b-red':'b-indigo'}">${esc(NOMS_STATUTS[j.statut]||j.statut)}</span>`}</div>`).join(''):'<p class="c-muted" style="font-size:13px;margin:0">Tes vidéos apparaîtront ici. Tu les reçois aussi en privé sur Telegram.</p>'}</div>`;
   const pct=el.connecte&&el.limite?Math.max(0,Math.min(100,Math.round(el.solde/el.limite*100))):0;
   const voix=`<div class="card"><h3 style="margin:0 0 4px">Ta voix</h3>${el.connecte?`
       <p class="c-muted" style="font-size:13px;margin:0">Compte ElevenLabs connecté (clé ••••${esc(el.fin||'')})${el.offre?' · offre '+esc(el.offre):''}</p>
@@ -1953,6 +1992,7 @@ function studioHTML(){
         <div class="field"><label for="st-voix">Voix</label>${STUDIO.voix===null?'<div class="c-muted" style="font-size:13px">Chargement…</div>':STUDIO.voix.length?sel('st-voix',R.voixId,STUDIO.voix.map(v=>[v.id,v.nom+(v.langue?' · '+v.langue:'')])):'<div class="c-muted" style="font-size:13px">Aucune voix sur ce compte</div>'}</div>
         <div class="field"><label for="st-vitesse">Vitesse</label>${sel('st-vitesse',String(R.vitesse||1),[['0.9','Posée'],['1','Normale'],['1.1','Rapide']])}</div>
       </div>
+      <p class="c-dim" style="font-size:12px;margin:0 0 10px;line-height:1.55">Conseil : la voix « Maxime – Warm & Educational » (bibliothèque ElevenLabs) donne le rendu des vidéos de référence. Le Studio règle tout seul la stabilité (40 %) et la similarité (75 %).</p>
       <button class="btn btn-ghost btn-sm" style="margin-top:6px" ${oc?'disabled':''} onclick="studioDeconnecter()">Déconnecter mon compte ElevenLabs</button>`:`
       <p class="c-muted" style="font-size:13px;margin:0 0 12px">Connecte ton compte ElevenLabs : le Studio fabriquera la voix de tes vidéos avec. Tu es prévenu quand il te reste moins de ${E.seuil.toLocaleString('fr-FR')} crédits, et tu peux le déconnecter quand tu veux.</p>
       <div class="field"><label for="st-cle">Clé API ElevenLabs</label><input class="inp" id="st-cle" type="password" autocomplete="off" spellcheck="false" placeholder="Colle ta clé ici"></div>
@@ -1970,18 +2010,17 @@ function studioHTML(){
       ${couleur('st-c3','Couleur des mots-clés',R.couleurMotsCles)}
       <div class="field"><label for="st-fond">Fond</label>${sel('st-fond',R.fond,[['sombre','Sombre'],['clair','Clair'],['degrade','Dégradé']])}</div>
       <div class="field"><label for="st-palette">Palette</label>${sel('st-palette',R.palette,Object.keys(NOMS_PALETTES).map(k=>[k,NOMS_PALETTES[k]]))}</div>
-      <div class="field"><label for="st-ton">Ton</label>${sel('st-ton',R.ton,Object.keys(NOMS_TONS).map(k=>[k,NOMS_TONS[k]]))}</div>
-      <div class="field plein"><label>Formats</label><div class="st-coches">${E.formats.map(f=>`<label><input type="checkbox" class="st-fmt" value="${f.id}"${R.formats.includes(f.id)?' checked':''}>${esc(f.nom)}</label>`).join('')}</div></div>
+      <div class="field plein"><label>Formats</label><div class="st-coches">${E.formats.map(f=>`<label><input type="checkbox" class="st-fmt" value="${f.id}"${R.formats.includes(f.id)?' checked':''}><i class="st-pt" style="background:${COUL_PALETTES[f.couleur]||'#888'}"></i>${esc(f.nom)}</label>`).join('')}</div></div>
       <div class="field"><label for="st-duree">Durée</label>${sel('st-duree',R.duree,[['courte','Courte'],['normale','Normale'],['longue','Longue']])}</div>
       <div class="field"><label for="st-rythme">Rythme du montage</label>${sel('st-rythme',R.rythme,[['calme','Calme'],['normal','Normal'],['nerveux','Nerveux']])}</div>
       <div class="field"><label for="st-soustitres">Sous-titres</label>${sel('st-soustitres',R.sousTitres,[['petits','Petits'],['moyens','Moyens'],['grands','Grands']])}</div>
       <div class="field"><label>Effets</label><div class="st-coches"><label><input type="checkbox" id="st-sons"${R.sons?' checked':''}>Sons</label><label><input type="checkbox" id="st-clips"${R.clips?' checked':''}>Clips de fond</label></div></div>
-      <div class="field plein"><label for="st-question">Ta question de fin <span class="c-dim">(sinon, le Studio en choisit une)</span></label><input class="inp" id="st-question" maxlength="120" value="${esc(R.question)}" placeholder="Et toi, tu vois qui gagner ?"></div>
-      <div class="field plein"><label for="st-bio">Ta dernière phrase <span class="c-dim">(sinon : « Le lien est en bio. »)</span></label><input class="inp" id="st-bio" maxlength="60" value="${esc(R.bio)}" placeholder="Le lien est en bio."></div>
+      <div class="field plein"><label for="st-question">Ta question de fin <span class="c-dim">(laisse vide : une question différente à chaque vidéo)</span></label><input class="inp" id="st-question" maxlength="120" value="${esc(R.question)}" placeholder="Et toi, tu vois quel score ? Écris-le en commentaire."></div>
+      <div class="field plein"><label for="st-bio">Ta dernière phrase <span class="c-dim">(laisse vide : « Abonne-toi, et la suite est dans le bleu, lien en bio. », avec des variantes)</span></label><input class="inp" id="st-bio" maxlength="80" value="${esc(R.bio)}" placeholder="Abonne-toi, et la suite est dans le bleu, lien en bio."></div>
     </div>
     <button class="btn btn-gold" style="margin-top:6px" ${oc?'disabled':''} onclick="studioSauver()">${oc==='sauver'?'Enregistrement…':'Enregistrer mes réglages'}</button>
   </div>`;
-  const regles=`<div class="card" style="border-color:rgba(248,113,113,.25)"><h3 style="margin:0 0 6px">La règle TikTok</h3><p class="c-muted" style="font-size:13px;margin:0;line-height:1.6">Pour ne pas faire bannir ton compte, aucun mot lié aux paris : ni dans la voix, ni à l’écran, ni dans tes textes. Le Studio bloque tout seul les mots interdits (cote, prono, pick, safe, pari, mise, gain, ticket…). On parle de « mon avis » et de « ma confiance : 3 sur 5 ». Le lien se met seulement en bio, et c’est toi qui postes la vidéo.</p></div>`;
+  const regles=`<div class="card" style="border-color:rgba(248,113,113,.25)"><h3 style="margin:0 0 6px">La règle TikTok</h3><p class="c-muted" style="font-size:13px;margin:0;line-height:1.6">Pour ne pas faire bannir ton compte, aucun mot lié aux paris : ni dans la voix, ni à l’écran, ni dans tes textes. Le Studio bloque tout seul les mots interdits (cote, prono, pick, safe, pari, mise, gain, ticket…). On parle de « mon avis » et de « ma confiance : 3 sur 5 ». Le bleu et le lien en bio arrivent seulement à la toute fin, et c’est toi qui postes la vidéo.</p></div>`;
   return `${bandeaux}${STUDIO.erreur&&STUDIO.etat?`<div class="st-bandeau ko"><div>${esc(STUDIO.erreur)}</div></div>`:''}
     <div class="st-grille"><div style="display:grid;gap:20px">${creer}${jobs}</div><div style="display:grid;gap:20px">${voix}${style}${regles}</div></div>`;
 }
