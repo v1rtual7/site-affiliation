@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app; connect-src 'self' https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about: https://inner-circle-bot-production.up.railway.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inner-circle-bot-production.up.railway.app; media-src 'self' blob: https://inner-circle-bot-production.up.railway.app https://storage.googleapis.com/eleven-public-prod/ https://*.elevenlabs.io; connect-src 'self' https://inner-circle-bot-production.up.railway.app; frame-src 'self' blob: about: https://inner-circle-bot-production.up.railway.app; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Affiliation</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -2002,7 +2002,7 @@ async function chargerStudio(){
 async function studioMatchs(){ try{const j=await studioAppel('/studio/matchs');STUDIO.matchs=j.matchs;STUDIO.modeMatchs=j.mode||'jour'}catch(e){STUDIO.matchs=[]} studioRendre() }
 async function studioVoix(){ try{const j=await studioAppel('/studio/elevenlabs/voix');STUDIO.voix=j.voix||[];STUDIO.gratuite=!!j.gratuite;if(STUDIO.etat){if(j.voixId&&STUDIO.etat.reglages)STUDIO.etat.reglages.voixId=j.voixId;if(STUDIO.etat.el)STUDIO.etat.el.maxime=j.maxime||STUDIO.etat.el.maxime}}catch(e){STUDIO.voix=[]} studioRendre() }
 function studioEcouter(){ const s=$('st-voix'); const v=s&&(STUDIO.voix||[]).find(x=>x.id===s.value); if(!v||!v.apercu){toast('Pas d’extrait pour cette voix');return}
-  try{ if(STUDIO.lecteur){STUDIO.lecteur.pause()} STUDIO.lecteur=new Audio(v.apercu); STUDIO.lecteur.play().catch(()=>toast('Lecture impossible')) }catch(e){} }
+  try{ if(STUDIO.lecteur){STUDIO.lecteur.pause()} STUDIO.lecteur=new Audio(v.apercu); STUDIO.lecteur.play().catch(e=>{if(e&&e.name==='AbortError')return;toast('Lecture impossible : extrait indisponible')}) }catch(e){toast('Lecture impossible')} }
 async function studioAction(nom,fn){
   if(STUDIO.occupe) return; STUDIO.occupe=nom; STUDIO.erreur=''; studioRendre();
   try{await fn()}catch(e){STUDIO.erreur=e.message+(e.interdits&&e.interdits.length?'':'');toast(e.message)}
