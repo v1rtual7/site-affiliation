@@ -1876,6 +1876,8 @@ function espacePronostiqueur(){
   if(t==='canal') corps=`
     <div class="grid g4">${k('Canal',d.channelId?esc(canal.title||'Lié'):'<span class="c-dim">Pas encore lié</span>')}${k('Abonnés',canal.members||0)}${k('Posts par jour',actifs)}${k('Auto-post',etatOn(d.autoMode))}</div>
     <div class="section-t">Planning</div>${planningHTML(g)}
+    <div class="section-t">Aperçu de ton canal<span class="c-dim" style="font-size:12px;font-weight:400">ce que le bot publiera aujourd’hui, avec les vrais matchs</span></div>
+    <div id="apx-site"><p class="c-muted" style="font-size:13px">Chargement de l’aperçu…</p></div>${(setTimeout(()=>apercuSite(),60),'')}
     <div class="section-t">Tes messages perso</div>
     <div class="card"><p class="c-muted" style="font-size:13px;margin:0">${d.customMsgCount?`${d.customMsgCount} message${d.customMsgCount>1?'s':''} personnalisé${d.customMsgCount>1?'s':''}.`:'Aucun message perso pour le moment.'} Ajoute-en un avec <code>/ajoutermsg 12:00 ton message</code>, et retrouve-les avec <code>/mesmessages</code>.</p></div>
     <div class="section-t">Commandes du canal<span class="c-dim" style="font-size:12px;font-weight:400">clique pour copier</span></div>
@@ -2267,6 +2269,39 @@ PAGES['admin-pronostiqueurs'] = () => {
   <div class="pill-row" style="margin-top:14px">${['Auto-post, 12 créneaux par jour','Messages d’engagement','Pronos safe, combinés, fun, montantes','Canal VIP','Mini-app','Scores en direct'].map(x=>`<span class="badge b-off">${x}</span>`).join('')}</div></div>
   </div>`;
 };
+
+/* Aperçu des messages du canal (moteur canal.js du bot, 21/12/2026) */
+const APX={style:null,data:{},t:{}};
+const APX_NOMS={clean:'Sobre',hype:'Énergique',chill:'Détendu'};
+async function apercuSite(style){
+  const box=$('apx-site'); if(!box||!S.session) return;
+  const k=style||APX.style||'';
+  let d=APX.data[k];
+  if(!d||Date.now()-(APX.t[k]||0)>300000){
+    box.innerHTML='<p class="c-muted" style="font-size:13px">Chargement de l’aperçu…</p>';
+    try{ const r=await fetch(API+'/prono-data/apercu?key='+encodeURIComponent(S.session.key)+(style?'&style='+style:'')); d=await r.json(); }catch(e){ d=null; }
+    if(!d||!d.ok){ box.innerHTML='<p class="c-muted" style="font-size:13px">Aperçu indisponible pour le moment.</p>'; return; }
+    APX.data[k]=d; APX.t[k]=Date.now();
+  }
+  if(!APX.style) APX.style=d.style;
+  const bx=$('apx-site'); if(!bx) return;
+  const st=d.stats||{};
+  bx.innerHTML=`<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      ${d.styles.map(s=>`<button class="btn btn-sm ${s===d.style?'btn-gold':'btn-ghost'}" onclick="apercuSite('${s}')">${APX_NOMS[s]||s}</button>`).join('')}
+      <button class="btn btn-sm btn-primary" onclick="garderTon('${d.style}',this)">Garder ce ton</button>
+      ${st.total?`<span class="c-dim" style="font-size:12px">30 derniers jours : ${st.gagnes}/${st.total} validés (${st.taux} %)</span>`:''}
+    </div>
+    <div class="apx-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">${d.items.map(it=>`
+      <div><div class="c-dim" style="font-size:12px;margin:0 0 6px 2px">${esc(it.heure==='auto'?'Auto':it.heure)} · ${esc(it.label)}${it.actif===false?' · désactivé':it.aujourdhui===false?' · pas aujourd’hui':''}</div>
+      <div style="background:#182533;color:#e9eef3;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.35)">
+        ${it.image?`<img src="${esc(it.image)}" alt="" loading="lazy" style="width:100%;display:block">`:''}
+        <div class="apx-t" style="padding:10px 13px;white-space:pre-wrap">${String(it.html||'<i>—</i>').replace(/\n?<blockquote>/g,'<blockquote>').replace(/<\/blockquote>\n?/g,'</blockquote>')}</div></div></div>`).join('')}</div>
+    <style>#apx-site .apx-t blockquote{margin:8px 0;padding:6px 10px;border-left:3px solid #f5c542;background:rgba(255,255,255,.05);border-radius:4px;font-size:13px}#apx-site .apx-t a{color:#6ab3f3}</style>`;
+}
+async function garderTon(style,btn){
+  try{ const r=await fetch(API+'/prono-data/style',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:S.session.key,style})}); const d=await r.json(); if(d.ok){APX.style=style;APX.data={};toast('Ton enregistré : '+(APX_NOMS[style]||style));} else toast(d.erreur||'Impossible pour le moment'); }catch(e){ toast('Le serveur ne répond pas'); }
+  if(btn) btn.textContent='✓ Enregistré';
+}
 
 /* ---------- Admin : QG (carte des mondes) ---------- */
 const WORLDS = [
