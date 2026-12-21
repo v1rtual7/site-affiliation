@@ -117,6 +117,56 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .st-jauge{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
 .st-jauge i{display:block;height:100%;background:#34D399}
 .st-jauge.bas i{background:#FBBF24}
+
+/* ---------- Voix de la vidéo : tuto + dépôt du MP3 ---------- */
+.vx{margin-top:22px;border-top:1px solid var(--border);padding-top:20px}
+*:has(>.vx){min-width:0}
+.vx{min-width:0}
+.vx .btn-ghost:not(:disabled){color:var(--text);border-color:rgba(255,255,255,.22)}
+.vx-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vx-t h3{margin:0}
+.vx-lien{background:none;border:0;padding:4px 0;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vx-et{list-style:none;margin:16px 0 0;padding:0;counter-reset:vx}
+.vx-et>li{counter-increment:vx;position:relative;padding:0 0 22px 46px}
+.vx-et>li:before{content:counter(vx);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:rgba(251,191,36,.12);color:var(--gold);border:1px solid rgba(251,191,36,.35)}
+.vx-et>li:not(:last-child):after{content:'';position:absolute;left:14.5px;top:36px;bottom:6px;width:1px;background:var(--border)}
+.vx-et>li.fait:before{content:'✓';background:#34D399;color:#06281c;border-color:#34D399}
+.vx-et b.vx-n{display:block;font-size:15px;line-height:30px}
+.vx-et p{margin:2px 0 10px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.vx-et p b,.vx-et p kbd{color:var(--text)}
+.vx-et kbd{font:inherit;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.vx-att{font-size:13px;line-height:1.55;padding:9px 12px;border-radius:10px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);margin:0 0 10px}
+/* petits dessins de l'écran ElevenLabs */
+.vx-e{background:#fff;color:#111;border-radius:12px;padding:12px;max-width:400px;font-size:12.5px;line-height:1.35;margin:0 0 10px}
+.vx-e .r{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px}
+.vx-e .r+.r{margin-top:2px}
+.vx-e .r span.n{flex:1;min-width:0;text-align:left;margin:0;font-size:12.5px;color:inherit}
+.vx-e .av{width:20px;height:20px;border-radius:50%;background:#d9d6d3;flex:none}
+.vx-e .b{border:1px solid #ddd;border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
+.vx-e .oui{background:#FFF3CF;outline:2px solid #E0A100}
+.vx-e .non{color:#8b8b8b}
+.vx-e .use{background:#111;color:#fff;border-radius:7px;padding:4px 10px;font-weight:600}
+.vx-e .l{font-weight:600;margin:0 0 5px}
+.vx-e .l+.b{margin-bottom:10px}
+.vx-e .j{height:4px;border-radius:9px;background:#ddd;position:relative;margin:9px 0 13px}
+.vx-e .j i{position:absolute;left:0;top:0;bottom:0;background:#111;border-radius:9px}
+.vx-e .j i:after{content:'';position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#111}
+.vx-e .gen{background:#111;color:#fff;text-align:center;border-radius:9px;padding:9px;font-weight:600}
+.vx-depot{display:block;border:1.5px dashed rgba(251,191,36,.45);border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;font-size:14px;background:rgba(251,191,36,.03)}
+.vx-depot:hover,.vx-depot.sur,.vx-depot:focus-within{background:rgba(251,191,36,.09);border-color:var(--gold)}
+.vx-depot input{position:absolute;opacity:0;width:1px;height:1px}
+.vx-depot small{display:block;color:var(--muted);margin-top:4px}
+.vx-ok,.vx-ok *{min-width:0}
+.vx-ok .btn{flex:none}
+.vx-ok{overflow:hidden;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.06);border-radius:14px;padding:12px 14px}
+.vx-ok audio{width:100%;height:38px;margin-top:10px;display:block}
+.vx-aide{margin-top:4px;border-top:1px solid var(--border)}
+.vx-aide details{border-bottom:1px solid var(--border);padding:11px 0;font-size:13.5px}
+.vx-aide summary{cursor:pointer;font-weight:600}
+.vx-aide details p{margin:8px 0 2px;color:var(--muted);line-height:1.6}
+.vx-choix{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vx-choix button{flex:1 1 180px}
+.vx-choix button.on{border-color:var(--gold);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -1997,6 +2047,7 @@ async function chargerStudio(){
   if(STUDIO.etat&&STUDIO.etat.el&&STUDIO.etat.el.connecte&&!STUDIO.voix) studioVoix();
   if(STUDIO.etat&&!STUDIO.matchs) studioMatchs();
   clearTimeout(STUDIO.minuteur);
+  if(STUDIO.etat&&!STUDIO.etat.montage) STUDIO.minuteur=setTimeout(()=>{if(current()==='espace'&&S.espTab==='videos')chargerStudio()},25000);
   if(STUDIO.etat&&STUDIO.etat.jobs.some(j=>['attente','voix','montage'].includes(j.statut))) STUDIO.minuteur=setTimeout(()=>{if(current()==='espace'&&S.espTab==='videos')chargerStudio()},8000);
 }
 async function studioMatchs(){ try{const j=await studioAppel('/studio/matchs');STUDIO.matchs=j.matchs;STUDIO.modeMatchs=j.mode||'jour'}catch(e){STUDIO.matchs=[]} studioRendre() }
@@ -2076,12 +2127,121 @@ function studioScriptHTML(sc){
     <div class="st-accs">${acc}</div>
     <div class="st-script-g"><div>${studioApercu(sc)}<div class="c-dim" style="font-size:11px;text-align:center;margin-top:6px">Première image de la vidéo</div></div><div class="st-blocs">${blocs}</div></div>`;
 }
+
+/* ---------- Voix de la vidéo : MP3 généré à la main sur ElevenLabs, puis déposé ici ---------- */
+const VX={mp3:null,copie:'',ouvert:false,mode:'',tuto:null};
+try{VX.tuto=localStorage.getItem('vx_tuto_vu')?false:true}catch(e){VX.tuto=true}
+function vxTexte(){ return STUDIO.script?STUDIO.script.voix:'' }
+async function vxCopier(){
+  const t=vxTexte(); let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';document.body.appendChild(z);z.select();try{ok=document.execCommand('copy')}catch(x){} z.remove();
+  }
+  if(ok){VX.copie=t;toast('Texte copié');studioRendre()} else toast('Copie refusée par ton navigateur : sélectionne le texte à la main');
+}
+function vxOuvrir(){ VX.ouvert=true; window.open('https://elevenlabs.io/app/speech-synthesis/text-to-speech','_blank','noopener'); studioRendre() }
+function vxTuto(){ VX.tuto=!VX.tuto; try{localStorage.setItem('vx_tuto_vu','1')}catch(e){} studioRendre() }
+function vxMode(m){ VX.mode=m; studioRendre() }
+function vxDepose(ev){ ev.preventDefault(); ev.currentTarget.classList.remove('sur'); const f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0]; if(f) vxFichier(f) }
+function vxFichier(f){
+  if(!f) return;
+  if(!/\.(mp3|wav|m4a|ogg|flac)$/i.test(f.name)&&!/^audio\//.test(f.type)){toast('Dépose le fichier MP3 téléchargé sur ElevenLabs');return}
+  if(f.size>8*1024*1024){toast('Fichier trop lourd (8 Mo maximum) : garde le format MP3');return}
+  if(f.size<40000){toast('Ce fichier est trop petit : la voix n’a pas été générée en entier');return}
+  if(VX.mp3) URL.revokeObjectURL(VX.mp3.url);
+  const m={f,nom:f.name,url:URL.createObjectURL(f),texte:vxTexte(),duree:0}; VX.mp3=m;
+  const a=new Audio(); a.preload='metadata';
+  a.onloadedmetadata=()=>{ if(isFinite(a.duration)) m.duree=a.duration; studioRendre() };
+  a.onerror=()=>{ if(VX.mp3===m){VX.mp3=null;URL.revokeObjectURL(m.url)} toast('Ce fichier audio est illisible : retélécharge-le'); studioRendre() };
+  a.src=m.url; studioRendre();
+}
+function vxRetirer(){ if(VX.mp3) URL.revokeObjectURL(VX.mp3.url); VX.mp3=null; studioRendre() }
+function vxB64(f){ return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(new Error('Fichier illisible'));r.readAsDataURL(f)}) }
+function vxFabriquer(){
+  const m=VX.mp3; if(!m){toast('Dépose d’abord ton MP3');return}
+  if(m.texte!==vxTexte()){toast('Ce MP3 a été fait pour un autre script');return}
+  studioAction('fabriquer',async()=>{
+    STUDIO.etat=Object.assign(STUDIO.etat,await studioAppel('/studio/fabriquer',{audio:await vxB64(m.f),texte:m.texte}));
+    URL.revokeObjectURL(m.url); VX.mp3=null; VX.copie=''; VX.ouvert=false; try{localStorage.setItem('vx_tuto_vu','1')}catch(e){} VX.tuto=false;
+    toast('Vidéo lancée : tu la recevras aussi sur Telegram'); setTimeout(chargerStudio,4000);
+  });
+}
+function vxAvis(m){
+  /* durée attendue : la voix dit environ 15 lettres par seconde */
+  if(!m.duree) return ''; const v=m.texte.length/m.duree;
+  if(v>25) return 'Ton MP3 paraît trop court pour ce script. Écoute-le : le texte est-il dit en entier ?';
+  if(v<8) return 'Ton MP3 paraît trop long pour ce script. Écoute-le avant de lancer.';
+  return '';
+}
+function vxHTML(E,oc){
+  const sc=STUDIO.script; if(!sc||sc.v!==2) return '';
+  const auto=E.el&&E.el.connecte, mode=auto?(VX.mode||(E.el.maxime==='ok'?'auto':'mp3')):'mp3', t=sc.voix;
+  const m=VX.mp3, vieux=m&&m.texte!==t, pret=m&&!vieux, enCours=E.jobs.some(j=>['attente','voix','montage'].includes(j.statut));
+  const plein=E.faitesAujourdhui>=E.parJour, bloque=oc||!E.montage||!sc.ok||enCours||plein;
+  const compteur=`<span class="c-dim" style="font-size:12px;align-self:center">${E.faitesAujourdhui} / ${E.parJour} vidéo${E.parJour>1?'s':''} aujourd’hui</span>`;
+  const etat=enCours?'Une vidéo est déjà en cours, attends qu’elle soit prête.':plein?'Tu as atteint ta limite de vidéos pour aujourd’hui.':!E.montage?'Le montage est en pause, réessaie dans quelques minutes.':'';
+  const choix=auto?`<div class="vx-choix"><button class="btn btn-ghost btn-sm ${mode==='mp3'?'on':''}" aria-pressed="${mode==='mp3'}" onclick="vxMode('mp3')">Déposer mon MP3</button><button class="btn btn-ghost btn-sm ${mode==='auto'?'on':''}" aria-pressed="${mode==='auto'}" onclick="vxMode('auto')">Voix automatique (ma clé API)</button></div>`:'';
+  if(mode==='auto') return `<div class="vx"><div class="vx-t"><h3>La voix de ta vidéo</h3></div>${choix}
+    <p class="c-muted" style="font-size:13.5px;margin:14px 0">Le Studio fait la voix tout seul avec ton compte ElevenLabs (environ ${sc.caracteres} crédits) et la voix choisie plus bas.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-gold" ${bloque?'disabled':''} onclick="studioFabriquer()">${oc==='fabriquer'?'Lancement…':'Fabriquer la vidéo'}</button>${compteur}</div>${etat?`<p class="c-muted" style="font-size:13px;margin:10px 0 0">${etat}</p>`:''}</div>`;
+  const D=VX.tuto; /* tuto détaillé ouvert */
+  const copie=VX.copie===t;
+  return `<div class="vx">
+    <div class="vx-t"><h3>La voix de ta vidéo</h3><button class="vx-lien" aria-expanded="${!!D}" onclick="vxTuto()">${D?'Masquer les explications':'Revoir le tuto détaillé'}</button></div>
+    ${choix}
+    <p class="c-muted" style="font-size:13.5px;margin:8px 0 0">Tu génères la voix sur ElevenLabs avec ton compte, tu déposes le MP3 ici, et le Studio cale les sous-titres et monte la vidéo. Compte 2 minutes.</p>
+    <ol class="vx-et">
+      <li class="${copie?'fait':''}"><b class="vx-n">Copie le texte</b>
+        ${D?`<p>C’est tout ce que la voix doit dire. Ne change aucun mot : les sous-titres suivent ce texte.</p>`:''}
+        <button class="btn ${copie?'btn-ghost':'btn-gold'} btn-sm" onclick="vxCopier()">${copie?'Copier de nouveau':'Copier le texte'}</button>
+        <span class="c-dim" style="font-size:12px;margin-left:8px">environ ${sc.caracteres} crédits ElevenLabs</span></li>
+      <li class="${VX.ouvert?'fait':''}"><b class="vx-n">Ouvre ElevenLabs</b>
+        ${D?`<p>La page s’ouvre dans un nouvel onglet, directement au bon endroit. <b>Première fois :</b> crée ton compte, puis reviens cliquer ici. Le site est en anglais, c’est normal : on te donne le nom exact de chaque bouton.</p>`:''}
+        <button class="btn ${copie&&!VX.ouvert?'btn-gold':'btn-ghost'} btn-sm" onclick="vxOuvrir()">Ouvrir ElevenLabs</button></li>
+      ${D?`<li><b class="vx-n">Choisis la voix Maxime <span class="c-dim" style="font-weight:400;font-size:12.5px">(la première fois seulement)</span></b>
+        <p>Dans la colonne de droite, sous <kbd>Voice</kbd>, clique sur le nom de la voix. Tape <kbd>Maxime</kbd> dans la recherche, passe la souris sur la bonne ligne et clique sur <kbd>Use</kbd>.</p>
+        <div class="vx-e" role="img" aria-label="Liste des voix : choisir la ligne Maxime - Warm & Educationnal, puis Use">
+          <div class="r non"><i class="av"></i><span class="n">Maxime - Young and Casual</span></div>
+          <div class="r non"><i class="av"></i><span class="n">Maxime - Young and Clear</span></div>
+          <div class="r oui"><i class="av"></i><span class="n"><b>Maxime - Warm &amp; Educationnal</b></span><span class="use">Use</span></div>
+          <div class="r non"><i class="av"></i><span class="n">Maxime - Mature</span></div></div>
+        <div class="vx-att">Il y a plusieurs « Maxime ». La bonne s’appelle exactement <b>Maxime - Warm &amp; Educationnal</b>. ElevenLabs la garde ensuite en mémoire.</div></li>
+      <li><b class="vx-n">Vérifie les 3 réglages</b>
+        <p>Toujours dans la colonne de droite. En général, seul <kbd>Stability</kbd> est à changer : clique sur le rond, puis appuie sur la flèche gauche de ton clavier jusqu’à 40 %.</p>
+        <div class="vx-e" role="img" aria-label="Réglages : modèle Eleven v4, stabilité 40 pour cent, similarité 75 pour cent">
+          <div class="l">Model</div><div class="b"><span><b>Eleven v4</b></span><span>›</span></div>
+          <div class="l" style="display:flex;justify-content:space-between"><span>Stability</span><span>40 %</span></div><div class="j"><i style="width:40%"></i></div>
+          <div class="l" style="display:flex;justify-content:space-between"><span>Similarity</span><span>75 %</span></div><div class="j" style="margin-bottom:4px"><i style="width:75%"></i></div></div></li>
+      <li><b class="vx-n">Colle le texte et génère</b>
+        <p>Clique dans la grande zone de texte, efface ce qui s’y trouve, colle avec <kbd>Ctrl + V</kbd> (<kbd>Cmd + V</kbd> sur Mac), puis clique sur le bouton noir <kbd>Generate speech</kbd> en bas. Colle tout d’un coup, en un seul bloc, et ne touche pas à <kbd>Auto-tag</kbd>.</p>
+        <div class="vx-e" role="img" aria-label="Zone de texte avec le script collé, puis bouton Generate speech"><div class="b" style="display:block;color:#444;margin-bottom:9px">${esc(t.slice(0,92))}…</div><div class="gen">Generate speech</div></div></li>
+      <li><b class="vx-n">Écoute, puis télécharge</b>
+        <p>Écoute la voix jusqu’au bout. Si ElevenLabs te propose deux versions, garde celle que tu préfères. Clique sur la flèche vers le bas <kbd>⭳</kbd> (Download) : un MP3 arrive dans tes <b>Téléchargements</b>, son nom commence par <b>ElevenLabs_</b>.</p></li>`
+      :`<li><b class="vx-n">Colle, génère, télécharge</b><p>Voix <b>Maxime - Warm &amp; Educationnal</b> · <b>Eleven v4</b> · Stability <b>40 %</b> · Similarity <b>75 %</b>. Colle le texte en un seul bloc, <kbd>Generate speech</kbd>, écoute, puis <kbd>⭳</kbd> pour avoir le MP3.</p></li>`}
+      <li class="${pret?'fait':''}"><b class="vx-n">Dépose ton MP3 ici</b>
+        ${vieux?`<div class="vx-att">Tu as changé de script : l’ancien MP3 ne correspond plus. Recopie le nouveau texte et génère une nouvelle voix.</div>`:''}
+        ${pret?`<div class="vx-ok"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div style="min-width:0"><div style="font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.nom)}</div><div class="c-dim" style="font-size:12px">${m.duree?Math.round(m.duree)+' secondes':'Lecture…'}</div></div><button class="btn btn-ghost btn-sm" onclick="vxRetirer()" ${oc?'disabled':''}>Changer</button></div><audio controls preload="metadata" src="${m.url}"></audio></div>${vxAvis(m)?`<div class="vx-att" style="margin-top:10px">${vxAvis(m)}</div>`:''}`
+        :`<label class="vx-depot" ondragover="event.preventDefault();this.classList.add('sur')" ondragleave="this.classList.remove('sur')" ondrop="vxDepose(event)"><input type="file" accept=".mp3,audio/*" onchange="vxFichier(this.files[0])"><b>Glisse ton MP3 ici</b> ou clique pour le choisir<small>Le plus récent de tes Téléchargements, il commence par ElevenLabs_</small></label>`}</li>
+      <li><b class="vx-n">Lance la vidéo</b>
+        ${D?`<p>Le Studio vérifie que la voix dit bien ton script, cale chaque mot et monte la vidéo. Tu la reçois ici et sur Telegram. Si le MP3 n’est pas le bon, on te dit pourquoi et l’essai n’est pas compté.</p>`:''}
+        <div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-gold" ${bloque||!pret?'disabled':''} onclick="vxFabriquer()">${oc==='fabriquer'?'Envoi du MP3…':'Fabriquer la vidéo'}</button>${compteur}</div>
+        ${etat?`<p style="margin:10px 0 0">${etat}</p>`:''}</li>
+    </ol>
+    <div class="vx-aide">
+      <details><summary>On me dit que le MP3 ne correspond pas au script</summary><p>Tu as sans doute déposé un ancien fichier, ou changé de script après avoir copié le texte. Clique de nouveau sur « Copier le texte », génère, et dépose le MP3 le plus récent.</p></details>
+      <details><summary>Il manque la fin (ou le début) dans mon audio</summary><p>Le texte n’a pas été collé en entier. Vide la zone de texte sur ElevenLabs, recolle tout en un seul bloc et génère de nouveau.</p></details>
+      <details><summary>Je n’ai plus assez de crédits</summary><p>Ton solde est écrit en bas à gauche de la page ElevenLabs (« credits remaining »). Il se recharge chaque mois, ou tu passes à l’offre supérieure. Une vidéo utilise environ 500 à 1 300 crédits par génération, donc relis bien avant de générer.</p></details>
+      <details><summary>Faut-il un compte ElevenLabs payant ?</summary><p>Pour essayer, non. Pour <b>publier</b> tes vidéos, oui : l’offre gratuite d’ElevenLabs n’autorise pas l’usage commercial. L’offre Starter, la moins chère, suffit.</p></details>
+      <details><summary>Je suis sur téléphone</summary><p>C’est possible, mais un ordinateur est plus simple. Sur téléphone, le MP3 arrive dans l’app Fichiers (iPhone) ou dans Téléchargements (Android) : choisis-le avec le bouton de dépôt.</p></details>
+    </div>
+  </div>`;
+}
 function studioHTML(){
   if(!STUDIO.etat){ if(!STUDIO.charge) setTimeout(chargerStudio,0); return STUDIO.erreur?`<div class="st-bandeau ko"><div>${esc(STUDIO.erreur)}</div></div>`:`<div class="card" style="text-align:center;color:var(--muted)">Chargement du Studio…</div>` }
   const E=STUDIO.etat, R=E.reglages, el=E.el, oc=STUDIO.occupe;
   const sel=(id,val,opts)=>`<select class="inp" id="${id}">${opts.map(o=>`<option value="${o[0]}"${o[0]===val?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
   const bandeaux=[
-    !E.montage?`<div class="st-bandeau info"><div><b>Le montage ouvre bientôt.</b> Tu peux déjà régler ton style, connecter ta voix et préparer tes scripts. Le bouton « Fabriquer la vidéo » s’activera tout seul.</div></div>`:'',
+    !E.montage?`<div class="st-bandeau info"><div><b>Le montage ouvre bientôt.</b> Tu peux déjà régler ton style et préparer tes scripts. Le bouton « Fabriquer la vidéo » s’activera tout seul.</div></div>`:'',
     el.connecte&&el.bas?`<div class="st-bandeau alerte"><div><b>Il te reste ${el.solde} crédits ElevenLabs.</b> Une vidéo en utilise environ 500 à 1 300. Recharge ton compte ElevenLabs, ou déconnecte-le et connecte un autre compte payant.</div></div>`:'',
     el.connecte&&el.erreur?`<div class="st-bandeau ko"><div>${esc(el.erreur)}</div></div>`:'',
     E.langue&&E.langue!=='fr'?`<div class="st-bandeau info"><div>Les vidéos sont en français pour le moment. Les autres langues arrivent.</div></div>`:''
@@ -2100,14 +2260,13 @@ function studioHTML(){
       ${studioScriptHTML(STUDIO.script)}
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:16px">
         <button class="btn btn-ghost" ${oc?'disabled':''} onclick="studioEcrire(true)">${oc==='regen'?'…':'Autre version'}</button>
-        <button class="btn btn-gold" ${oc||!E.montage||!STUDIO.script.ok?'disabled':''} onclick="studioFabriquer()" title="${E.montage?'':'Le montage ouvre bientôt'}">${oc==='fabriquer'?'Lancement…':'Fabriquer la vidéo'}</button>
-        <span class="c-dim" style="font-size:12px;align-self:center">${E.faitesAujourdhui} / ${E.parJour} vidéo${E.parJour>1?'s':''} aujourd’hui</span>
-      </div>`:''}
+      </div>
+      ${vxHTML(E,oc)}`:''}
   </div>`;
   const jobs=`<div class="card"><h3 style="margin:0 0 6px">Mes vidéos</h3>${E.jobs.length?E.jobs.map(j=>`<div class="st-job"><div><div style="font-weight:600">${esc(j.match.dom)} – ${esc(j.match.ext)}</div><div class="c-muted" style="font-size:12px"><i class="st-pt" style="background:${COUL_PALETTES[j.palette]||'#888'}"></i>${esc(j.format)} · ${new Date(j.cree).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${j.duree?' · '+j.duree+' s':''}${j.erreur?' · '+esc(j.erreur):''}</div>${j.accroche?`<div class="c-dim" style="font-size:12px;margin-top:2px">« ${esc(j.accroche.length>90?j.accroche.slice(0,88)+'…':j.accroche)} »</div>`:''}</div>${j.video?`<a class="btn btn-gold btn-sm" href="${API}/studio/video/${j.id}.mp4?cle=${encodeURIComponent(S.session.key)}" download>Télécharger</a>`:`<span class="badge ${j.statut==='erreur'?'b-red':'b-indigo'}">${esc(NOMS_STATUTS[j.statut]||j.statut)}</span>`}</div>`).join(''):'<p class="c-muted" style="font-size:13px;margin:0">Tes vidéos apparaîtront ici. Tu les reçois aussi en privé sur Telegram.</p>'}</div>`;
   const gr=!!STUDIO.gratuite||(el.offre&&/^free$/i.test(el.offre));
   const pct=el.connecte&&el.limite?Math.max(0,Math.min(100,Math.round(el.solde/el.limite*100))):0;
-  const voix=`<div class="card"><h3 style="margin:0 0 4px">Ta voix</h3>${el.connecte?`
+  const voix=`<div class="card"><h3 style="margin:0 0 4px">Voix automatique <span class="c-dim" style="font-weight:400;font-size:13px">(facultatif)</span></h3>${el.connecte?`
       <p class="c-muted" style="font-size:13px;margin:0">Compte ElevenLabs connecté (clé ••••${esc(el.fin||'')})${el.offre?' · offre '+esc(el.offre):''}</p>
       <div style="margin-top:12px;font-size:13px"><b>${el.solde!=null?el.solde.toLocaleString('fr-FR'):'—'}</b> crédits restants${el.limite?' sur '+el.limite.toLocaleString('fr-FR'):''}</div>
       <div class="st-jauge ${el.bas?'bas':''}"><i style="width:${pct}%"></i></div>
@@ -2115,9 +2274,9 @@ function studioHTML(){
         <div class="field"><label for="st-voix">Voix</label>${STUDIO.voix===null?'<div class="c-muted" style="font-size:13px">Chargement…</div>':STUDIO.voix.length?`<div style="display:flex;gap:6px"><select class="inp" id="st-voix" style="flex:1;min-width:0">${STUDIO.voix.map(v=>{const bloq=gr&&v.categorie==='professional';return `<option value="${esc(v.id)}"${v.id===R.voixId?' selected':''}${bloq?' disabled':''}>${esc(v.nom+(v.langue?' · '+v.langue:'')+(bloq?' (offre payante)':''))}</option>`}).join('')}</select><button type="button" class="btn btn-ghost btn-sm" title="Écouter un extrait (gratuit)" aria-label="Écouter un extrait de la voix" onclick="studioEcouter()">▶</button></div>`:'<div class="c-muted" style="font-size:13px">Aucune voix sur ce compte</div>'}</div>
         <div class="field"><label for="st-vitesse">Vitesse</label>${sel('st-vitesse',String(R.vitesse||1),[['0.9','Posée'],['1','Normale'],['1.1','Rapide']])}</div>
       </div>
-      ${el.maxime==='ok'?`<p class="c-dim" style="font-size:12px;margin:0 0 10px;line-height:1.55">✓ Voix des vidéos de référence : « Maxime – Warm & Educationnal », choisie d’office. Le Studio règle tout seul la stabilité (40 %) et la similarité (75 %). Tu peux en changer et écouter chaque voix avec ▶.</p>`:gr?`<div class="st-avis" style="font-size:12px;line-height:1.55;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.3)"><b>Maxime, la voix de nos vidéos, demande une offre ElevenLabs payante.</b> C’est une règle d’ElevenLabs : avec l’offre gratuite, les voix de leur bibliothèque ne marchent pas par l’API, seulement sur leur site. En attendant, choisis une voix de base et écoute-la avec ▶. Dès que ton compte passe sur une offre payante (Starter, la moins chère, suffit), Maxime est choisie toute seule.</div>`:`<p class="c-dim" style="font-size:12px;margin:0 0 10px;line-height:1.55">Conseil : la voix « Maxime – Warm & Educationnal » (bibliothèque ElevenLabs) donne le rendu des vidéos de référence. Écoute chaque voix avec ▶. Le Studio règle tout seul la stabilité (40 %) et la similarité (75 %).</p>`}
+      ${el.maxime==='ok'?`<p class="c-dim" style="font-size:12px;margin:0 0 10px;line-height:1.55">✓ Voix des vidéos de référence : « Maxime – Warm & Educationnal », choisie d’office. Le Studio règle tout seul la stabilité (40 %) et la similarité (75 %). Tu peux en changer et écouter chaque voix avec ▶.</p>`:gr?`<div class="st-avis" style="font-size:12px;line-height:1.55;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.3)"><b>Maxime, la voix de nos vidéos, demande une offre ElevenLabs payante.</b> C’est une règle d’ElevenLabs : avec l’offre gratuite, les voix de leur bibliothèque ne marchent pas par l’API, seulement sur leur site. Pour avoir Maxime dès maintenant, choisis « Déposer mon MP3 » sous ton script. Dès que ton compte passe sur une offre payante (Starter, la moins chère, suffit), Maxime est choisie toute seule.</div>`:`<p class="c-dim" style="font-size:12px;margin:0 0 10px;line-height:1.55">Conseil : la voix « Maxime – Warm & Educationnal » (bibliothèque ElevenLabs) donne le rendu des vidéos de référence. Écoute chaque voix avec ▶. Le Studio règle tout seul la stabilité (40 %) et la similarité (75 %).</p>`}
       <button class="btn btn-ghost btn-sm" style="margin-top:6px" ${oc?'disabled':''} onclick="studioDeconnecter()">Déconnecter mon compte ElevenLabs</button>`:`
-      <p class="c-muted" style="font-size:13px;margin:0 0 12px">Connecte ton compte ElevenLabs : le Studio fabriquera la voix de tes vidéos avec. Tu es prévenu quand il te reste moins de ${E.seuil.toLocaleString('fr-FR')} crédits, et tu peux le déconnecter quand tu veux.</p>
+      <p class="c-muted" style="font-size:13px;margin:0 0 12px">Tu n’en as pas besoin : tu peux déposer ton MP3 à chaque vidéo. Si tu as une offre ElevenLabs payante, connecte ton compte ici et le Studio fera la voix tout seul. Tu es prévenu quand il te reste moins de ${E.seuil.toLocaleString('fr-FR')} crédits, et tu peux le déconnecter quand tu veux.</p>
       <div class="field"><label for="st-cle">Clé API ElevenLabs</label><input class="inp" id="st-cle" type="password" autocomplete="off" spellcheck="false" placeholder="Colle ta clé ici"></div>
       <button class="btn btn-gold btn-sm" ${oc?'disabled':''} onclick="studioConnecter()">${oc==='el'?'Vérification…':'Connecter mon compte'}</button>
       <p class="c-dim" style="font-size:12px;margin:12px 0 0;line-height:1.55">Où la trouver : elevenlabs.io, ton profil, puis « API Keys » et « Create ». Ta clé est gardée chiffrée et n’est jamais réaffichée. ElevenLabs réserve l’usage commercial aux comptes payants.</p>`}
