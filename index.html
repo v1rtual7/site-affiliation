@@ -1165,7 +1165,8 @@ PAGES.accueil = () => {
 let AC_VID_URL=null, AC_VID_CHARGE=null;
 function acVideo(){
   const v=$('ac-vid'), b=$('ac-play'), t=$('ac-play-t'); if(!v) return;
-  const lancer=()=>{ if(!v.src) v.src=AC_VID_URL; v.controls=true; if(b) b.hidden=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+  const lancer=()=>{ if(!v.src) v.src=AC_VID_URL; v.controls=true; if(b){ b.hidden=true; b.disabled=false; } const p=v.play(); if(p&&p.catch) p.catch(()=>{ // le navigateur veut un nouveau clic après le chargement
+      if(b){ b.hidden=false; const tt=$('ac-play-t'); if(tt) tt.textContent='Lancer la vidéo'; } }); };
   if(AC_VID_URL) return lancer();
   if(!AC_VID_CHARGE){
     const parts=['video/presentation-1.bin','video/presentation-2.bin'], recu=[0,0], total=6567139;
