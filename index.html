@@ -684,6 +684,21 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   .ac-total{padding:24px 22px}
 }
 @media(max-width:480px){.ac .in{padding:0 18px}.ac-carte{padding:6% 7%}.ac-carte .m{width:25px;height:25px;font-size:13px;border-radius:7px}.ac-carte .h b,.ac-carte.dos b{font-size:15px;line-height:25px}.ac-carte .puce{width:32px;height:23px;border-radius:5px}.ac-carte .cle{margin-top:4%;font-size:17px}.ac-carte .b{margin-top:4%}.ac-carte .b small{font-size:10.5px}.ac-carte .b b{font-size:12.5px;margin-top:0}.ac{font-size:16px}.ac-ctas .btn{width:100%}.ac-ctas{gap:18px}.ac-etapes{grid-template-columns:minmax(0,1fr)}.ac-etapes li:nth-child(even){padding-left:0;border-left:0}.ac-etapes li+li{border-top:1px solid var(--border)}}
+
+/* Vidéo de présentation (21/12/2026) */
+.ac-video{border-bottom:1px solid var(--border)}
+.ac-video .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+.ac-video h2{margin:0 0 12px}
+.ac-video .chapo{margin:0 0 22px;max-width:34ch}
+.ac-lecteur{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#07070b;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.ac-lecteur video{display:block;width:100%;height:100%;object-fit:cover;background:#07070b}
+.ac-play{position:absolute;left:50%;bottom:clamp(14px,4%,24px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 12px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:#0A0A0F;font:600 15px 'Space Grotesk',sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.ac-play:hover{filter:brightness(1.06)}
+.ac-play:disabled{cursor:progress;opacity:.92}
+.ac-play[hidden]{display:none}
+.ac-play-i{width:26px;height:26px;border-radius:50%;background:#0A0A0F;position:relative;flex:none}
+.ac-play-i::after{content:'';position:absolute;left:10px;top:7px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media (max-width:860px){.ac-video .in{grid-template-columns:minmax(0,1fr)}.ac-lecteur{order:-1}.ac-video .chapo{max-width:none}}
 </style>
 <div class="toast" id="toast"></div>
 
@@ -1078,6 +1093,18 @@ PAGES.accueil = () => {
   <div><b>24,99 €</b><span>ton accès, à régler seulement si ta candidature est acceptée</span></div>
 </div></section>
 
+<section class="ac-video" id="ac-video"><div class="in">
+  <div class="ac-video-txt">
+    <h2>Tout comprendre en 2 minutes</h2>
+    <p class="chapo">Les trois postes, ce que tu reçois et comment tu rentres. Regarde la vidéo, puis candidate si ça te parle.</p>
+    <div class="ac-ctas"><a class="btn btn-gold" href="#candidater">Candidater</a></div>
+  </div>
+  <div class="ac-lecteur">
+    <video id="ac-vid" playsinline preload="none" poster="video/presentation.jpg?v=ec259785" aria-label="Vidéo de présentation d’Affiliation, 2 minutes 11, sous-titrée"></video>
+    <button type="button" class="ac-play" id="ac-play" onclick="acVideo()"><span class="ac-play-i" aria-hidden="true"></span><span id="ac-play-t">Regarder la vidéo · 2 min 11</span></button>
+  </div>
+</div></section>
+
 <section id="ac-postes"><div class="in">
   <h2>Trois postes, une seule équipe</h2>
   <p class="chapo">Choisis celui qui te ressemble. La formation et les outils sont compris dans ton accès.</p>
@@ -1134,7 +1161,27 @@ PAGES.accueil = () => {
 <footer class="ac-pied"><div class="in"><span>© 2026 Affiliation</span><a href="#confidentialite">Confidentialité</a></div></footer>
 </div>`;
 };
-AFTER.accueil = () => { acCalc(S.acC||'demarcheur'); };
+// Vidéo de présentation : le fichier est en 2 morceaux (limite d'envoi du dépôt), recollés dans le navigateur au premier clic
+let AC_VID_URL=null, AC_VID_CHARGE=null;
+function acVideo(){
+  const v=$('ac-vid'), b=$('ac-play'), t=$('ac-play-t'); if(!v) return;
+  const lancer=()=>{ if(!v.src) v.src=AC_VID_URL; v.controls=true; if(b) b.hidden=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+  if(AC_VID_URL) return lancer();
+  if(!AC_VID_CHARGE){
+    const parts=['video/presentation-1.bin','video/presentation-2.bin'], recu=[0,0], total=6567139;
+    AC_VID_CHARGE=Promise.all(parts.map((u,i)=>fetch(u+'?v=ec259785').then(r=>{
+      if(!r.ok) throw new Error('vidéo indisponible');
+      if(!r.body||!r.body.getReader) return r.arrayBuffer();
+      const lec=r.body.getReader(), bouts=[];
+      const lire=()=>lec.read().then(({done,value})=>{ if(done) return new Blob(bouts).arrayBuffer(); bouts.push(value); recu[i]+=value.length; const tt=$('ac-play-t'); if(tt) tt.textContent='Chargement… '+Math.min(99,Math.round((recu[0]+recu[1])/total*100))+' %'; return lire(); });
+      return lire();
+    }))).then(bufs=>{ AC_VID_URL=URL.createObjectURL(new Blob(bufs,{type:'video/mp4'})); return AC_VID_URL; });
+  }
+  if(t) t.textContent='Chargement…';
+  if(b) b.disabled=true;
+  AC_VID_CHARGE.then(lancer).catch(()=>{ AC_VID_CHARGE=null; if(b) b.disabled=false; const tt=$('ac-play-t'); if(tt) tt.textContent='La vidéo n’a pas pu se charger. Réessayer'; });
+}
+AFTER.accueil = () => { acCalc(S.acC||'demarcheur'); if(AC_VID_URL){ const v=$('ac-vid'); if(v){ v.src=AC_VID_URL; v.controls=true; const b=$('ac-play'); if(b) b.hidden=true; } } };
 PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
   <div class="page-h"><div><div class="eyebrow">Informations</div><h1>Confidentialité</h1><p>Ce que nous faisons de tes données, simplement.</p></div></div>
   <div class="card" style="line-height:1.7">
