@@ -188,7 +188,7 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 @media(max-width:480px){.hero h1{font-size:28px!important}.hero p{font-size:14px!important}.facts{gap:16px}.fact .num{font-size:22px}.plans{gap:12px}.plan{padding:18px}.steps4{gap:10px}.stp{padding:16px}.kpi .v{font-size:18px}.grid.g3,.grid.g4,.grid.g5{grid-template-columns:repeat(2,1fr)}.section-t{font-size:14px}}
 </style>
 <nav class="nav"><div class="nav-in">
-  <a class="brand" href="#accueil" id="brand"><span class="brand-mark">IC</span>Affiliation<span class="brand-sub" id="brand-sub"></span></a>
+  <a class="brand" href="#accueil" id="brand"><span class="brand-mark">A</span>Affiliation<span class="brand-sub" id="brand-sub"></span></a>
   <div class="nav-links" id="nav-links"></div>
   <div class="nav-right" id="nav-right"></div>
 </div></nav>
@@ -350,44 +350,7 @@ select.inp option{background:#16161F}
 /* Landing */
 
 /* ===== Accueil 3D : la scène est derrière, le texte défile par-dessus ===== */
-.l3{position:relative}
-.l3-fond{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(129,140,248,0.13),transparent 70%),radial-gradient(ellipse 40% 40% at 80% 30%,rgba(251,191,36,0.08),transparent 70%)}
 #l3c{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
-.l3.pret #l3c{opacity:1}
-.l3-vig{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 78% 74% at 50% 46%,transparent 42%,rgba(0,0,0,.5) 100%)}
-.l3.pret .l3-vig{opacity:1}
-.l3.sans3d #l3c,.l3.sans3d .l3-vig{display:none}
-.l3-img{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:none}
-.l3.fige .l3-img{display:block}
-.l3.fige #l3c{visibility:hidden}
-.l3-img i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .7s ease}
-.l3-img i.on{opacity:1}
-.l3-film{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;display:none;background:#07070b}
-.l3.film .l3-film{display:block}
-.l3.film #l3c,.l3.film .l3-img{display:none}
-body.l3on .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,15,.95)}
-.l3.sans3d .l3s{min-height:72vh}
-.l3.sans3d .l3s.h{min-height:calc(100vh - 60px)}
-.l3s{position:relative;z-index:1;min-height:125vh;display:flex;align-items:center;padding:0 max(24px,7vw);pointer-events:none}
-.l3s.h{min-height:calc(100vh - 60px)}
-.l3t{max-width:500px;pointer-events:auto;opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;will-change:opacity,transform}
-.l3t.vis{opacity:1;transform:none}
-.l3t.dr{margin-left:auto}
-.l3t h1{font-size:clamp(38px,5.6vw,70px);line-height:1.02;font-weight:700;margin:22px 0 18px;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.l3t h1 em,.l3t h2 em{font-style:normal;background:linear-gradient(135deg,var(--gold),#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.l3t h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03;font-weight:700;margin:12px 0 14px;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.l3t p{font-size:clamp(15px,1.45vw,18px);color:rgba(226,232,240,.8);margin-bottom:24px;text-shadow:0 1px 8px rgba(0,0,0,.75)}
-.l3-n{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
-.l3-prix{display:flex;align-items:baseline;gap:4px 10px;margin-bottom:18px;flex-wrap:wrap}
-.l3-prix b,.l3-prix s{white-space:nowrap}
-.l3-prix b{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--gold)}
-.l3-prix s{color:var(--dim);font-size:15px}
-.l3-prix span{font-size:12px;color:var(--dim)}
-.l3t .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.l3t .btn{padding:14px 24px;font-size:14px}
-.l3-bas{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;animation:float 2.4s ease-in-out infinite}
-.l3-suite{position:relative;z-index:2;background:var(--bg)}
-.l3-suite::before{content:"";position:absolute;left:0;right:0;top:-260px;height:260px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 @media(max-width:820px){
   .l3s{align-items:flex-end;padding:0 16px 8vh;min-height:118vh}
   .l3s.h{min-height:calc(100vh - 60px)}
@@ -560,6 +523,167 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   .world:hover{transform:scale(1.04)}
   .world.core{grid-column:1/-1}
 }
+</style>
+<style>
+/* ===== Accueil, version propre : même DA (noir et or, Space Grotesk + Inter), sans 3D ni animation au défilement. ===== */
+.brand-mark{font-size:14px}
+.ac{font-size:16.5px;line-height:1.6;color:var(--text)}
+.ac .in{max-width:1120px;margin:0 auto;padding:0 24px}
+.ac h1,.ac h2,.ac h3{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;text-wrap:balance}
+.ac h1{font-size:clamp(38px,5.6vw,72px);line-height:1.03;letter-spacing:-.035em;margin-top:18px}
+.ac h1 span{display:block}
+.ac h2{font-size:clamp(29px,3.6vw,46px);line-height:1.08;letter-spacing:-.028em;max-width:18em}
+.ac .chapo{font-size:18px;color:var(--muted);max-width:54ch;margin-top:16px}
+.ac section{padding:clamp(60px,8vw,108px) 0}
+.ac-sur{font-size:14px;font-weight:600;color:var(--gold)}
+.ac .btn{font-size:15.5px;padding:14px 26px;border-radius:10px;white-space:normal;text-align:center}
+.ac-lien{font-weight:600;color:var(--text);border-bottom:1px solid var(--gold);padding-bottom:3px}
+.ac-lien:hover{color:var(--gold)}
+.ac :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.ac-hero{padding:clamp(36px,5.5vw,76px) 0 clamp(52px,7vw,92px)!important;overflow:hidden}
+.ac-hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ac-hero .chapo{font-size:clamp(17px,1.5vw,19px)}
+.ac-ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:32px}
+
+.ac-cartes{position:relative;width:min(390px,76vw);aspect-ratio:1.586;margin:34px auto 0}
+.ac-carte{position:absolute;inset:0;border-radius:20px;padding:7% 7.5%;display:flex;flex-direction:column;background:linear-gradient(150deg,#1d1d27 0%,#101017 55%,#0b0b11 100%);border:1px solid rgba(251,191,36,.38);box-shadow:0 34px 60px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);transform:rotate(-5deg);color:#fff}
+.ac-carte .m{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#F59E0B);color:#0A0A0F;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif;flex:none}
+.ac-carte .h{display:flex;align-items:center;gap:10px}
+.ac-carte .h b{font:700 17px 'Space Grotesk',sans-serif}
+.ac-carte .h em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--muted)}
+.ac-carte .puce{width:42px;height:31px;border-radius:7px;margin-top:auto;background:linear-gradient(135deg,#FDE68A,var(--gold) 45%,#B7791F);position:relative;overflow:hidden}
+.ac-carte .puce i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 31%,rgba(10,10,15,.35) 31% 34%,transparent 34% 66%,rgba(10,10,15,.35) 66% 69%,transparent 69%),linear-gradient(0deg,transparent 47%,rgba(10,10,15,.35) 47% 53%,transparent 53%)}
+.ac-carte .cle{font:600 clamp(17px,5.4vw,24px)/1 'Space Grotesk',sans-serif;letter-spacing:.09em;color:var(--gold);margin-top:5%;white-space:nowrap}
+.ac-carte .b{display:flex;gap:11%;margin-top:5%}
+.ac-carte .b small{display:block;font-size:11.5px;color:var(--muted)}
+.ac-carte .b b{display:block;font-size:13.5px;font-weight:600;margin-top:2px}
+.ac-carte.dos{transform:translate(5%,-16%) rotate(6deg);background:linear-gradient(135deg,var(--gold),#F59E0B);border-color:transparent;color:#0A0A0F;flex-direction:row;align-items:flex-start;gap:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+.ac-carte.dos .m{background:#0A0A0F;color:var(--gold)}
+.ac-carte.dos b{font:700 17px/30px 'Space Grotesk',sans-serif}
+.ac-note{font-size:13px;color:var(--dim);margin:44px auto 0;max-width:340px;text-align:center}
+
+.ac-score{padding:0!important;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.ac-score .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ac-score .in>div{padding:26px 28px 26px 0}
+.ac-score .in>div+div{border-left:1px solid var(--border);padding-left:28px}
+.ac-score b{display:block;font:700 clamp(30px,3.4vw,42px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--gold);white-space:nowrap}
+.ac-score span{display:block;font-size:14.5px;color:var(--muted);margin-top:8px;max-width:28ch}
+
+.ac-billets{display:grid;gap:22px;margin-top:44px}
+.ac-billet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;background:#111118;border:1px solid var(--border);border-radius:16px}
+.ac-billet .corps{padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-content:start}
+.ac-billet .k{grid-column:1/-1;font-size:13.5px;font-weight:600;color:var(--gold)}
+.ac-billet h3{grid-column:1/-1;font-size:clamp(27px,3vw,36px);line-height:1.05;letter-spacing:-.025em;margin-bottom:10px}
+.ac-billet p{font-size:15.5px;color:var(--muted)}
+.ac-billet .gain{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-weight:600;font-size:16px;color:#fff}
+.ac-billet .gain small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+.ac-billet ul{list-style:none;font-size:14.5px;display:grid;gap:8px;align-content:start}
+.ac-billet li{padding-left:22px;position:relative;color:var(--text)}
+.ac-billet li::before{content:"";position:absolute;left:1px;top:.42em;width:10px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.ac-billet .souche{position:relative;border-left:1px dashed rgba(255,255,255,.22);padding:30px 26px 26px;display:flex;flex-direction:column}
+.ac-billet .souche::before,.ac-billet .souche::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--border)}
+.ac-billet .souche::before{top:-11px;clip-path:inset(50% 0 0 0)}
+.ac-billet .souche::after{bottom:-11px;clip-path:inset(0 0 50% 0)}
+.ac-billet .souche small{font-size:13.5px;color:var(--muted)}
+.ac-billet .souche s{font-size:15px;color:var(--dim);margin-top:6px}
+.ac-billet .prix{font:700 44px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--gold);margin:2px 0 8px;white-space:nowrap}
+.ac-billet .cond{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+.ac-billet .btn{margin-top:auto;width:100%;font-size:14.5px;padding:13px 14px}
+
+.ac-fond2{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ac-onglets{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 30px}
+.ac-onglet{font:600 14.5px/1 'Inter',sans-serif;color:var(--muted);background:transparent;border:1px solid var(--border);padding:11px 18px;border-radius:10px}
+.ac-onglet:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.ac-onglet.on{background:var(--gold);color:#0A0A0F;border-color:var(--gold)}
+.ac-jour{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ac-fil{list-style:none;border-left:1px solid rgba(255,255,255,.16);margin-left:6px}
+.ac-fil li{position:relative;padding:0 0 26px 28px}
+.ac-fil li:last-child{padding-bottom:0}
+.ac-fil li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg2)}
+.ac-fil b{display:block;font:600 19px/1.25 'Space Grotesk',sans-serif;color:#fff}
+.ac-fil b time{color:var(--gold);margin-right:10px;font-variant-numeric:tabular-nums}
+.ac-fil span{display:block;color:var(--muted);font-size:15.5px;margin-top:4px;max-width:46ch}
+.ac-ecran{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.ac-ecran .t{font-size:13px;color:var(--dim);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.ac-ecran .l{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--border);font-size:15px}
+.ac-ecran .l b{font:700 20px/1 'Space Grotesk',sans-serif;white-space:nowrap;color:#fff}
+.ac-ecran .l b.v{color:var(--green)}.ac-ecran .l b.j{color:var(--gold)}
+.ac-ecran .l small{font-size:12px;font-weight:600;color:var(--green);border:1px solid rgba(52,211,153,.35);border-radius:6px;padding:2px 8px}
+.ac-ecran .l time{font:600 15px 'Space Grotesk',sans-serif;color:var(--gold);margin-right:12px;font-variant-numeric:tabular-nums}
+
+.ac-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ac-regl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:500;margin-top:24px}
+.ac-regl label:first-child{margin-top:0}
+.ac-regl label b{font:700 24px/1 'Space Grotesk',sans-serif;color:var(--gold)}
+.ac-regl input[type=range]{width:100%;margin-top:12px;accent-color:var(--gold);height:28px;cursor:pointer}
+.ac-total{background:#111118;border:1px solid var(--border);border-radius:16px;padding:30px 34px}
+.ac-total small{font-size:14.5px;color:var(--muted)}
+.ac-total output{display:block;font:700 clamp(54px,7.4vw,96px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:var(--gold);white-space:nowrap;margin:8px 0 12px}
+.ac-total p{font-size:14.5px;color:var(--muted);max-width:42ch}
+
+.ac-etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid rgba(255,255,255,.16)}
+.ac-etapes li{counter-increment:e;padding:24px 26px 0 0}
+.ac-etapes li+li{padding-left:26px;border-left:1px solid var(--border)}
+.ac-etapes li::before{content:counter(e);display:block;font:700 40px/1 'Space Grotesk',sans-serif;color:var(--gold);margin-bottom:14px}
+.ac-etapes b{display:block;font:600 19px/1.25 'Space Grotesk',sans-serif;color:#fff}
+.ac-etapes span{display:block;color:var(--muted);font-size:15px;margin-top:8px}
+
+.ac-tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border:1px solid var(--border);border-radius:16px;background:#111118}
+.ac-tri>div{padding:30px 34px}
+.ac-tri>div+div{border-left:1px solid var(--border)}
+.ac-tri h3{font-size:20px;line-height:1.2;margin-bottom:16px}
+.ac-tri ul{list-style:none;display:grid;gap:12px;font-size:15.5px}
+.ac-tri li{padding-left:30px;position:relative}
+.ac-tri li::before{position:absolute;left:0;top:0;font-weight:700}
+.ac-tri .oui li::before{content:"✓";color:var(--green)}
+.ac-tri .non{color:var(--muted)}
+.ac-tri .non h3{color:var(--text)}
+.ac-tri .non li::before{content:"✕";color:var(--red)}
+
+.ac-faq{max-width:800px;margin-top:36px;border-top:1px solid var(--border)}
+.ac-faq details{border-bottom:1px solid var(--border)}
+.ac-faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;position:relative;font:600 18px/1.3 'Space Grotesk',sans-serif;color:#fff}
+.ac-faq summary::-webkit-details-marker{display:none}
+.ac-faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:500 26px/1 'Space Grotesk',sans-serif;color:var(--gold)}
+.ac-faq details[open] summary::after{content:"\2212"}
+.ac-faq p{padding:0 0 22px;color:var(--muted);max-width:62ch;font-size:15.5px}
+
+.ac-fin{background:var(--gold);color:#0A0A0F}
+.ac-fin h2{color:#0A0A0F;max-width:13em}
+.ac-fin p{font-size:18px;max-width:50ch;margin:18px 0 30px;color:rgba(10,10,15,.82)}
+.ac-fin .btn{background:#0A0A0F;color:#fff}
+.ac-fin .btn:hover{background:#1c1c26}
+.ac-fin .ac-lien{color:#0A0A0F;border-color:#0A0A0F}
+.ac-fin .ac-lien:hover{color:#0A0A0F;opacity:.7}
+.ac-fin :focus-visible{outline-color:#0A0A0F}
+.ac-pied{padding:26px 0;font-size:13.5px;color:var(--dim)}
+.ac-pied .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .ac-hero .in{grid-template-columns:minmax(0,1fr)}
+  .ac-cartes{margin-top:64px}
+  .ac-score .in{grid-template-columns:minmax(0,1fr)}
+  .ac-score .in>div{padding:20px 0}
+  .ac-score .in>div+div{border-left:0;border-top:1px solid var(--border);padding-left:0}
+  .ac-billet{grid-template-columns:minmax(0,1fr)}
+  .ac-billet .corps{grid-template-columns:minmax(0,1fr);padding:26px 22px}
+  .ac-billet ul{margin-top:16px}
+  .ac-billet .souche{border-left:0;border-top:1px dashed rgba(255,255,255,.22);padding:22px}
+  .ac-billet .souche::before{top:-11px;left:-11px;clip-path:inset(0 0 0 50%)}
+  .ac-billet .souche::after{top:-11px;bottom:auto;left:auto;right:-11px;clip-path:inset(0 50% 0 0)}
+  .ac-jour,.ac-calc{grid-template-columns:minmax(0,1fr)}
+  .ac-etapes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ac-etapes li{padding:22px 18px 22px 0}
+  .ac-etapes li+li{border-left:0;padding-left:0}
+  .ac-etapes li:nth-child(even){padding-left:18px;border-left:1px solid var(--border)}
+  .ac-etapes li:nth-child(n+3){border-top:1px solid var(--border)}
+  .ac-tri{grid-template-columns:minmax(0,1fr)}
+  .ac-tri>div{padding:24px 20px}
+  .ac-tri>div+div{border-left:0;border-top:1px solid var(--border)}
+  .ac-total{padding:24px 22px}
+}
+@media(max-width:480px){.ac .in{padding:0 18px}.ac-carte{padding:6% 7%}.ac-carte .m{width:25px;height:25px;font-size:13px;border-radius:7px}.ac-carte .h b,.ac-carte.dos b{font-size:15px;line-height:25px}.ac-carte .puce{width:32px;height:23px;border-radius:5px}.ac-carte .cle{margin-top:4%;font-size:17px}.ac-carte .b{margin-top:4%}.ac-carte .b small{font-size:10.5px}.ac-carte .b b{font-size:12.5px;margin-top:0}.ac{font-size:16px}.ac-ctas .btn{width:100%}.ac-ctas{gap:18px}.ac-etapes{grid-template-columns:minmax(0,1fr)}.ac-etapes li:nth-child(even){padding-left:0;border-left:0}.ac-etapes li+li{border-top:1px solid var(--border)}}
 </style>
 <div class="toast" id="toast"></div>
 
@@ -878,207 +1002,139 @@ function totalDue(){return demKeys().reduce((s,k)=>s+demStats(k).due,0)}
 const PAGES = {}, AFTER = {};
 
 /* ---------- Accueil ---------- */
+/* ----- Accueil : pas de 3D, pas d'animation au défilement. Du concret : les postes, une journée, un calcul. ----- */
+function l3Arret(){}
+const AC_GAIN={demarcheur:['10 € par joueur validé','Chaque joueur amené par tes influenceurs'],pronostiqueur:['30 € par joueur, puis 10 % de ses revenus','Chaque joueur qui fait son premier dépôt avec ton lien'],agence:['Ta propre équipe','Tu recrutes, tu formes, tu gères']};
+const AC_JOUR={
+  demarcheur:{fil:[['','Tu repères des comptes sport','Sur Instagram, TikTok, Snapchat ou Telegram : des créateurs qui parlent foot, NBA, tennis, MMA.'],['','Tu envoies tes messages','Ils sont déjà écrits dans ton espace. Tu les adaptes à la personne, tu envoies.'],['','Un influenceur dit oui','Tu remplis son contrat avec le bot, directement dans Telegram.'],['','Tu suis tes joueurs','Chaque joueur qu’il amène apparaît dans ton tableau de bord. 10 € chacun.']],
+    ecran:['Ton tableau de bord',`<div class="l"><span>Gagné</span><b class="v">135,00 €</b></div><div class="l"><span>À recevoir</span><b class="j">75,00 €</b></div><div class="l"><span>Déjà payé</span><b>60,00 €</b></div>`]},
+  pronostiqueur:{fil:[['08:30','Message du matin','Le bot ouvre la journée sur ton canal Telegram.'],['10:00','Prono safe','Le premier prono du jour part tout seul.'],['12:30','Combiné du jour','Tu choisis ce qui est publié et à quelle heure.'],['18:00','Teaser du soir','Avant les gros matchs, quand tes abonnés sont là.'],['22:30','Bilan de la journée','Les résultats, sans tricher.'],['','Et toi, pendant ce temps','Tu fais connaître ton canal sur TikTok et Instagram. Plus il grandit, plus tu gagnes.']],
+    ecran:['Le planning de ton canal',[['08:30','Message du matin'],['10:00','Prono safe'],['12:30','Combiné du jour'],['18:00','Teaser du soir'],['22:30','Bilan de la journée']].map(x=>`<div class="l"><span><time>${x[0]}</time>${x[1]}</span><small>Actif</small></div>`).join('')]},
+  agence:{fil:[['','Tu recrutes','Tu trouves tes démarcheurs avec un système de recrutement déjà prêt.'],['','Tu formes','Tu leur transmets la méthode, avec les mêmes outils que nous.'],['','Tu gères','Tu suis ton équipe, tu la fais progresser, tu règles les blocages.'],['','On t’accompagne','Un point en tête-à-tête chaque mois pour avancer.']],
+    ecran:['Dans le programme',['Formation business complète','Système de recrutement clé en main','Formation management d’équipe','Outils de gestion d’agence','Groupe privé fondateurs'].map(x=>`<div class="l"><span>${x}</span></div>`).join('')]}
+};
+function acJourHTML(r){
+  const J=AC_JOUR[r]||AC_JOUR.demarcheur;
+  return `<ol class="ac-fil">${J.fil.map(x=>`<li><b>${x[0]?`<time>${x[0]}</time>`:''}${x[1]}</b><span>${x[2]}</span></li>`).join('')}</ol>
+  <div class="ac-ecran"><div class="t"><span>${J.ecran[0]}</span><span>Exemple d’écran</span></div>${J.ecran[1]}</div>`;
+}
+function acJour(r){
+  S.acJ=r; const z=$('ac-jour'); if(z) z.innerHTML=acJourHTML(r);
+  document.querySelectorAll('[data-acj]').forEach(b=>{const on=b.dataset.acj===r;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+}
+function acCalcHTML(k){
+  return k==='pronostiqueur'
+    ? `<label for="ac-a">Joueurs qui déposent grâce à ton canal, par mois<b id="ac-av">8</b></label><input type="range" id="ac-a" min="1" max="60" value="8" oninput="acCalcMaj()">`
+    : `<label for="ac-a">Influenceurs que tu as signés<b id="ac-av">2</b></label><input type="range" id="ac-a" min="1" max="10" value="2" oninput="acCalcMaj()">
+       <label for="ac-b">Joueurs amenés par chacun, par mois<b id="ac-bv">4</b></label><input type="range" id="ac-b" min="1" max="15" value="4" oninput="acCalcMaj()">`;
+}
+function acCalcMaj(){
+  const k=S.acC||'demarcheur', a=$('ac-a'), b=$('ac-b'), o=$('ac-total'), d=$('ac-detail'); if(!a||!o) return;
+  const A=+a.value, B=b?+b.value:1; $('ac-av').textContent=A; if(b) $('ac-bv').textContent=B;
+  const tot=k==='pronostiqueur'?A*30:A*B*10;
+  o.textContent=tot.toLocaleString('fr-FR')+' €';
+  d.textContent=k==='pronostiqueur'?`${A} joueur${A>1?'s':''} × 30 €. Les 10 % sur leurs revenus viennent en plus et ne sont pas comptés ici.`:`${A} influenceur${A>1?'s':''} × ${B} joueur${B>1?'s':''} × 10 €.`;
+}
+function acCalc(k){
+  S.acC=k; const z=$('ac-regl'); if(z) z.innerHTML=acCalcHTML(k);
+  document.querySelectorAll('[data-acc]').forEach(b=>{const on=b.dataset.acc===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  acCalcMaj();
+}
 PAGES.accueil = () => {
-  const P=id=>PLANS.find(p=>p.id===id);
-  const prix=id=>`<div class="l3-prix"><b>${esc(P(id).price)}</b><s>${esc(P(id).old)}</s><span>paiement après validation</span></div>`;
-  return `<div class="l3" id="l3">
-<div class="l3-fond"></div>
-<canvas id="l3c" aria-hidden="true"></canvas>
-<div class="l3-img" id="l3i" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<video class="l3-film" id="l3v" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
-<div class="l3-vig"></div>
-<section class="l3s h">
-  <div class="l3t vis">
-    <span class="chip"><i></i>Recrutement ouvert</span>
-    <h1>Gagne de l'argent avec le <em>sport</em> et les <em>réseaux sociaux</em></h1>
-    <p>Rejoins un réseau structuré, formé et accompagné. Choisis ton rôle, suis ta formation, et commence à générer des revenus dès la première semaine.</p>
-    <div class="ctas"><a class="btn btn-gold" href="#candidater">Candidater</a><button class="btn btn-ghost" onclick="document.querySelectorAll('.l3s')[1].scrollIntoView({behavior:'smooth',block:'center'})">Découvrir les parcours</button></div>
+  const jr=S.acJ||'demarcheur';
+  const billet=p=>`<article class="ac-billet">
+    <div class="corps">
+      <div class="k">${esc(p.k)}</div><h3>${esc(p.name)}</h3>
+      <div><p>${esc(p.d)}</p><div class="gain">${AC_GAIN[p.id][0]}<small>${AC_GAIN[p.id][1]}</small></div></div>
+      <ul>${p.items.map(i=>`<li>${esc(i[0])}</li>`).join('')}</ul>
+    </div>
+    <div class="souche"><small>Ton accès</small>${p.old?`<s>${esc(p.old)}</s>`:''}<div class="prix">${esc(p.price)}</div><div class="cond">À régler une fois ta candidature acceptée. Rien à payer maintenant.</div><button class="btn btn-gold" onclick="pickPlan('${p.id}')">Candidater</button></div>
+  </article>`;
+  return `<div class="ac">
+<section class="ac-hero"><div class="in">
+  <div>
+    <p class="ac-sur">Recrutement ouvert</p>
+    <h1><span>Le sport et les réseaux, tu connais.</span> <span>Fais‑en un revenu.</span></h1>
+    <p class="chapo">Affiliation recrute des démarcheurs, des pronostiqueurs et des chefs d’équipe. On te forme, on te donne les outils, et tu touches une commission pour chaque joueur que ton travail amène.</p>
+    <div class="ac-ctas"><a class="btn btn-gold" href="#candidater">Candidater</a><a class="ac-lien" href="#accueil" onclick="event.preventDefault();$('ac-postes').scrollIntoView({behavior:'smooth'})">Voir les trois postes</a></div>
   </div>
-  <div class="l3-bas">Fais défiler</div>
-</section>
-<section class="l3s">
-  <div class="l3t">
-    <div class="l3-n">Parcours 1 · le plus demandé</div>
-    <h2>Démarcheur</h2>
-    <p>Tu contactes des influenceurs sur les réseaux. Ils signent. Tu touches une commission sur chaque joueur qu'ils ramènent.</p>
-    ${prix('demarcheur')}
-    <div class="ctas"><button class="btn btn-gold" onclick="pickPlan('demarcheur')">Devenir démarcheur</button></div>
+  <div>
+    <div class="ac-cartes" role="img" aria-label="Ta carte d’accès Affiliation, avec ta clé personnelle.">
+      <div class="ac-carte dos" aria-hidden="true"><span class="m">A</span><b>Pronostiqueur</b></div>
+      <div class="ac-carte" aria-hidden="true">
+        <div class="h"><span class="m">A</span><b>Affiliation</b><em>Accès membre</em></div>
+        <div class="puce"><i></i></div>
+        <div class="cle">IC-DEM-••••-••••</div>
+        <div class="b"><div><small>Poste</small><b>Démarcheur</b></div><div><small>Ta clé ouvre</small><b>Formation et outils</b></div></div>
+      </div>
+    </div>
+    <p class="ac-note">Ta clé d’accès personnelle : tu la reçois une fois ta candidature acceptée.</p>
   </div>
-</section>
-<section class="l3s">
-  <div class="l3t dr">
-    <div class="l3-n">Parcours 2</div>
-    <h2>Pronostiqueur</h2>
-    <p>Tu analyses les matchs et tu publies tes pronos. Ton canal grandit, et chaque joueur inscrit grâce à toi te rapporte.</p>
-    ${prix('pronostiqueur')}
-    <div class="ctas"><button class="btn btn-gold" onclick="pickPlan('pronostiqueur')">Devenir pronostiqueur</button></div>
-  </div>
-</section>
-<section class="l3s">
-  <div class="l3t">
-    <div class="l3-n">Parcours 3 · programme avancé</div>
-    <h2>Lance ton <em>agence</em></h2>
-    <p>Tu recrutes ton équipe, tu la formes, tu la gères. Le système complet, répliqué pour toi.</p>
-    ${prix('agence')}
-    <div class="ctas"><button class="btn btn-gold" onclick="pickPlan('agence')">Lancer mon agence</button></div>
-  </div>
-</section>
-<section class="l3s">
-  <div class="l3t dr">
-    <div class="l3-n">À toi de jouer</div>
-    <h2>Chaque joueur validé <em>compte</em></h2>
-    <p>Formation complète, outils et accompagnement inclus. Les places sont limitées : si tu es motivé et sérieux, on a une place pour toi.</p>
-    <div class="ctas"><a class="btn btn-gold" href="#candidater">Remplir ma candidature</a><a class="btn btn-ghost" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Écrire sur Telegram</a></div>
-  </div>
-</section>
-</div>
-<div class="l3-suite">
-<section class="sec" id="parcours">
-  <div class="sec-h"><div class="eyebrow">3 parcours disponibles</div><h2>Choisis ton parcours</h2><p>Trois rôles, trois façons de gagner. Formation complète et accompagnement inclus.</p></div>
-  <div class="plans">${PLANS.map(p=>`
-    <div class="plan${p.pop?' pop':''}">${p.pop?'<span class="tag">Populaire</span>':''}
-      <div class="k">${esc(p.k)}</div><h3>${esc(p.name)}</h3><p class="d">${esc(p.d)}</p>
-      <ul>${p.items.map(i=>`<li>${esc(i[0])}<span>val. ${esc(i[1])}</span></li>`).join('')}</ul>
-      <div class="tot">Valeur totale : <b>${esc(p.total)}</b> de contenu</div>
-      <div class="price"><b>${esc(p.price)}</b><s>${esc(p.old)}</s></div>
-      <div class="pn">Paiement après validation — rien à payer maintenant</div>
-      <button class="btn ${p.pop?'btn-gold':'btn-ghost'}" onclick="pickPlan('${p.id}')">Postuler maintenant</button>
-    </div>`).join('')}
-  </div>
-</section>
+</div></section>
 
-<section class="sec">
-  <div class="sec-h"><div class="eyebrow">Processus simple</div><h2>Comment ça marche</h2><p>De la candidature à tes premiers revenus, en 4 étapes.</p></div>
-  <div class="steps4">
-    ${[['Choisis ton parcours','Démarcheur, pronostiqueur ou agence — sélectionne le rôle qui te correspond.'],['Remplis ta candidature','Un formulaire adapté à ton profil. On veut des gens motivés, pas des touristes.'],['Suis ta formation','Une IA te forme de façon personnalisée. Tu avances à ton rythme, module par module.'],['Commence à gagner','Tu reçois ta clé, tu appliques, et tu génères tes premiers revenus.']].map((s,i)=>`<div class="stp"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
-  </div>
-</section>
+<section class="ac-score"><div class="in">
+  <div><b>10 €</b><span>par joueur validé, quand tu es démarcheur</span></div>
+  <div><b>30 € + 10 %</b><span>par joueur puis sur ses revenus, quand tu es pronostiqueur</span></div>
+  <div><b>24,99 €</b><span>ton accès, à régler seulement si ta candidature est acceptée</span></div>
+</div></section>
 
-<section class="sec">
-  <div class="sec-h"><div class="eyebrow">Profil recherché</div><h2>Ce qu'on attend de toi</h2><p>On ne prend pas tout le monde. On cherche des profils sérieux, motivés et prêts à bosser.</p></div>
-  <div class="steps4">
-    ${[['De la motivation','Pas besoin d’expérience, mais il faut être prêt à apprendre et à appliquer.'],['Du temps à investir','Minimum quelques heures par jour. Ce n’est pas un truc à faire entre deux cours.'],['De la discrétion','Nos méthodes et outils sont confidentiels. Ce qui se passe dans le réseau reste dans le réseau.'],['Un vrai objectif','Tu veux te créer un revenu en ligne, pas juste « tester pour voir ».']].map((s,i)=>`<div class="stp"><div class="n">${String.fromCharCode(65+i)}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
-  </div>
-</section>
+<section id="ac-postes"><div class="in">
+  <h2>Trois postes, une seule équipe</h2>
+  <p class="chapo">Choisis celui qui te ressemble. La formation et les outils sont compris dans ton accès.</p>
+  <div class="ac-billets">${PLANS.map(billet).join('')}</div>
+</div></section>
 
-<section class="sec">
-  <div class="cta-box">
-    <div class="eyebrow">Appel découverte</div>
-    <h2 style="margin-top:10px">Tu veux en savoir plus ?</h2>
-    <p>Écris-nous sur Telegram : on t'explique le fonctionnement, on répond à tes questions et on voit quel parcours te correspond.</p>
-    <a class="btn btn-gold" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Nous écrire sur Telegram</a>
-    <div class="note">Sans engagement · 100% gratuit · @ZakPartner</div>
-  </div>
-</section>
+<section class="ac-fond2"><div class="in">
+  <h2>À quoi ressemble une journée</h2>
+  <div class="ac-onglets">${[['demarcheur','Démarcheur'],['pronostiqueur','Pronostiqueur'],['agence','Agence']].map(x=>`<button class="ac-onglet${x[0]===jr?' on':''}" data-acj="${x[0]}" aria-pressed="${x[0]===jr}" onclick="acJour('${x[0]}')">${x[1]}</button>`).join('')}</div>
+  <div class="ac-jour" id="ac-jour">${acJourHTML(jr)}</div>
+</div></section>
 
-<section class="sec">
-  <div class="sec-h"><div class="eyebrow">Questions fréquentes</div><h2>FAQ</h2></div>
-  <div class="faq">
-    ${[['J’ai besoin d’expérience ?','Non. La formation est faite pour t’apprendre tout de zéro. Ce qu’on demande c’est de la motivation et du sérieux.'],['Combien je peux gagner ?','Ça dépend de ton investissement. Pas de promesse irréaliste — tes résultats dépendent de toi.'],['La formation est en ligne ?','Oui, 100% en ligne. Une IA te guide à travers chaque module. Tu avances à ton rythme.'],['Je peux changer de parcours ?','Oui. Un démarcheur qui veut devenir pronostiqueur ou lancer son agence peut évoluer. Le réseau récompense ceux qui progressent.'],['C’est quoi la clé d’accès ?','Une fois validé, tu reçois un accès personnel et sécurisé à ta formation et tes outils. Cet accès est révocable.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
+<section><div class="in">
+  <h2>Fais ton calcul</h2>
+  <p class="chapo">Bouge les curseurs. C’est une simulation, pas une promesse : le résultat dépend du travail que tu fournis.</p>
+  <div class="ac-onglets">${[['demarcheur','Démarcheur'],['pronostiqueur','Pronostiqueur']].map(x=>`<button class="ac-onglet" data-acc="${x[0]}" aria-pressed="false" onclick="acCalc('${x[0]}')">${x[1]}</button>`).join('')}</div>
+  <div class="ac-calc">
+    <div class="ac-regl" id="ac-regl"></div>
+    <div class="ac-total"><small>Ta commission sur un mois</small><output id="ac-total" for="ac-a ac-b">0 €</output><p id="ac-detail"></p></div>
   </div>
-</section>
+</div></section>
 
-<section class="sec">
-  <div class="sec-h"><div class="eyebrow">Multi-plateformes</div><h2>Prospecte partout</h2><p>Nos démarcheurs travaillent sur tous les réseaux. Aucune limite.</p></div>
-  <div style="display:flex;justify-content:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap;max-width:800px;margin:0 auto">
-    ${['Instagram','TikTok','Telegram','Snapchat','Twitter','YouTube','WhatsApp','Discord'].map(p=>`<div style="text-align:center;min-width:80px"><div style="width:52px;height:52px;border-radius:14px;background:var(--card2);border:1px solid var(--border);display:grid;place-items:center;margin:0 auto 8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--gold)">${p.slice(0,2).toUpperCase()}</div><div style="font-size:12px;color:var(--muted)">${p}</div></div>`).join('')}
+<section class="ac-fond2"><div class="in">
+  <h2>Comment tu rentres</h2>
+  <ol class="ac-etapes">
+    <li><b>Tu candidates</b><span>Un formulaire de quelques minutes, adapté au poste que tu vises.</span></li>
+    <li><b>On te répond</b><span>On lit chaque candidature. Si ton profil colle, on te recontacte.</span></li>
+    <li><b>Tu reçois ta clé</b><span>Tu règles ton accès une fois accepté, pas avant. Ta clé ouvre ta formation et tes outils.</span></li>
+    <li><b>Tu te formes, tu démarres</b><span>Formation en ligne, à ton rythme. Ensuite : premier contrat ou premier prono.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="in">
+  <h2>On ne prend pas tout le monde</h2>
+  <p class="chapo">Pas besoin d’expérience. Par contre, il faut vraiment vouloir bosser.</p>
+  <div class="ac-tri">
+    <div class="oui"><h3>C’est pour toi si</h3><ul><li>Tu es prêt à apprendre et à appliquer ce qu’on te montre.</li><li>Tu peux y passer quelques heures par jour.</li><li>Tu sais rester discret : nos méthodes restent dans l’équipe.</li><li>Tu veux un vrai revenu en ligne, pas un essai de deux jours.</li></ul></div>
+    <div class="non"><h3>Passe ton chemin si</h3><ul><li>Tu cherches de l’argent sans rien faire.</li><li>Tu comptes faire ça entre deux cours, cinq minutes par-ci par-là.</li><li>Tu veux juste « tester pour voir ».</li></ul></div>
   </div>
-</section>
+</div></section>
 
-<section class="sec">
-  <div class="cta-box"><h2>Prêt à commencer ?</h2><p>Les places sont limitées. Si t'es motivé et sérieux, on a une place pour toi.</p><a class="btn btn-gold" href="#candidater">Remplir ma candidature</a></div>
-</section>
-<footer class="foot">© 2026 Affiliation · Tous droits réservés · <a href="#confidentialite" style="color:inherit">Confidentialité</a></footer>
+<section class="ac-fond2"><div class="in">
+  <h2>Tes questions</h2>
+  <div class="ac-faq">
+    ${[['J’ai besoin d’expérience ?','Non. La formation part de zéro. Ce qu’on demande, c’est de la motivation et du sérieux.'],['Combien je peux gagner ?','Un démarcheur touche 10 € par joueur validé. Un pronostiqueur touche 30 € par joueur qui fait son premier dépôt, puis 10 % de ses revenus. Le total dépend de ton travail : on ne te promet aucun montant.'],['Je suis payé quand ?','Les commissions des démarcheurs sont versées entre le 5 et le 10 de chaque mois, sur ton adresse crypto. Ton tableau de bord affiche ce que tu as gagné, ce qui reste à recevoir et ce qui a déjà été payé.'],['Quand est-ce que je paie mon accès ?','Seulement si ta candidature est acceptée. Candidater ne coûte rien.'],['La formation est en ligne ?','Oui, entièrement. Une IA te guide module par module et tu avances à ton rythme.'],['Je peux changer de poste ?','Oui. Un démarcheur peut devenir pronostiqueur ou lancer son agence plus tard.'],['C’est quoi, la clé d’accès ?','Une fois accepté, tu reçois une clé personnelle qui ouvre ta formation et tes outils. On peut la désactiver si les règles ne sont pas respectées.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
+  </div>
+</div></section>
+
+<section class="ac-fin"><div class="in">
+  <h2>Ta candidature prend quelques minutes</h2>
+  <p>Dis-nous qui tu es et quel poste tu vises. Une question avant de te lancer ? Écris-nous sur Telegram, on te répond.</p>
+  <div class="ac-ctas"><a class="btn" href="#candidater">Candidater</a><a class="ac-lien" href="https://t.me/ZakPartner" target="_blank" rel="noopener">Écrire à @ZakPartner</a></div>
+</div></section>
+<footer class="ac-pied"><div class="in"><span>© 2026 Affiliation</span><a href="#confidentialite">Confidentialité</a></div></footer>
 </div>`;
 };
-/* ----- Accueil 3D : chargement de la scène, avancement au défilement, nettoyage en quittant la page ----- */
-let L3=null, l3Ecoute=null, FILMJEU=null;
-const FILM={"u0":0.45,"pas":60,"ips":30,"paysage":{"f":["film-paysage-1.bin","film-paysage-2.bin","film-paysage-3.bin"],"n":289,"affiche":"film-paysage.jpg"},"portrait":{"f":["film-portrait-1.bin","film-portrait-2.bin"],"n":289,"affiche":"film-portrait.jpg"},"v":"fdd1dee4"};
-function filmArret(){
-  const E=FILMJEU; if(!E) return; FILMJEU=null;
-  cancelAnimationFrame(E.raf); window.removeEventListener('resize',E.surTaille);
-  try{E.v.pause(); E.v.removeAttribute('src'); E.v.removeAttribute('poster'); E.v.load()}catch(e){}
-  if(E.url) URL.revokeObjectURL(E.url);
-}
-function filmDepart(racine){
-  const v=$('l3v'); if(!v||FILMJEU) return;
-  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sorte=()=>window.innerWidth/window.innerHeight<0.85?'portrait':'paysage';
-  const E=FILMJEU={v,raf:0,url:null,sorte:null,uL:null,img:-1,pret:false,n:0,dernier:0};
-  const echec=()=>{ if(FILMJEU!==E) return; filmArret(); racine.classList.remove('film','pret'); racine.classList.add('sans3d') };
-  const charger=()=>{
-    const k=sorte(); if(k===E.sorte) return; E.sorte=k; E.pret=false; E.img=-1; const F=FILM[k]; E.n=F.n;
-    v.poster=F.affiche+'?v='+FILM.v;
-    Promise.all(F.f.map(x=>fetch(x+'?v='+FILM.v).then(r=>{ if(!r.ok) throw 0; return r.blob() }))).then(parts=>{
-      if(FILMJEU!==E||E.sorte!==k) return;
-      if(E.url) URL.revokeObjectURL(E.url);
-      E.url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
-      v.addEventListener('loadeddata',()=>{ if(FILMJEU!==E||E.sorte!==k) return; const p=v.play(); const suite=()=>{ try{v.pause()}catch(e){} E.pret=true }; if(p&&p.then) p.then(suite,suite); else suite() },{once:true});
-      v.addEventListener('error',echec,{once:true});
-      v.src=E.url; v.load();
-    }).catch(echec);
-  };
-  E.surTaille=()=>charger(); window.addEventListener('resize',E.surTaille,{passive:true});
-  racine.classList.remove('sans3d','fige'); racine.classList.add('film','pret'); charger();
-  const tic=t=>{
-    if(FILMJEU!==E) return; E.raf=requestAnimationFrame(tic);
-    const dt=Math.min(0.1,(t-E.dernier)/1000); E.dernier=t;
-    if(!E.pret||document.hidden) return;
-    let u=S.l3u||0; if(calme) u=Math.min(4,Math.floor(u))+0.5;                    // animations réduites : une vue par chapitre
-    if(E.uL===null) E.uL=u; const d=u-E.uL; E.uL=Math.abs(d)<0.0015?u:E.uL+d*(1-Math.exp(-9*dt));
-    const i=Math.max(0,Math.min(E.n-1,Math.round((E.uL-FILM.u0)*FILM.pas)));
-    if(i!==E.img&&!v.seeking){ E.img=i; try{v.currentTime=(i+0.5)/FILM.ips}catch(e){} }
-  };
-  E.raf=requestAnimationFrame(tic);
-}
-function l3Arret(){
-  S.l3jeton=null;
-  if(l3Ecoute){window.removeEventListener('scroll',l3Ecoute.surDefil);window.removeEventListener('resize',l3Ecoute.surTaille);l3Ecoute=null}
-  document.body.classList.remove('l3on');
-  if(L3){try{L3.detruire()}catch(e){} L3=null; window.__l3=null}
-  filmArret();
-}
-AFTER.accueil = () => {
-  const racine=$('l3'), cv=$('l3c'); if(!racine||!cv) return;
-  const secs=[...racine.querySelectorAll('.l3s')], textes=secs.map(x=>x.querySelector('.l3t')), vus=secs.map((x,i)=>i===0);
-  let pos=[], attente=0;
-  const mesurer=()=>{pos=secs.map(x=>({top:x.getBoundingClientRect().top+window.scrollY,h:x.offsetHeight}))};
-  const maj=()=>{
-    attente=0; if(!pos.length) mesurer();
-    const vh=window.innerHeight, c=window.scrollY+vh/2; let u=0;
-    pos.forEach((p,i)=>{
-      if(c>=p.top&&c<p.top+p.h) u=i+(c-p.top)/p.h; else if(i===pos.length-1&&c>=p.top+p.h) u=pos.length+(c-p.top-p.h)/vh;
-      const v=i===0 ? c<p.top+p.h*0.92 : Math.abs(c-(p.top+p.h/2))<p.h*0.4;
-      if(v!==vus[i]){vus[i]=v; if(textes[i]) textes[i].classList.toggle('vis',v)}
-    });
-    S.l3u=u;
-    const k=Math.min(4,Math.max(0,Math.floor(u)));
-    if(k!==S.l3k){ const vues=$('l3i'); if(vues){ [...vues.children].forEach((x,i)=>x.classList.toggle('on',i===k)); S.l3k=k } }
-  };
-  const surDefil=()=>{ if(!attente) attente=requestAnimationFrame(maj) };
-  const surTaille=()=>{ mesurer(); surDefil() };
-  l3Ecoute={surDefil,surTaille}; window.addEventListener('scroll',surDefil,{passive:true}); window.addEventListener('resize',surTaille,{passive:true});
-  S.l3k=-1; document.body.classList.add('l3on'); mesurer(); maj(); setTimeout(surTaille,1200);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(l3Ecoute) surTaille() });
-  // Quelle machine ? Avec une carte graphique : la 3D en direct. Sans (ou si elle ne suit pas) : le film, même qualité, aucun calcul.
-  const q=location.search, essai=/[?&]essai3d/.test(q);
-  let ok=false, logiciel=false;
-  try{ const c=document.createElement('canvas'), g=c.getContext('webgl2')||c.getContext('webgl'); ok=!!g;
-    if(g){ const d=g.getExtension('WEBGL_debug_renderer_info'); logiciel=/basic render|swiftshader|llvmpipe|software|softpipe/i.test(d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):''); const pc=g.getExtension('WEBGL_lose_context'); if(pc) pc.loseContext() } }catch(e){}
-  const direct=essai||/[?&]direct/.test(q);
-  if(/[?&]film/.test(q)||(!direct&&(!ok||logiciel))){ filmDepart(racine); return }
-  if(!ok){ racine.classList.add('sans3d'); return }
-  const jeton={}; S.l3jeton=jeton;
-  const polices=document.fonts&&document.fonts.load ? Promise.race([Promise.all(['400 25px Inter','600 27px Inter','700 46px Inter','800 132px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>0) : Promise.resolve();
-  Promise.all([import('./accueil3d.js?v=ec609d03f3'),polices]).then(([m])=>{
-    if(S.l3jeton!==jeton||!document.body.contains(cv)) return;
-    const nq=(q.match(/[?&]niveau=([0-3])/)||[])[1];
-    L3=m.monter(cv,{essai,echelle:+((q.match(/[?&]echelle=([0-9.]+)/)||[])[1]||0)||undefined,niveau:nq!=null?+nq:undefined,calme:matchMedia('(prefers-reduced-motion: reduce)').matches,u:()=>S.l3u,pret:()=>racine.classList.add('pret'),
-      peine:()=>{ if(direct||S.l3jeton!==jeton) return; try{L3.detruire()}catch(e){} L3=null; S.l3jeton=null; filmDepart(racine) },
-      echec:()=>{ if(S.l3jeton!==jeton) return; L3=null; S.l3jeton=null; filmDepart(racine) }});
-    if(essai){racine.classList.add('pret');window.__l3=L3}
-  }).catch(()=>filmDepart(racine));
-};
+AFTER.accueil = () => { acCalc(S.acC||'demarcheur'); };
 PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
   <div class="page-h"><div><div class="eyebrow">Informations</div><h1>Confidentialité</h1><p>Ce que nous faisons de tes données, simplement.</p></div></div>
   <div class="card" style="line-height:1.7">
@@ -1744,7 +1800,7 @@ const espaceEtapes = () => {
   const plan=PLANS.find(p=>p.id===r);
   const etapes = r==='agence'
     ? [['Ton accès est actif','Tu fais partie d\'Affiliation en tant qu\'agence.'],['On cale ton lancement','L\'équipe te contacte sur Telegram pour démarrer ton agence.'],['Tu recrutes et tu encaisses','Tes démarcheurs signent des influenceurs, tu touches sur chaque joueur.']]
-    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général — tout le système suit ta niche.'],['Crée ton canal Telegram','Ajoute le bot Prono Manager comme admin, il postera automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes screenshots, le bot poste les bilans.'],['Gagne de l\'argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']];
+    : [['Ton accès est actif','Tu fais partie d\'Affiliation en tant que pronostiqueur.'],['Choisis ton sport','Foot, tennis, NBA, MMA ou sport général — tout le système suit ta niche.'],['Crée ton canal Telegram','Ajoute le bot Prono Manager comme admin, il postera automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes screenshots, le bot poste les bilans.'],['Gagne de l\'argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']];
   return `<div class="wrap narrow" style="max-width:820px">
   <div class="page-h"><div><div class="eyebrow">Espace ${esc(lab.toLowerCase())}</div><h1>Salut ${esc(S.session.name)}</h1><p>Voici où tu en es, et la suite.</p></div></div>
   <div class="card">${etapes.map((e,i)=>`<div class="row" style="gap:14px;padding:12px 0;align-items:flex-start;${i?'border-top:1px solid var(--border)':''}"><span class="badge ${i===0?'b-on':'b-gold'}" style="min-width:26px;text-align:center">${i===0?'✓':i+1}</span><div><div style="font-weight:600;font-size:14px">${esc(e[0])}</div><div class="c-muted" style="font-size:13px;margin-top:2px">${esc(e[1])}</div></div></div>`).join('')}</div>
@@ -1803,7 +1859,7 @@ function espacePronostiqueur(){
     <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="${PRONO_BOT}${d.injoignable?'':'?start='+encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">Ouvrir Prono Manager</a><button class="btn btn-ghost btn-sm" onclick="chargerProno(true)">${d.injoignable?'Réessayer':'J’ai relié le bot'}</button></div></div>
     <div class="section-t">Ta rémunération</div>${REMU_PRONO()}
     <div class="section-t">Ton parcours</div>
-    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, rugby, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Dans Prono Manager, touche « Ajouter le bot à mon canal » : il le relie tout seul et poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']])}
+    ${etapesListe([['Choisis ton sport','Foot, tennis, NBA, MMA ou sport général : tout le système suit ta niche.'],['Crée ton canal Telegram','Dans Prono Manager, touche « Ajouter le bot à mon canal » : il le relie tout seul et poste automatiquement.'],['Publie tes pronos','Le système génère les cartes de match. Tu envoies tes captures, le bot poste les bilans.'],['Gagne de l’argent','30 € par joueur qui dépose via ton lien Celsius, plus 10 % de RevShare. Tout est suivi automatiquement.']])}
   </div>`;
   if(d.vipDemande&&d.vipDemande.statut!=='refusee'&&!S.vipDemande) S.vipDemande=d.vipDemande.nom||'ton bot';
   const st=d.stats||{}, canal=d.canal||{}, g=d.grille||[], actifs=g.filter(x=>x.active!==false).length;
@@ -2164,7 +2220,7 @@ const PRONO_TUNNEL=[
     <div class="card" style="padding:4px 18px">
       ${pEtape(1,'Active Prono Manager',`Ouvre <a href="${PRONO_BOT}?start=${encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">@pronomanager_bot</a> et envoie-lui ce message :<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><code style="padding:7px 11px;border-radius:8px;background:rgba(255,255,255,0.06);font-size:13px">/start ${esc(S.session.key)}</code><button class="btn btn-ghost btn-sm" onclick="copyText('/start '+S.session.key,this)">Copier</button></div>`)}
       ${pEtape(2,'Attends la validation','Zak reçoit ta demande et la valide. Il crée ton groupe privé avec toi et le bot.')}
-      ${pEtape(3,'Choisis ta langue et ton sport','Le bot te pose les questions. Tout le système suit ta niche : foot, tennis, NBA, rugby, MMA ou sport général.')}
+      ${pEtape(3,'Choisis ta langue et ton sport','Le bot te pose les questions. Tout le système suit ta niche : foot, tennis, NBA, MMA ou sport général.')}
       ${pEtape(4,'Crée ton canal Telegram','Nouveau canal, mets-le en public. Puis dans Prono Manager, touche « Ajouter le bot à mon canal » et choisis-le : le bot le relie tout seul.')}
       ${pEtape(5,'Envoie ton lien Celsius','Le bot te le demande juste après. Colle-le : il apparaîtra sous chaque prono. Pas encore de lien ? Tape /skip et demande-le à Zak.')}
       ${pEtape(6,'Active l\'auto-post','Bouton AUTO dans le menu du bot, ou Réglages dans la mini-app. À partir de là, ton canal vit tout seul.')}
