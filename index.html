@@ -1063,7 +1063,7 @@ function acCalc(k){
   acCalcMaj();
 }
 PAGES.accueil = () => {
-  const jr=S.acJ||'demarcheur';
+  const jr=(S.acJ&&S.acJ!=='agence')?S.acJ:'demarcheur';
   const billet=p=>`<article class="ac-billet${p.complet?' complet':''}">
     <div class="corps">
       <div class="k">${esc(p.k)}</div><h3>${esc(p.name)}</h3>
@@ -1120,7 +1120,7 @@ PAGES.accueil = () => {
 
 <section class="ac-fond2"><div class="in">
   <h2>À quoi ressemble une journée</h2>
-  <div class="ac-onglets">${[['demarcheur','Démarcheur'],['pronostiqueur','Pronostiqueur'],['agence','Agence']].map(x=>`<button class="ac-onglet${x[0]===jr?' on':''}" data-acj="${x[0]}" aria-pressed="${x[0]===jr}" onclick="acJour('${x[0]}')">${x[1]}</button>`).join('')}</div>
+  <div class="ac-onglets">${[['demarcheur','Démarcheur'],['pronostiqueur','Pronostiqueur']].map(x=>`<button class="ac-onglet${x[0]===jr?' on':''}" data-acj="${x[0]}" aria-pressed="${x[0]===jr}" onclick="acJour('${x[0]}')">${x[1]}</button>`).join('')}</div>
   <div class="ac-jour" id="ac-jour">${acJourHTML(jr)}</div>
 </div></section>
 
