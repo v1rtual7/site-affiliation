@@ -699,6 +699,13 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .ac-play-i{width:26px;height:26px;border-radius:50%;background:#0A0A0F;position:relative;flex:none}
 .ac-play-i::after{content:'';position:absolute;left:10px;top:7px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent}
 @media (max-width:860px){.ac-video .in{grid-template-columns:minmax(0,1fr)}.ac-lecteur{order:-1}.ac-video .chapo{max-width:none}}
+
+/* Offre Agence fermée (21/12/2026) */
+.ac-billet.complet .corps{opacity:.55}
+.ac-billet.complet .souche .prix{color:var(--muted)}
+.ac-billet.complet .souche .btn[disabled]{opacity:1;cursor:not-allowed;background:transparent;border:1px solid var(--border);color:var(--muted);box-shadow:none}
+.role-opt.complet{opacity:.5;cursor:not-allowed}
+.role-opt.complet .pr b{color:var(--muted)}
 </style>
 <div class="toast" id="toast"></div>
 
@@ -778,7 +785,7 @@ const PLANS = [
   {id:'pronostiqueur',k:'Idéal pour démarrer',name:'Pronostiqueur',d:'Tu animes ton canal de pronos, le bot publie pour toi. Tu touches 30 € par joueur qui fait son premier dépôt, plus 10 % de RevShare. Formation complète incluse.',
    items:[['Formation analyse sportive complète','199€'],['Méthode d’analyse exclusive','79€'],['Stratégie monétisation codes bookmakers','69€'],['Accès données stats avancées','49€/mois'],['Templates publications pronos','39€'],['Plateforme formation IA 24/7','79€'],['Tableau de bord performances','29€'],['Canal privé experts + accompagnement','29€/mois'],['Support prioritaire 7j/7','19€/mois']],
    total:'+590€',price:'24,99€',old:'349,99€'},
-  {id:'agence',k:'Programme avancé',name:'Lancer ton agence',d:'Tu répliques le système complet. Tu apprends à recruter, former et gérer ta propre équipe. Le programme le plus complet.',
+  {id:'agence',complet:true,k:'Programme avancé',name:'Lancer ton agence',d:'Tu répliques le système complet. Tu apprends à recruter, former et gérer ta propre équipe. Le programme le plus complet.',
    items:[['Formation business complète A-Z','499€'],['Système recrutement clé en main','199€'],['Formation management d’équipe','149€'],['Templates process et onboarding','79€'],['Plateforme formation IA 24/7','79€'],['Accompagnement 1-on-1 mensuel','99€/mois'],['Accès outils gestion d’agence','59€'],['Groupe privé fondateurs','49€/mois'],['Support prioritaire illimité','29€/mois']],
    total:'+2 549€',price:'249,99€',old:'1 999,99€'}
 ];
@@ -1057,13 +1064,13 @@ function acCalc(k){
 }
 PAGES.accueil = () => {
   const jr=S.acJ||'demarcheur';
-  const billet=p=>`<article class="ac-billet">
+  const billet=p=>`<article class="ac-billet${p.complet?' complet':''}">
     <div class="corps">
       <div class="k">${esc(p.k)}</div><h3>${esc(p.name)}</h3>
       <div><p>${esc(p.d)}</p><div class="gain">${AC_GAIN[p.id][0]}<small>${AC_GAIN[p.id][1]}</small></div></div>
       <ul>${p.items.map(i=>`<li>${esc(i[0])}</li>`).join('')}</ul>
     </div>
-    <div class="souche"><small>Ton accès</small>${p.old?`<s>${esc(p.old)}</s>`:''}<div class="prix">${esc(p.price)}</div><div class="cond">À régler une fois ta candidature acceptée. Rien à payer maintenant.</div><button class="btn btn-gold" onclick="pickPlan('${p.id}')">Candidater</button></div>
+    ${p.complet?`<div class="souche complet"><small>Places</small><div class="prix">Complet</div><div class="cond">Toutes les places d’agence sont prises pour le moment. Écris à <a href="https://t.me/ZakPartner" target="_blank" rel="noopener">@ZakPartner</a> pour être prévenu à la prochaine ouverture.</div><button class="btn" disabled aria-disabled="true">Places indisponibles</button></div>`:`<div class="souche"><small>Ton accès</small>${p.old?`<s>${esc(p.old)}</s>`:''}<div class="prix">${esc(p.price)}</div><div class="cond">À régler une fois ta candidature acceptée. Rien à payer maintenant.</div><button class="btn btn-gold" onclick="pickPlan('${p.id}')">Candidater</button></div>`}
   </article>`;
   return `<div class="ac">
 <section class="ac-hero"><div class="in">
@@ -1169,8 +1176,17 @@ function acVideo(){
       if(b){ b.hidden=false; const tt=$('ac-play-t'); if(tt) tt.textContent='Lancer la vidéo'; } }); };
   if(AC_VID_URL) return lancer();
   if(!AC_VID_CHARGE){
+    // un seul fichier .mp4 si l'hébergement l'a (lecture en continu), sinon les deux morceaux
+    AC_VID_CHARGE=fetch('video/presentation.mp4?v=ec259785',{method:'HEAD'}).then(r=>{ if(r.ok){ AC_VID_URL='video/presentation.mp4?v=ec259785'; return AC_VID_URL; } throw 0; }).catch(()=>acVideoMorceaux());
+  }
+  if(t) t.textContent='Chargement…';
+  if(b) b.disabled=true;
+  AC_VID_CHARGE.then(lancer).catch(()=>{ AC_VID_CHARGE=null; if(b) b.disabled=false; const tt=$('ac-play-t'); if(tt) tt.textContent='La vidéo n’a pas pu se charger. Réessayer'; });
+}
+function acVideoMorceaux(){
+  {
     const parts=['video/presentation-1.bin','video/presentation-2.bin'], recu=[0,0], total=6567139;
-    AC_VID_CHARGE=Promise.all(parts.map((u,i)=>fetch(u+'?v=ec259785').then(r=>{
+    return Promise.all(parts.map((u,i)=>fetch(u+'?v=ec259785').then(r=>{
       if(!r.ok) throw new Error('vidéo indisponible');
       if(!r.body||!r.body.getReader) return r.arrayBuffer();
       const lec=r.body.getReader(), bouts=[];
@@ -1178,9 +1194,6 @@ function acVideo(){
       return lire();
     }))).then(bufs=>{ AC_VID_URL=URL.createObjectURL(new Blob(bufs,{type:'video/mp4'})); return AC_VID_URL; });
   }
-  if(t) t.textContent='Chargement…';
-  if(b) b.disabled=true;
-  AC_VID_CHARGE.then(lancer).catch(()=>{ AC_VID_CHARGE=null; if(b) b.disabled=false; const tt=$('ac-play-t'); if(tt) tt.textContent='La vidéo n’a pas pu se charger. Réessayer'; });
 }
 AFTER.accueil = () => { acCalc(S.acC||'demarcheur'); if(AC_VID_URL){ const v=$('ac-vid'); if(v){ v.src=AC_VID_URL; v.controls=true; const b=$('ac-play'); if(b) b.hidden=true; } } };
 PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
@@ -1198,10 +1211,11 @@ PAGES.confidentialite = () => `<div class="wrap" style="max-width:760px">
     <p>Les activités liées aux jeux d'argent sont réservées aux personnes majeures. Les candidatures de mineurs ne sont pas acceptées.</p>
   </div>
 </div>`;
-function pickPlan(id){S.form={step:2,role:id,data:{}};go('candidater')}
+function pickPlan(id){const P=PLANS.find(p=>p.id===id);if(P&&P.complet){toast('Places indisponibles : l’offre Agence est complète pour le moment.');return}S.form={step:2,role:id,data:{}};go('candidater')}
 
 /* ---------- Candidater ---------- */
 PAGES.candidater = () => {
+  if(S.form&&S.form.role==='agence'&&!S.form.sent){S.form.role='demarcheur';S.form.step=1;}
   const f=S.form, R=FORM_ROLES[f.role], P=PLANS.find(p=>p.id===f.role), d=f.data, T=6;
   if(f.sent) return `<div class="wrap narrow"><div class="card" style="text-align:center;padding:48px 24px">
     <div class="eyebrow">Candidature reçue</div><h1 style="font-size:26px;margin:10px 0">Merci ${esc(d.prenom||'')} !</h1>
@@ -1211,7 +1225,7 @@ PAGES.candidater = () => {
   const ta=(k,label,ph)=>`<div class="field"><label>${label}</label><textarea class="inp" data-k="${k}" placeholder="${esc(ph||'')}">${esc(d[k]||'')}</textarea></div>`;
   let body='';
   if(f.step===1) body=`<h2>Quel parcours t'intéresse ?</h2><p class="c-muted" style="margin:4px 0 18px">Choisis le rôle qui te correspond le mieux.</p>
-    <div class="role-pick">${PLANS.map(p=>`<button class="role-opt${f.role===p.id?' on':''}" onclick="S.form.role='${p.id}';render()"><div class="mono">${p.name.slice(0,2).toUpperCase()}</div><div><div class="li-t">${esc(p.name)}</div><div class="li-d">${esc(p.k)}</div></div><div class="pr"><b>${esc(p.price)}</b><s>${esc(p.old)}</s></div></button>`).join('')}</div>`;
+    <div class="role-pick">${PLANS.map(p=>p.complet?`<button class="role-opt complet" disabled aria-disabled="true" title="Places indisponibles"><div class="mono">${p.name.slice(0,2).toUpperCase()}</div><div><div class="li-t">${esc(p.name)}</div><div class="li-d">Places indisponibles pour le moment</div></div><div class="pr"><b>Complet</b></div></button>`:`<button class="role-opt${f.role===p.id?' on':''}" onclick="S.form.role='${p.id}';render()"><div class="mono">${p.name.slice(0,2).toUpperCase()}</div><div><div class="li-t">${esc(p.name)}</div><div class="li-d">${esc(p.k)}</div></div><div class="pr"><b>${esc(p.price)}</b><s>${esc(p.old)}</s></div></button>`).join('')}</div>`;
   if(f.step===2) body=`<h2>Comment tu t'appelles ?</h2><p class="c-muted" style="margin:4px 0 18px">On a besoin de quelques infos pour te recontacter.</p>
     <div class="grid g2">${inp('prenom','Prénom','Ton prénom')}${inp('nom','Nom','Ton nom')}</div>${inp('email','Email','ton@email.com','email')}`;
   if(f.step===3) body=`<h2>Parle-nous un peu de toi</h2><p class="c-muted" style="margin:4px 0 18px">Quelques détails pour mieux te connaître.</p>
