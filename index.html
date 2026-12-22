@@ -59,6 +59,10 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .mm-point{width:9px;height:9px;border-radius:50%;background:#64748b;flex:none;margin-top:5px}
 .mm-point.on{background:#4ade80;box-shadow:0 0 10px #4ade8099}
 @media (prefers-reduced-motion:reduce){.mm-attente i{animation:none}}
+@media (min-width:701px){#mm-hote .mm-outils{bottom:84px}}
+.mm-charge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:#aab3e6;font-size:14px;pointer-events:none;z-index:0}
+.mm-charge i{width:8px;height:8px;border-radius:50%;background:#7c8cff;box-shadow:0 0 12px #7c8cff;animation:mmPouls 1.6s ease-in-out infinite}
+#mm-hote.charge iframe{opacity:0}#mm-hote iframe{transition:opacity .5s}
 
 /* ---------- Studio (onglet Vidéos) ---------- */
 .st-pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
@@ -2341,9 +2345,13 @@ async function mmOuvrirCadre(){
     if(a==='delier'){if(!confirm('Délier ton PC ? Mon Monde ne sera plus ouvrable depuis le site tant que tu n’auras pas accepté un nouveau code.'))return;
       fetch(API+'/monde/delier',{method:'POST',headers:adminHeaders()}).then(()=>{mmFermer();mmAfficher()})}
   });
-  mmHote.append(f,o); document.body.appendChild(mmHote);
+  const ch=document.createElement('div'); ch.className='mm-charge'; ch.setAttribute('role','status'); ch.innerHTML='<i></i>Ton monde se charge, ça prend quelques secondes…';
+  mmHote.classList.add('charge'); const pret=()=>{mmHote&&mmHote.classList.remove('charge');ch.remove()};
+  mmHote._pret=pret; setTimeout(pret,20000);
+  mmHote.append(ch,f,o); document.body.appendChild(mmHote);
   mmVisibilite(current()||home());
 }
+window.addEventListener('message',e=>{if(e.origin===API&&e.data&&e.data.monde==='pret'&&mmHote&&mmHote._pret)mmHote._pret()});
 window.addEventListener('message',e=>{if(e.origin!==API||!e.data||e.data.monde!=='expire')return;if(mmHote){mmHote.remove();mmHote=null}MM.ticket=null;if(current()==='admin-monde')mmAfficher()});
 function mmVisibilite(r){
   const ici=r==='admin-monde'&&role()==='admin';
