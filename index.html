@@ -2613,7 +2613,7 @@ function worldPage(w){
     <div class="grid g3">${statTile('Scripts','Gratuits (0 cr\u00e9dit)','c-green')}${statTile('Agents IA','Claude Code','c-indigo')}${statTile('PC requis','Oui (agents IA)')}</div>
     <div class="section-t">Automatisations pr\u00e9vues</div>
     <div class="grid g2">
-      ${[{n:'Prono Manager',d:'Bot Telegram multi-sport pour pronostiqueurs recrut\u00e9s',s:'En construction'},{n:'Passeur JamBot',d:'Envoi auto des contrats dans JamBot via Telegram de Zak',s:'\u00c0 tester'},{n:'Crieur du matin',d:'Rapport quotidien \u00e0 8h avec revenus, alertes, missions',s:'Actif'},{n:'Qualificateur IA',d:'Note chaque profil prospect et pr\u00e9pare le message',s:'Actif'},{n:'Lives TikTok',d:'Overlay dynamique + scores live pendant les matchs',s:'Id\u00e9e'},{n:'Prospection continue',d:'Scan auto des hashtags et comptes pour alimenter le pipeline',s:'Id\u00e9e'}].map(a=>`<div class="card" style="padding:14px"><div class="row" style="justify-content:space-between"><div class="li-t">${a.n}</div><span class="badge ${a.s==='Actif'?'b-on':a.s==='En construction'?'b-gold':'b-off'}">${a.s}</span></div><div class="c-muted" style="font-size:12px;margin-top:4px">${a.d}</div></div>`).join('')}
+      ${[{n:'Prono Manager',d:'Bot Telegram multi-sport pour pronostiqueurs recrut\u00e9s',s:'En construction'},{n:'Crieur du matin',d:'Rapport quotidien \u00e0 8h avec revenus, alertes, missions',s:'Actif'},{n:'Qualificateur IA',d:'Note chaque profil prospect et pr\u00e9pare le message',s:'Actif'},{n:'Lives TikTok',d:'Overlay dynamique + scores live pendant les matchs',s:'Id\u00e9e'},{n:'Prospection continue',d:'Scan auto des hashtags et comptes pour alimenter le pipeline',s:'Id\u00e9e'}].map(a=>`<div class="card" style="padding:14px"><div class="row" style="justify-content:space-between"><div class="li-t">${a.n}</div><span class="badge ${a.s==='Actif'?'b-on':a.s==='En construction'?'b-gold':'b-off'}">${a.s}</span></div><div class="c-muted" style="font-size:12px;margin-top:4px">${a.d}</div></div>`).join('')}
     </div>
     <div class="section-t">Ajouter</div>
     <div class="add"><input class="inp" id="auto-in" placeholder="Nouvelle automatisation…"><button class="btn btn-gold" onclick="qgAdd('autos')">Ajouter</button></div>
@@ -2687,6 +2687,7 @@ const QUEST_SEED = [
 const WORLD_OF = {t1:'contenu',t2:'contenu',t3:'labo',t4:'labo',t5:'contenu',t6:'contenu',t7:'labo'};
 function migrateQG(){
   QG.todos=QG.todos||[];
+  if(QG.autos.some(x=>/Passeur JamBot/.test(x.name||x.n||''))){QG.autos=QG.autos.filter(x=>!/Passeur JamBot/.test(x.name||x.n||''));chg=true}
   QG.todos.forEach(t=>{if(!t.world) t.world=WORLD_OF[t.id]||(t.cat==='Contenu'?'contenu':'labo')});
   if(!QG.seeded){QUEST_SEED.forEach(q=>{if(!QG.todos.find(t=>t.id===q.id)) QG.todos.push(Object.assign({done:false},q))});QG.seeded=1;return true}
   return false;
