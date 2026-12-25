@@ -2094,14 +2094,29 @@ function liveLancer(){
 }
 function liveArreter(){ if(!confirm('Arrêter le présentateur ? Le plateau affichera « Le live est terminé ».'))return; liveAction('arreter',async()=>{LIVE.etat=Object.assign(LIVE.etat||{},await liveAppel('/live/arreter'));LIVE.matchs=null;liveMatchs()}) }
 function liveReglages(){ const v=(id)=>($(id)||{}).value||''; const reglages={nom:v('lv-nom2'),couleur1:v('lv-c12'),couleur2:v('lv-c22'),vitesse:v('lv-vitesse2')}; liveAction('reglages',async()=>{LIVE.etat=Object.assign(LIVE.etat||{},await liveAppel('/live/reglages',{reglages}));toast('Plateau mis à jour')}) }
+// Lanceur Windows : ouvre le plateau dans Edge (fenêtre au format téléphone, son autorisé) et TikTok LIVE Studio
+function liveLanceur(u){
+  if(!/^https:\/\/[\w.-]+\/live\/p\/[a-f0-9]{40}$/.test(u)){toast('Lien du plateau invalide');return}
+  const L=['@echo off','chcp 65001 >nul','title Lanceur du live','set "URL='+u+'#auto"',
+    'set "EDGE=%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if not exist "%EDGE%" set "EDGE=%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if exist "%EDGE%" (start "" "%EDGE%" --app="%URL%" --window-size=540,980 --window-position=40,20 --user-data-dir="%LOCALAPPDATA%\\PlateauLive" --autoplay-policy=no-user-gesture-required --no-first-run) else (start "" "%URL%")',
+    'set "LS="',
+    'for %%F in ("%LOCALAPPDATA%\\Programs\\TikTok LIVE Studio\\TikTok LIVE Studio.exe" "%ProgramFiles%\\TikTok LIVE Studio\\TikTok LIVE Studio.exe" "%ProgramFiles(x86)%\\TikTok LIVE Studio\\TikTok LIVE Studio.exe" "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\TikTok LIVE Studio.lnk" "%ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs\\TikTok LIVE Studio.lnk" "%USERPROFILE%\\Desktop\\TikTok LIVE Studio.lnk") do if not defined LS if exist %%F set "LS=%%~F"',
+    'if defined LS (start "" "%LS%") else (echo Ouvre TikTok LIVE Studio toi-meme. Pas installe ? tiktok.com/studio/download & timeout /t 10 >nul)',
+    'exit'];
+  const b=new Blob([L.join('\r\n')+'\r\n'],{type:'application/octet-stream'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='Lancer mon live.bat'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  toast('Lanceur téléchargé : double-clique dessus sur ton PC');
+}
 function liveCopier(u){ try{navigator.clipboard.writeText(u).then(()=>toast('Lien copié : colle-le dans Microsoft Edge'),()=>toast('Copie impossible : sélectionne le lien à la main'))}catch(e){toast('Copie impossible')} }
 const LV_CHAT={'attente':['att','En attente'],'connexion':['att','Connexion au chat…'],'connecte':['ok','Chat lu en direct'],'pas-en-live':['att','Lance ton live TikTok'],'compte-introuvable':['ko','Pseudo TikTok introuvable'],'limite':['att','Trop d’essais, nouvel essai dans 1 min'],'erreur':['att','Nouvel essai dans 1 min'],'coupe':['att','Chat coupé, reconnexion…'],'termine':['att','Ton live TikTok est fini'],'indisponible':['ko','Lecture du chat indisponible']};
 function liveTuto(){
   return `<div class="card"><h3 style="margin:0 0 12px">Comment lancer ton live</h3><ol class="lv-etapes">
     <li><div><b>Prépare le live ici</b> : choisis le match, ton pseudo TikTok et ton présentateur. Tu peux le faire jusqu’à 24 h avant.</div></li>
-    <li><div><b>Ouvre le plateau dans Microsoft Edge</b> sur ton PC (bouton « Ouvrir le plateau », ou copie le lien dans Edge). Les voix « Naturel » d’Edge sont gratuites et les plus réalistes. Mets la fenêtre en hauteur, format téléphone.</div></li>
-    <li><div><b>Choisis la voix</b> (Henri ou Rémy pour un homme, Denise ou Vivienne pour une femme), clique « Écouter la voix », puis « Démarrer le live ». La touche H cache le panneau.</div></li>
-    <li><div><b>Dans TikTok LIVE Studio</b> : passe en format portrait, ajoute une source « Capture de fenêtre » et choisis la fenêtre Edge du plateau. Vérifie que le son de ton PC est capté (la voix du présentateur doit faire bouger la jauge audio).</div></li>
+    <li><div><b>Télécharge le lanceur</b> et double-clique dessus sur ton PC Windows (si Windows demande, clique « Informations complémentaires » puis « Exécuter quand même »). Il ouvre le plateau dans Microsoft Edge, au format téléphone, avec la voix déjà active, et il lance TikTok LIVE Studio.</div></li>
+    <li><div><b>La voix est choisie toute seule</b> : la plus naturelle d’Edge (Rémy, sinon Vivienne, Henri ou Denise), gratuite. Pour en changer, appuie sur H dans le plateau.</div></li>
+    <li><div><b>Dans TikTok LIVE Studio</b>, une seule fois : passe en format portrait, ajoute une source « Capture de fenêtre » et choisis la fenêtre « Plateau live ». Vérifie que le son de ton PC est capté (la voix du présentateur fait bouger la jauge audio). LIVE Studio garde ce réglage pour les lives suivants.</div></li>
     <li><div><b>Lance ton live TikTok.</b> Le présentateur lit ton chat dès que le live est ouvert (jusqu’à 1 minute pour se connecter). Il répond aux questions, compte les votes et remercie les cadeaux.</div></li>
     <li><div><b>À la fin du match</b>, il fait le bilan de son avis, honnêtement. Clique ensuite « Arrêter le présentateur » ici, puis coupe ton live.</div></li>
   </ol>
@@ -2134,9 +2149,9 @@ function livesHTML(){
         <div class="lv-case"><b>Match</b><span class="${dt[0]}">${dt[1]}</span></div>
         <div class="lv-case"><b>Avis du présentateur</b>${esc(avis)}${L.chiffres?'':'<br><span class="att">Chiffres en cours de lecture</span>'}</div>
       </div>
-      <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le plateau</a><button class="btn btn-ghost" onclick="liveCopier('${esc(L.url)}')">Copier le lien</button><button class="btn btn-ghost" ${oc?'disabled':''} onclick="liveArreter()">${oc==='arreter'?'Arrêt…':'Arrêter le présentateur'}</button></div>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-gold" onclick="liveLanceur('${esc(L.url)}')">Télécharger le lanceur (PC)</button><a class="btn btn-ghost" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le plateau ici</a><button class="btn btn-ghost" onclick="liveCopier('${esc(L.url)}')">Copier le lien</button><button class="btn btn-ghost" ${oc?'disabled':''} onclick="liveArreter()">${oc==='arreter'?'Arrêt…':'Arrêter le présentateur'}</button></div>
       <div class="lv-lien"><code>${esc(L.url)}</code></div>
-      <p class="c-dim" style="font-size:12px;margin:8px 0 0">Ce lien est secret : ne le partage pas. Il ouvre ton plateau, sans accès à ton compte.</p>
+      <p class="c-dim" style="font-size:12px;margin:8px 0 0">Ce lien est secret : ne le partage pas. Il ouvre ton plateau, sans accès à ton compte. Le chat se connecte tout seul dès que ton live TikTok est ouvert, avec ton pseudo.</p>
     </div>
     <div class="card"><h3 style="margin:0 0 12px">Le présentateur</h3><div class="st-champs">
       <div class="field"><label for="lv-nom2">Son nom</label><input class="inp" id="lv-nom2" maxlength="20" value="${esc(R.nom||'Le Coach')}"></div>
