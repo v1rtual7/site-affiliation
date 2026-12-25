@@ -171,6 +171,20 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .vx-choix{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .vx-choix button{flex:1 1 180px}
 .vx-choix button.on{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- Lives (présentateur IA) ---------- */
+.lv-etat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.lv-case{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.02);font-size:13px;line-height:1.45}
+.lv-case b{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.lv-case .ok{color:#34D399}.lv-case .att{color:#FBBF24}.lv-case .ko{color:#F87171}
+.lv-etapes{counter-reset:e;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.lv-etapes li{counter-increment:e;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:13.5px;line-height:1.55;color:#dfe1ea}
+.lv-etapes li:before{content:counter(e);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(251,191,36,.12);color:var(--gold);border:1px solid rgba(251,191,36,.35)}
+.lv-etapes b{color:#fff}
+.lv-regles{display:grid;gap:8px;font-size:13px;line-height:1.5;color:#e5e7ee;margin:0;padding-left:18px}
+.lv-lien{display:flex;gap:8px;align-items:center;margin-top:10px}
+.lv-lien code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
+.lv-score{font:italic 900 34px/1 'Barlow Condensed','Space Grotesk',sans-serif;letter-spacing:-.5px}
 </style>
 </head>
 <body>
@@ -2013,6 +2027,7 @@ function espacePronostiqueur(){
           <button class="btn btn-gold btn-sm" id="vip-btn" onclick="demanderBotVIP()">Demander mon bot VIP</button>`}</div></div>
     </div>`;
   if(t==='videos') corps=studioHTML();
+  if(t==='lives') corps=livesHTML();
   if(t==='outils') corps=`
     <div class="grid g3">${k('Modèles de message',d.templatesCount||0)}${k('Messages perso',d.customMsgCount||0)}${k('Sport',esc(d.sport||'—'))}</div>
     ${d.celsiusLink?`<div class="section-t">Ton lien Celsius</div><div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><code style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.06);font-size:13px;word-break:break-all">${esc(d.celsiusLink)}</code><button class="btn btn-ghost btn-sm" onclick="copyText(PRONO.celsiusLink,this)">Copier</button></div></div>`:''}
@@ -2021,7 +2036,7 @@ function espacePronostiqueur(){
     <div class="section-t">Toutes les commandes</div>
     ${cmdsHTML(['/start','/poster','/plan','/horaires','/generer','/template','/ajoutermsg','/mesmessages','/mestemplates','/monvip','/vip_now','/analyse'])}`;
   return `<div class="wrap">${tete}
-    <div class="tabs" role="tablist">${[['apercu','Aperçu'],['canal','Canal'],['videos','Vidéos'],['vip','VIP'],['outils','Outils']].map(x=>`<button class="tab${x[0]===t?' on':''}" role="tab" onclick="espTab('${x[0]}')">${x[1]}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['apercu','Aperçu'],['canal','Canal'],['videos','Vidéos'],['lives','Lives'],['vip','VIP'],['outils','Outils']].map(x=>`<button class="tab${x[0]===t?' on':''}" role="tab" onclick="espTab('${x[0]}')">${x[1]}</button>`).join('')}</div>
     ${corps}</div>`;
 }
 PAGES.espace = () => role()==='agence' ? espaceEtapes() : espacePronostiqueur();
@@ -2042,6 +2057,111 @@ async function studioAppel(chemin,corps){
   if(!r.ok||j.ok===false) throw Object.assign(new Error(j.erreur||'Erreur'),{interdits:j.interdits});
   return j;
 }
+
+/* ---------- Lives : un présentateur IA commente un match en direct sur ton live TikTok ----------
+   Le site prépare le live (/live/*) ; le plateau s'ouvre dans Edge et se capture dans TikTok LIVE Studio. */
+const LIVE={etat:null,charge:false,matchs:null,occupe:'',erreur:'',minuteur:null};
+async function liveAppel(chemin,corps){
+  const r=await fetch(API+chemin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({cle:S.session.key},corps||{}))});
+  const j=await r.json().catch(()=>({ok:false,erreur:'Réponse illisible'}));
+  if(!r.ok||j.ok===false) throw new Error(j.erreur||'Erreur');
+  return j;
+}
+function liveRendre(){ if(current()==='espace'&&S.espTab==='lives'){S._keepScroll=true;render()} }
+async function chargerLive(){
+  if(LIVE.charge) return; LIVE.charge=true;
+  try{LIVE.etat=await liveAppel('/live/etat');LIVE.erreur=''}catch(e){LIVE.erreur=e.message}
+  LIVE.charge=false; liveRendre();
+  if(LIVE.etat&&!LIVE.etat.live&&!LIVE.matchs) liveMatchs();
+  clearTimeout(LIVE.minuteur);
+  if(LIVE.etat&&LIVE.etat.live) LIVE.minuteur=setTimeout(()=>{if(current()==='espace'&&S.espTab==='lives')chargerLive()},10000);
+}
+async function liveMatchs(){ try{LIVE.matchs=(await liveAppel('/live/matchs')).matchs||[]}catch(e){LIVE.matchs=[]} liveRendre() }
+async function liveAction(nom,fn){ if(LIVE.occupe) return; LIVE.occupe=nom; liveRendre(); try{await fn()}catch(e){toast(e.message);LIVE.erreur=e.message} LIVE.occupe=''; liveRendre() }
+function liveLancer(){
+  const v=(id)=>($(id)||{}).value||'';
+  if(!v('lv-match')){toast('Choisis un match');return}
+  if(v('lv-tiktok').replace(/^@/,'').trim().length<2){toast('Indique ton pseudo TikTok');return}
+  const avis=v('lv-avis');
+  // valeurs lues AVANT de redessiner la page
+  const corps={match:v('lv-match'),tiktok:v('lv-tiktok'),avis:avis&&avis!=='auto'?{cote:avis,confiance:+v('lv-conf')||3}:null,reglages:{nom:v('lv-nom'),couleur1:v('lv-c1'),couleur2:v('lv-c2'),vitesse:v('lv-vitesse')}};
+  LIVE.brouillon=corps;
+  liveAction('lancer',async()=>{
+    LIVE.etat=Object.assign(LIVE.etat||{},await liveAppel('/live/lancer',corps));
+    LIVE.erreur=''; toast('Live prêt : ouvre le plateau');
+    clearTimeout(LIVE.minuteur); LIVE.minuteur=setTimeout(chargerLive,10000);
+  });
+}
+function liveArreter(){ if(!confirm('Arrêter le présentateur ? Le plateau affichera « Le live est terminé ».'))return; liveAction('arreter',async()=>{LIVE.etat=Object.assign(LIVE.etat||{},await liveAppel('/live/arreter'));LIVE.matchs=null;liveMatchs()}) }
+function liveReglages(){ const v=(id)=>($(id)||{}).value||''; const reglages={nom:v('lv-nom2'),couleur1:v('lv-c12'),couleur2:v('lv-c22'),vitesse:v('lv-vitesse2')}; liveAction('reglages',async()=>{LIVE.etat=Object.assign(LIVE.etat||{},await liveAppel('/live/reglages',{reglages}));toast('Plateau mis à jour')}) }
+function liveCopier(u){ try{navigator.clipboard.writeText(u).then(()=>toast('Lien copié : colle-le dans Microsoft Edge'),()=>toast('Copie impossible : sélectionne le lien à la main'))}catch(e){toast('Copie impossible')} }
+const LV_CHAT={'attente':['att','En attente'],'connexion':['att','Connexion au chat…'],'connecte':['ok','Chat lu en direct'],'pas-en-live':['att','Lance ton live TikTok'],'compte-introuvable':['ko','Pseudo TikTok introuvable'],'limite':['att','Trop d’essais, nouvel essai dans 1 min'],'erreur':['att','Nouvel essai dans 1 min'],'coupe':['att','Chat coupé, reconnexion…'],'termine':['att','Ton live TikTok est fini'],'indisponible':['ko','Lecture du chat indisponible']};
+function liveTuto(){
+  return `<div class="card"><h3 style="margin:0 0 12px">Comment lancer ton live</h3><ol class="lv-etapes">
+    <li><div><b>Prépare le live ici</b> : choisis le match, ton pseudo TikTok et ton présentateur. Tu peux le faire jusqu’à 24 h avant.</div></li>
+    <li><div><b>Ouvre le plateau dans Microsoft Edge</b> sur ton PC (bouton « Ouvrir le plateau », ou copie le lien dans Edge). Les voix « Naturel » d’Edge sont gratuites et les plus réalistes. Mets la fenêtre en hauteur, format téléphone.</div></li>
+    <li><div><b>Choisis la voix</b> (Henri ou Rémy pour un homme, Denise ou Vivienne pour une femme), clique « Écouter la voix », puis « Démarrer le live ». La touche H cache le panneau.</div></li>
+    <li><div><b>Dans TikTok LIVE Studio</b> : passe en format portrait, ajoute une source « Capture de fenêtre » et choisis la fenêtre Edge du plateau. Vérifie que le son de ton PC est capté (la voix du présentateur doit faire bouger la jauge audio).</div></li>
+    <li><div><b>Lance ton live TikTok.</b> Le présentateur lit ton chat dès que le live est ouvert (jusqu’à 1 minute pour se connecter). Il répond aux questions, compte les votes et remercie les cadeaux.</div></li>
+    <li><div><b>À la fin du match</b>, il fait le bilan de son avis, honnêtement. Clique ensuite « Arrêter le présentateur » ici, puis coupe ton live.</div></li>
+  </ol>
+  <p class="c-dim" style="font-size:12.5px;margin:14px 0 0">TikTok LIVE Studio demande un PC Windows et un compte qui a le droit au LIVE (en général 1 000 abonnés). Avec OBS, c’est pareil : « Capture de fenêtre » + son du bureau.</p></div>`;
+}
+function liveRegles(){
+  return `<div class="card"><h3 style="margin:0 0 10px">Pour ne pas te faire bannir</h3><ul class="lv-regles">
+    <li>Le présentateur ne dit et n’affiche <b>aucun mot de pari</b>. Fais pareil : pas de lien, de code, de « Telegram » ni de nom de site dans le titre du live ou à l’écran. Seulement « lien en bio ».</li>
+    <li><b>Jamais d’images du match</b> (droits TV) : le plateau montre seulement le score, les stats et le présentateur.</li>
+    <li>Titre conseillé : « On suit PSG – OM en direct ⚽ Pose tes questions ». Active l’étiquette « contenu généré par IA » si TikTok te la propose ; le plateau affiche déjà « Présentateur IA ».</li>
+    <li><b>Reste près de ton PC.</b> TikTok ferme les lives sans personne : parle au micro de temps en temps si tu peux, ça protège ton compte.</li>
+    <li>Un live entièrement IA reste risqué face aux règles TikTok, qui se durcissent. <b>Fais tes premiers essais sur un compte secondaire</b>, pas sur ton compte principal.</li>
+  </ul></div>`;
+}
+function livesHTML(){
+  if(!LIVE.etat){ if(!LIVE.charge) setTimeout(chargerLive,0); return LIVE.erreur?`<div class="st-bandeau ko"><div>${esc(LIVE.erreur)}</div></div>`:`<div class="card" style="text-align:center;color:var(--muted)">Chargement…</div>` }
+  const E=LIVE.etat, L=E.live, R=(L&&L.reglages)||E.reglages||{}, oc=LIVE.occupe;
+  const sel=(id,val,opts)=>`<select class="inp" id="${id}">${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===val?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  const vit=[['0.95','Posée'],['1.05','Normale'],['1.15','Rapide']];
+  if(L){
+    const ch=LV_CHAT[L.chat]||['att',L.chat];
+    const pl=L.plateau==='ouvert'?['ok','Ouvert et démarré']:L.plateau==='ouvert-pas-demarre'?['att','Ouvert : clique « Démarrer »']:['ko','Fermé'];
+    const dt=L.direct?['ok','Match suivi en direct']:(L.match.date&&Date.parse(L.match.date)-Date.now()>20*60000?['att','Suivi 20 min avant le début']:['att','En attente de Flashscore']);
+    const avis=L.avis?(L.avis.cote==='nul'?'Match nul':(L.avis.cote==='dom'?L.match.dom:L.match.ext))+' · '+L.avis.confiance+'/5':'—';
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><div class="c-dim" style="font-size:12px">Ton live</div><h3 style="margin:2px 0 0">${esc(L.match.dom)} – ${esc(L.match.ext)}</h3></div>${L.score?`<div class="lv-score">${L.score[0]} - ${L.score[1]}</div>`:''}</div>
+      <div class="lv-etat">
+        <div class="lv-case"><b>Plateau</b><span class="${pl[0]}">${pl[1]}</span></div>
+        <div class="lv-case"><b>Chat TikTok (@${esc(L.tiktok)})</b><span class="${ch[0]}">${esc(ch[1])}</span>${L.spectateurs?` · ${L.spectateurs} spectateurs`:''}</div>
+        <div class="lv-case"><b>Match</b><span class="${dt[0]}">${dt[1]}</span></div>
+        <div class="lv-case"><b>Avis du présentateur</b>${esc(avis)}${L.chiffres?'':'<br><span class="att">Chiffres en cours de lecture</span>'}</div>
+      </div>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le plateau</a><button class="btn btn-ghost" onclick="liveCopier('${esc(L.url)}')">Copier le lien</button><button class="btn btn-ghost" ${oc?'disabled':''} onclick="liveArreter()">${oc==='arreter'?'Arrêt…':'Arrêter le présentateur'}</button></div>
+      <div class="lv-lien"><code>${esc(L.url)}</code></div>
+      <p class="c-dim" style="font-size:12px;margin:8px 0 0">Ce lien est secret : ne le partage pas. Il ouvre ton plateau, sans accès à ton compte.</p>
+    </div>
+    <div class="card"><h3 style="margin:0 0 12px">Le présentateur</h3><div class="st-champs">
+      <div class="field"><label for="lv-nom2">Son nom</label><input class="inp" id="lv-nom2" maxlength="20" value="${esc(R.nom||'Le Coach')}"></div>
+      <div class="field"><label for="lv-vitesse2">Débit de la voix</label>${sel('lv-vitesse2',String(R.vitesse||'1.05'),vit)}</div>
+      <div class="field"><label>Couleurs du plateau</label><div class="st-couleur"><input type="color" id="lv-c12" value="${esc(R.couleur1||'#EC1C24')}" aria-label="Couleur 1"><input type="color" id="lv-c22" value="${esc(R.couleur2||'#1E6BFF')}" aria-label="Couleur 2"></div></div>
+      <div class="field" style="align-self:end"><button class="btn btn-ghost" style="width:100%" ${oc?'disabled':''} onclick="liveReglages()">${oc==='reglages'?'Mise à jour…':'Mettre à jour le plateau'}</button></div>
+    </div></div>${liveTuto()}${liveRegles()}`;
+  }
+  const M=LIVE.matchs, B=LIVE.brouillon||{}, BR=B.reglages||{};
+  const opts=M?M.map(m=>[m.id,`${m.enCours?'EN COURS · ':m.quand+' · '}${m.dom} – ${m.ext}${m.comp?' ('+m.comp.replace(/^[^:]*:\s*/,'')+')':''}${m.autreSport?' · '+m.sport:''}`]):[];
+  return `<div class="card">
+    <h3 style="margin:0 0 4px">Lancer un live avec un présentateur IA</h3>
+    <p class="c-muted" style="font-size:13px;margin:0 0 14px">Un présentateur animé suit le match en direct (score, buts, stats), donne son avis avec les vrais chiffres, lit ton chat et répond aux questions. Zéro mot de pari.</p>
+    <div class="st-champs">
+      <div class="field plein"><label for="lv-match">Match</label>${M?(M.length?sel('lv-match',M[0].id,opts):'<div class="c-muted" style="font-size:13px">Aucun match disponible pour le moment dans ton sport. Reviens un peu plus tard.</div>'):'<div class="c-muted" style="font-size:13px">Chargement des matchs…</div>'}</div>
+      <div class="field"><label for="lv-tiktok">Ton pseudo TikTok</label><input class="inp" id="lv-tiktok" placeholder="ton.pseudo" maxlength="40" value="${esc(B.tiktok||E.tiktok||'')}"></div>
+      <div class="field"><label for="lv-nom">Nom du présentateur</label><input class="inp" id="lv-nom" maxlength="20" value="${esc(BR.nom||R.nom||'Le Coach')}"></div>
+      <div class="field"><label for="lv-avis">Son avis sur le match</label>${sel('lv-avis',(B.avis&&B.avis.cote)||'auto',[['auto','Laisser parler les chiffres'],['dom','Victoire de la 1re équipe citée'],['nul','Match nul (foot seulement)'],['ext','Victoire de la 2e équipe citée']])}</div>
+      <div class="field"><label for="lv-conf">Sa confiance</label>${sel('lv-conf',String((B.avis&&B.avis.confiance)||3),[['1','1 sur 5'],['2','2 sur 5'],['3','3 sur 5'],['4','4 sur 5'],['5','5 sur 5']])}</div>
+      <div class="field"><label>Couleurs du plateau</label><div class="st-couleur"><input type="color" id="lv-c1" value="${esc(BR.couleur1||R.couleur1||'#EC1C24')}" aria-label="Couleur 1"><input type="color" id="lv-c2" value="${esc(BR.couleur2||R.couleur2||'#1E6BFF')}" aria-label="Couleur 2"></div></div>
+      <div class="field"><label for="lv-vitesse">Débit de la voix</label>${sel('lv-vitesse',String(BR.vitesse||R.vitesse||'1.05'),vit)}</div>
+      <div class="field plein"><button class="btn btn-gold" style="width:100%" ${oc||!M||!M.length?'disabled':''} onclick="liveLancer()">${oc==='lancer'?'Préparation…':'Préparer mon live'}</button></div>
+    </div></div>${liveTuto()}${liveRegles()}`;
+}
+
 function studioRendre(){ if(current()==='espace'&&S.espTab==='videos'){S._keepScroll=true;render()} }
 async function chargerStudio(){
   if(STUDIO.charge) return; STUDIO.charge=true;
