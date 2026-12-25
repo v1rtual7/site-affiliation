@@ -185,6 +185,43 @@ img,svg,a,iframe{-webkit-user-drag:none;user-drag:none}
 .lv-lien{display:flex;gap:8px;align-items:center;margin-top:10px}
 .lv-lien code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
 .lv-score{font:italic 900 34px/1 'Barlow Condensed','Space Grotesk',sans-serif;letter-spacing:-.5px}
+
+/* ---------- Formation pronostiqueur ---------- */
+.fp{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.fp>*{min-width:0}
+
+@media (max-width:860px){.fp{grid-template-columns:1fr}}
+.fp-nav{position:sticky;top:90px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:860px){.fp-nav{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}}
+.fp-m{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:10px;font-size:13px;color:var(--muted);border:1px solid transparent}
+@media (max-width:860px){.fp-m{white-space:nowrap;border-color:var(--border)}}
+.fp-m:hover{color:var(--text)}
+.fp-m.on{color:var(--text);background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.3)}
+.fp-m:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fp-m i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(255,255,255,.05);flex:none}
+.fp-m.fait i{background:rgba(52,211,153,.15);color:#34D399}
+.fp-prog{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0 14px}
+.fp-prog b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#F59E0B)}
+.fp-c{max-width:760px}
+.fp-c h2{font-size:24px;margin:4px 0 6px}
+.fp-c .duree{font-size:12px;color:var(--dim)}
+.fp-c h3{font-size:16px;margin:26px 0 8px}
+.fp-c p,.fp-c li{font-size:14.5px;line-height:1.7;color:#dcdfe8}
+.fp-c ul,.fp-c ol{padding-left:20px;margin:8px 0}
+.fp-c li+li{margin-top:5px}
+.fp-c b{color:#fff}
+.fp-a{padding:14px 16px;border-radius:12px;margin:16px 0;font-size:14px;line-height:1.6}
+.fp-a.retiens{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3)}
+.fp-a.attention{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.3)}
+.fp-a.astuce{background:rgba(129,140,248,.07);border:1px solid rgba(129,140,248,.25)}
+.fp-a b:first-child{display:block;margin-bottom:4px}
+.fp-t{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;table-layout:fixed}
+.fp-t td:last-child{white-space:normal;overflow-wrap:anywhere}
+.fp-t td{padding:9px 10px;border-top:1px solid var(--border);vertical-align:top;line-height:1.55}
+.fp-t td:first-child{white-space:nowrap;color:var(--gold);font-weight:600;width:70px}
+.fp-mots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fp-mots span{font-size:12.5px;padding:4px 9px;border-radius:7px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);color:#fbb4b4}
+.fp-bas{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -981,6 +1018,7 @@ const ROUTES = {
   aide:{role:'demarcheur',label:'Aide'},
   espace:{role:'pa',label:'Mon espace'},
   demarrage:{role:'pronostiqueur',label:'Démarrage'},
+  'formation-pro':{role:'pronostiqueur',label:'Formation'},
   'admin':{role:'admin',label:'Accueil'},
   'admin-affilies':{role:'admin',label:'Affiliés'},
   'admin-demarcheurs':{role:'admin',label:'Démarcheurs'},
@@ -996,7 +1034,7 @@ const ROUTES = {
 const NAV = {
   public:['accueil','candidater'],
   demarcheur:['dashboard','identite','formation','scripts','coach','parrainage','outils','aide'],
-  pronostiqueur:['espace','demarrage'],
+  pronostiqueur:['espace','formation-pro','demarrage'],
   agence:['espace'],
   admin:['admin','admin-monde','admin-affilies','admin-demarcheurs','admin-pronostiqueurs','admin-identites','admin-paiements','admin-candidatures','admin-cles','admin-tableaux','admin-medias']
 };
@@ -2549,18 +2587,15 @@ const REMU_PRONO=()=>`<div class="card" style="border-color:rgba(251,191,36,0.25
   <p class="c-muted" style="font-size:13px;margin:0;line-height:1.6">Un abonné s'inscrit sur Celsius avec ton lien et fait son premier dépôt (20&nbsp;€ minimum) : tu touches <b>30&nbsp;€</b>. Ensuite, tu touches <b>10&nbsp;%</b> des revenus nets que tes joueurs génèrent. Ton lien est ajouté tout seul sous chaque prono, et chaque inscription et chaque dépôt sont suivis automatiquement : tu n'as rien à déclarer.</p>
 </div>`;
 const PRONO_GRILLE=[
-  ['07:00','Motivation','Un message pour lancer la journée.'],
-  ['07:30','Safe du jour','Ton prono le plus sûr, avec ton lien Celsius.'],
-  ['10:00','Conseil','Une astuce de gestion ou d\'analyse.'],
-  ['12:00','Preview des matchs','Le programme du jour.'],
-  ['14:00','Question à la communauté','Pour faire réagir tes abonnés.'],
-  ['16:00','Combiné','2 ou 3 matchs dans un même pari, certains jours.'],
-  ['17:30','Fun','Une grosse cote pour le plaisir, certains jours.'],
-  ['18:30','Rappel','Le match arrive bientôt, certains jours.'],
-  ['20:00','Montante','Un palier de la montante, certains jours.'],
-  ['21:30','Réaction live','Pendant les matchs du soir.'],
-  ['22:30','Résultat','Validé ou raté, avec le score, certains jours.'],
-  ['23:00','Recap','On clôt la journée.']
+  ['09:00','Programme du jour','Les matchs à suivre aujourd\'hui.'],
+  ['12:00','Safe du jour','Ton prono le plus sûr, avec une carte image et ton lien Celsius.'],
+  ['15:00','Montante','Un palier qui monte quand ça passe, et repart à 1 quand ça rate.'],
+  ['17:00','Sondage','Une question à ta communauté.'],
+  ['18:30','Combiné','2 ou 3 matchs ensemble, 4 jours sur 7.'],
+  ['20:00','Fun','Un prono pour le plaisir, 3 jours sur 7.'],
+  ['Auto','Rappel','45 minutes avant le match du safe.'],
+  ['Auto','Résultat','En réponse à chaque prono, avec le vrai score.'],
+  ['23:30','Bilan du jour','Ce qui est passé, ce qui a raté.']
 ];
 const pBlk=(t,c)=>`<div class="blk"><div class="t">${esc(t)}</div><div class="c">${c}</div></div>`;
 const pEtape=(n,t,c)=>`<div class="row" style="gap:14px;padding:14px 0;align-items:flex-start;${n>1?'border-top:1px solid var(--border)':''}"><span class="badge b-gold" style="min-width:26px;text-align:center">${n}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${t}</div><div class="c-muted" style="font-size:13px;margin-top:3px;line-height:1.55">${c}</div></div></div>`;
@@ -2604,7 +2639,8 @@ const PRONO_TUNNEL=[
       ${pBlk('Sur TikTok et Instagram','Pas de mots de pari (cote, prono, pick, safe) dans les vidéos, sinon le compte saute. Le lien vers ton canal se met seulement en bio.')}
     </div>`},
   {t:'Formation', h:()=>`<h1 style="font-size:24px">Ta formation</h1>
-    <p class="c-muted" style="margin:6px 0 18px">Elle arrive bientôt. Tu seras prévenu sur Telegram dès qu'elle est en ligne.</p>
+    <p class="c-muted" style="margin:6px 0 18px">10 modules courts, environ 35 minutes. Tout ce qu’il faut savoir : comment tu gagnes, ton canal, le VIP, les vidéos, les lives et les règles. Tu la retrouves à tout moment dans l’onglet « Formation ».</p>
+    <a class="btn btn-gold" href="#formation-pro" style="display:inline-block;margin-bottom:18px">Ouvrir la formation</a>
     <div class="grid g2">${(PLANS.find(p=>p.id==='pronostiqueur')||{items:[]}).items.map(i=>`<div class="list-item" style="margin-top:0"><div><div class="li-t" style="font-size:13px">${esc(i[0])}</div></div></div>`).join('')}</div>`},
   {t:'Terminé', h:()=>`<div style="text-align:center;padding:20px 0"><div class="eyebrow">Démarrage terminé</div><h1 style="font-size:26px;margin:10px 0">À toi de jouer, ${esc(S.session.name)}.</h1><p class="c-muted">Ton espace t'attend : chiffres, planning, VIP et commandes. Tu peux revoir ce démarrage à tout moment.</p></div>`}
 ];
@@ -2617,6 +2653,163 @@ PAGES.demarrage = () => {
     <div class="nav-btns">${i>0?'<button class="btn btn-ghost" onclick="S.ptunnel='+(i-1)+';render()">Retour</button>':'<span></span>'}
     ${i<n-1?'<button class="btn btn-gold" onclick="S.ptunnel='+(i+1)+';render()">Suivant</button>':'<button class="btn btn-gold" onclick="finirTunnelProno()">Aller à mon espace</button>'}</div></div>`;
 };
+
+/* ---------- Formation pronostiqueur : 10 modules écrits ---------- */
+const FP_A=(c,t,x)=>`<div class="fp-a ${c}"><b>${t}</b>${x}</div>`;
+const FORMATION_PRO=[
+ {t:'Bienvenue',d:'3 min',h:()=>`
+  <p>Tu es pronostiqueur chez Affiliation. Ton métier : <b>animer une communauté de passionnés de sport</b> sur Telegram, et la faire grandir avec TikTok et Instagram.</p>
+  <p>Tu n’es pas seul : un système complet travaille pour toi, 7 jours sur 7.</p>
+  <h3>Ce que le système fait pour toi</h3>
+  <ul>
+   <li><b>Prono Manager</b>, le bot Telegram, publie dans ton canal toute la journée : programme, pronos, rappels, résultats, bilans. Avec les vrais matchs et les vraies cotes, lus chaque jour sur Flashscore.</li>
+   <li><b>Le canal VIP</b> : 2 pronos analysés par jour, pour tes abonnés qui ont déposé.</li>
+   <li><b>Le Studio</b> monte tes vidéos TikTok tout seul, avec les vrais chiffres du match.</li>
+   <li><b>Les Lives</b> : un présentateur IA commente un match en direct sur ton TikTok et répond à ton chat.</li>
+   <li><b>Ton espace</b> sur ce site : tes chiffres, ton planning, tes outils.</li>
+  </ul>
+  <h3>Ce que tu fais, toi</h3>
+  <ul>
+   <li>Tu fais vivre ta communauté : tu réponds, tu partages tes avis, tu montres que tu es là.</li>
+   <li>Tu publies des vidéos et tu fais des lives pour attirer de nouveaux abonnés.</li>
+   <li>Tu restes honnête, même les jours où ça ne passe pas.</li>
+  </ul>
+  ${FP_A('retiens','À retenir','Le bot fait le travail répétitif. Toi, tu apportes ce qu’un bot ne peut pas donner : la confiance. C’est elle qui fait que tes abonnés restent et s’inscrivent.')}
+  <p>Compte <b>30 minutes à 1 heure par jour</b> pour bien faire : une vidéo, quelques réponses dans ton canal, un live de temps en temps.</p>`},
+ {t:'Comment tu gagnes',d:'4 min',h:()=>`
+  ${REMU_PRONO()}
+  <h3>Le chemin d’un abonné</h3>
+  <ol>
+   <li>Il te découvre grâce à une vidéo ou un live TikTok.</li>
+   <li>Il rejoint ton canal Telegram gratuit (le lien est dans ta bio).</li>
+   <li>Il suit tes pronos quelques jours et prend confiance.</li>
+   <li>Il s’inscrit sur Celsius avec <b>ton lien</b> (ajouté tout seul sous tes pronos) et fait son premier dépôt.</li>
+   <li>Tu touches <b>30 €</b>, puis <b>10 %</b> de ce qu’il rapporte ensuite, tant qu’il joue.</li>
+  </ol>
+  <h3>Un exemple</h3>
+  <p>10 abonnés qui déposent dans le mois : <b>300 €</b>. Et le mois suivant, tu touches encore 10 % de ce que ces 10 joueurs rapportent, plus 30 € pour chaque nouveau.</p>
+  ${FP_A('attention','Aucun revenu garanti','C’est un exemple, pas une promesse. Tes résultats dépendent de ta régularité et de la confiance que tu crées.')}
+  <h3>Ton lien Celsius</h3>
+  <p>Il apparaît dans l’onglet Outils de ton espace. Si tu n’en as pas encore, demande-le à Zak dans ton groupe privé. Chaque inscription et chaque dépôt sont suivis automatiquement.</p>
+  <p>Les dates de paiement se règlent avec Zak, dans ton groupe privé Telegram.</p>`},
+ {t:'Mise en route',d:'4 min',h:()=>`
+  <p>À faire une seule fois, environ 10 minutes, dans l’ordre.</p>
+  <ol>
+   <li><b>Active Prono Manager</b> : ouvre <a href="${PRONO_BOT}?start=${encodeURIComponent(S.session.key)}" target="_blank" rel="noopener">@pronomanager_bot</a> et envoie <code>/start</code> suivi de ta clé.</li>
+   <li><b>Attends la validation</b> : Zak valide ta demande et crée ton groupe privé avec toi et le bot.</li>
+   <li><b>Choisis ta langue et ton sport</b> : foot, tennis, NBA, MMA ou sport général. Tout le système suit ce choix.</li>
+   <li><b>Crée ton canal Telegram</b> public, puis dans Prono Manager touche « Ajouter le bot à mon canal » et choisis-le.</li>
+   <li><b>Envoie ton lien Celsius</b> au bot. Pas encore de lien ? Tape <code>/skip</code> et demande-le à Zak.</li>
+   <li><b>Active l’auto-post</b> : bouton AUTO dans le bot, ou Réglages dans la mini-app.</li>
+  </ol>
+  ${FP_A('astuce','Astuce','Donne un nom simple à ton canal, qui se retient : ton pseudo + ton sport. Mets une belle photo : c’est la première chose qu’on voit.')}
+  <p>Tu peux revoir ces étapes avec captures dans l’onglet « Démarrage ».</p>`},
+ {t:'Ton canal au quotidien',d:'5 min',h:()=>`
+  <p>Une fois l’auto-post activé, ton canal vit tout seul. Voici ce que le bot publie :</p>
+  <table class="fp-t">${PRONO_GRILLE.map(x=>`<tr><td>${esc(x[0])}</td><td><b>${esc(x[1])}</b><br>${esc(x[2])}</td></tr>`).join('')}</table>
+  <p>Et le dimanche à 21:30, le <b>bilan de la semaine</b>.</p>
+  <h3>Ce qui rend ton canal unique</h3>
+  <ul>
+   <li>Chaque prono part avec une <b>carte image</b> soignée et une courte analyse.</li>
+   <li>Tu choisis ton <b>ton</b> : Sobre, Énergique ou Détendu. Les phrases changent chaque jour, et ne sont jamais celles des autres pronostiqueurs.</li>
+   <li><b>Jamais de cote inventée</b> : sans vraie cote, pas de prono.</li>
+   <li>Après chaque prono, le bot te propose en privé « Ajouter mon ticket » : ta capture part en réponse au prono. Ça rassure énormément.</li>
+  </ul>
+  <h3>Garder la main</h3>
+  <ul>
+   <li>Couper un message ou changer son heure : mini-app, Canal, puis Planning du jour.</li>
+   <li>Ajouter ton propre message à une heure fixe : <code>/ajoutermsg 12:00 ton message</code>, et les retrouver avec <code>/mesmessages</code>.</li>
+   <li>Publier tout de suite : <code>/poster</code>. Voir les horaires : <code>/horaires</code>.</li>
+  </ul>
+  ${FP_A('retiens','À retenir','Le bot publie, mais c’est toi que les gens suivent. Passe dans ton canal chaque jour : un mot avant le gros match, une réaction après un résultat, une réponse aux questions.')}`},
+ {t:'Faire grandir ta communauté',d:'4 min',h:()=>`
+  <p>Plus de monde dans ton canal, c’est plus de chances d’inscriptions. Les nouveaux arrivent surtout par <b>TikTok</b>.</p>
+  <h3>Les règles qui marchent</h3>
+  <ul>
+   <li><b>La régularité</b> : 1 à 3 vidéos par jour, tous les jours. Un compte qui publie tous les jours grandit, un compte qui publie une fois par semaine stagne.</li>
+   <li><b>Les 3 premières secondes</b> : c’est l’accroche qui fait rester. Le Studio t’en propose 3, choisis la plus forte.</li>
+   <li><b>Le lien en bio</b> : ton canal Telegram se met seulement dans ta bio TikTok et Instagram. Jamais dans la vidéo.</li>
+   <li><b>Fais parler</b> : termine par une question (« Et toi, tu vois qui ? »). Les commentaires poussent la vidéo.</li>
+   <li><b>Réponds</b> aux commentaires et aux messages, surtout au début.</li>
+   <li><b>Montre tes bilans honnêtes</b> : une communauté qui voit les ratés autant que les réussites te fait confiance.</li>
+  </ul>
+  ${FP_A('astuce','Astuce','Fais un live pendant les gros matchs du week-end : c’est là qu’il y a le plus de monde sur TikTok.')}`},
+ {t:'Le canal VIP',d:'3 min',h:()=>`
+  <p>Le VIP est un canal Telegram <b>privé</b>, réservé à tes abonnés qui ont déposé avec ton lien. C’est ce qui transforme un abonné gratuit en joueur.</p>
+  <h3>Ce que le bot y publie</h3>
+  <p><b>2 pronos analysés par jour</b>, différents de ceux du canal gratuit, à l’heure que tu choisis (14:00 par défaut), réglés de la même façon avec le vrai score.</p>
+  <h3>L’installer</h3>
+  <ol>
+   <li>Crée un canal Telegram privé.</li>
+   <li>Ajoute Prono Manager comme administrateur.</li>
+   <li>Tape <code>/vip_ici</code> dans le canal, puis <code>/vip_on</code> pour activer l’envoi.</li>
+   <li>Pour changer l’heure : <code>/vip_heure 14:00</code>. Pour envoyer tout de suite : <code>/vip_now</code>.</li>
+  </ol>
+  <p>Tu peux aussi demander <b>ton propre bot VIP</b>, à ton nom, depuis l’onglet VIP de ton espace : il gère l’accès de tes abonnés.</p>
+  ${FP_A('retiens','À retenir','Dans ton canal gratuit, parle du VIP avec des faits (le bilan de la semaine, par exemple), jamais avec des promesses de gain.')}`},
+ {t:'Tes vidéos TikTok',d:'4 min',h:()=>`
+  <p>L’onglet <b>Vidéos</b> de ton espace fabrique tes vidéos TikTok tout seul, au format vertical, avec sous-titres, cartes animées et voix.</p>
+  <h3>Comment faire</h3>
+  <ol>
+   <li><b>Choisis un match</b> : le script s’écrit avec les vrais chiffres lus sur Flashscore (derniers matchs, forme, classement).</li>
+   <li><b>Choisis ton accroche</b> parmi les 3 proposées, et ton avis si tu veux l’imposer.</li>
+   <li><b>Ajoute la voix</b> : soit tu suis les étapes pour générer ta voix sur ElevenLabs et tu déposes le MP3, soit tu connectes ton compte ElevenLabs une fois pour toutes.</li>
+   <li><b>Clique sur « Fabriquer »</b> : la vidéo arrive en quelques minutes, sur le site et sur Telegram. Poste-la toi-même sur TikTok.</li>
+  </ol>
+  <p>Jusqu’à 3 vidéos par jour. Chaque vidéo a son format et ses phrases : deux pronostiqueurs sur le même match n’ont jamais la même vidéo.</p>
+  ${FP_A('attention','Important','Les vidéos ne contiennent aucun mot de pari : c’est voulu, c’est ce qui protège ton compte. Ne rajoute rien par-dessus dans TikTok (pas de texte « prono », pas de lien, pas de nom de site).')}
+  <p>Pour un usage commercial, ElevenLabs demande une offre payante (Starter suffit).</p>`},
+ {t:'Tes lives TikTok',d:'3 min',h:()=>`
+  <p>L’onglet <b>Lives</b> te donne un présentateur IA animé qui commente un match en direct sur ton TikTok : score, buts, stats, son avis avec les vrais chiffres. Il lit ton chat, répond aux questions, compte les votes et remercie les cadeaux.</p>
+  <h3>En bref</h3>
+  <ol>
+   <li>Choisis le match et ton pseudo TikTok, puis « Préparer mon live ».</li>
+   <li>Télécharge le lanceur et double-clique dessus sur ton PC : il ouvre le plateau et TikTok LIVE Studio.</li>
+   <li>Dans LIVE Studio, capture la fenêtre « Plateau live » (une seule fois), puis lance ton live.</li>
+  </ol>
+  <p>Il faut un PC Windows et un compte TikTok qui a accès au LIVE (en général 1 000 abonnés).</p>
+  ${FP_A('attention','Prudence','TikTok surveille de près les lives avec voix IA. Fais tes premiers essais sur un compte secondaire, reste près de ton PC et parle au micro de temps en temps.')}`},
+ {t:'Les règles d’or',d:'4 min',h:()=>`
+  <p>Ces règles protègent ta communauté, ton compte et ta réputation. Elles ne sont pas négociables.</p>
+  <h3>Envers ta communauté</h3>
+  <ul>
+   <li><b>Jamais de faux résultats.</b> Un prono raté reste raté. Les bilans viennent des vrais scores.</li>
+   <li><b>Jamais de gain promis.</b> Pas d’« argent facile », pas de « gain assuré ». On parle d’analyse et de confiance.</li>
+   <li><b>18 ans et plus.</b> Le jeu est réservé aux majeurs. Ne cible jamais de mineurs, rappelle-le.</li>
+   <li><b>Jeu responsable.</b> Si un abonné semble perdre le contrôle, ne le pousse pas à jouer.</li>
+  </ul>
+  <h3>Sur TikTok et Instagram</h3>
+  <p>Ces mots font sauter les comptes. Ne les dis pas, ne les écris pas, ni dans la vidéo ni dans la description :</p>
+  <div class="fp-mots">${['cote','prono','pronostic','pick','safe','pari','parier','mise','gain','ticket','combiné','montante','bankroll','bookmaker','casino','code promo','bonus','Telegram','canal','VIP','Celsius'].map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+  <p>À la place : « mon avis », « ma confiance : 4 sur 5 », « lien en bio ».</p>
+  ${FP_A('retiens','À retenir','Sur TikTok, tu montres du sport et ton analyse. Tout le reste (pronos, lien, VIP) se passe sur Telegram, une fois que la personne t’a rejoint.')}`},
+ {t:'Questions fréquentes',d:'3 min',h:()=>`
+  ${[['Je dois connaître le sport par cœur ?','Non. Le bot choisit les matchs et écrit les analyses avec les vrais chiffres. Ta connaissance du sport aide surtout à parler avec ta communauté.'],
+     ['Un prono rate, je fais quoi ?','Rien de spécial : le bot publie le résultat honnêtement. Tu peux ajouter un mot (« ça arrive, on continue »). Ne supprime jamais un prono raté.'],
+     ['Je peux écrire mes propres messages ?','Oui : /ajoutermsg 12:00 ton message, ou directement dans ton canal quand tu veux. Le bot ne touche pas à tes messages.'],
+     ['Le bot publie à une heure qui ne me va pas.','Change l’heure ou coupe le message dans la mini-app : Canal, puis Planning du jour.'],
+     ['Combien de temps avant les premières inscriptions ?','Ça dépend de ta régularité sur TikTok. Il faut d’abord construire une communauté qui te fait confiance : compte plusieurs semaines de vidéos quotidiennes.'],
+     ['Ma vidéo est en erreur.','Clique sur « Relancer » dans l’onglet Vidéos : ta voix est gardée, tu ne repaies rien. Si ça recommence, préviens Zak.'],
+     ['À qui je pose mes questions ?','Dans ton groupe privé Telegram, avec Zak et le bot.']].map(q=>`<h3>${esc(q[0])}</h3><p>${esc(q[1])}</p>`).join('')}
+  <div class="fp-a retiens"><b>C’est fini !</b>Tu as tout ce qu’il faut pour démarrer. Prochaine étape : ta mise en route (module 3), puis ta première vidéo.</div>`}
+];
+function fpFaits(){ try{return JSON.parse(localStorage.getItem('fp_'+S.session.key)||'{}')}catch(e){return {}} }
+function fpVoir(i){ S.fpI=i; const f=fpFaits(); f[i]=true; try{localStorage.setItem('fp_'+S.session.key,JSON.stringify(f))}catch(e){} render(); window.scrollTo({top:0,behavior:'smooth'}) }
+PAGES['formation-pro'] = () => {
+  const n=FORMATION_PRO.length, i=Math.max(0,Math.min(S.fpI||0,n-1)), m=FORMATION_PRO[i], f=fpFaits(); f[i]=true;
+  try{localStorage.setItem('fp_'+S.session.key,JSON.stringify(f))}catch(e){}
+  const nb=Object.keys(f).filter(k=>f[k]&&k<n).length;
+  return `<div class="wrap">
+    <div class="page-h"><div><div class="eyebrow">Formation pronostiqueur</div><h1>Tout comprendre en 10 modules</h1><p>Environ 35 minutes. Reviens-y quand tu veux.</p></div></div>
+    <div class="fp">
+      <div><div class="c-dim" style="font-size:12px">${nb} / ${n} modules lus</div><div class="fp-prog"><b style="width:${Math.round(nb*100/n)}%"></b></div>
+        <nav class="fp-nav" aria-label="Modules">${FORMATION_PRO.map((x,k)=>`<button class="fp-m${k===i?' on':''}${f[k]?' fait':''}" onclick="fpVoir(${k})"><i>${f[k]&&k!==i?'✓':k+1}</i>${esc(x.t)}</button>`).join('')}</nav></div>
+      <article class="fp-c card"><div class="duree">Module ${i+1} sur ${n} · ${esc(m.d)}</div><h2>${esc(m.t)}</h2>${m.h()}
+        <div class="fp-bas">${i>0?`<button class="btn btn-ghost" onclick="fpVoir(${i-1})">Module précédent</button>`:'<span></span>'}${i<n-1?`<button class="btn btn-gold" onclick="fpVoir(${i+1})">Module suivant</button>`:`<a class="btn btn-gold" href="#espace">Aller à mon espace</a>`}</div>
+      </article>
+    </div></div>`;
+};
+
 function finirTunnelProno(){store.set('doneP_'+S.session.key,true);S.ptunnel=0;go('espace')}
 
 
